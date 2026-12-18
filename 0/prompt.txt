@@ -1,0 +1,1 @@
+Create a PR to add llms.txt for all pages and run localhost
