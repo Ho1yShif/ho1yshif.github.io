@@ -1,0 +1,1 @@
+Add a button to view the llms.txt as well that fits existing design
