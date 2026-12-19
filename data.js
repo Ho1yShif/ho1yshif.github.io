@@ -83,7 +83,7 @@ const ExperiencesData = [
     role: "Technical Script Writer",
     from_date: "Nov 2022",
     to_date: "Nov 2023",
-    description: `● Authored 9 episodes of the <a href="https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=29" target="_blank" rel="noopener noreferrer">Crash Course: Code and Programming for Beginners</a> series, amassing 135K+ views and 10K+ hours of watch time on YouTube`,
+    description: `● Authored 9 episodes of the <a href="https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=29" target="_blank" rel="noopener noreferrer">Crash Course: Code and Programming for Beginners</a> series, amassing 180K+ views and 10K+ hours of watch time on YouTube`,
   },
   {
     organization: "DataLemur",
@@ -143,22 +143,10 @@ const LINK_TOOLTIPS = {
   roblox: "roblox",
 };
 
-// Portfolio items — projects (type: 'project') and appearances (type: 'appearance')
+// Portfolio items: projects (type: 'project'), appearances (type: 'appearance'),
+// videos (type: 'video'), and blog posts (type: 'post')
 const PortfolioData = [
   // ── Projects ──────────────────────────────────────────────────────────────
-  {
-    type: "project",
-    title: "Crash Course: Code and Programming for Beginners",
-    description:
-      "Educational video series teaching Java programming with 180K+ views, making complex programming concepts accessible to a broad audience.",
-    image: "assets/images/projects/oop-thumbnail.jpeg",
-    links: [
-      {
-        type: "youtube",
-        url: "https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=28",
-      },
-    ],
-  },
   {
     type: "project",
     title: "Wrapped for LinkedIn",
@@ -254,6 +242,41 @@ const PortfolioData = [
       { type: "linkedin", url: "https://www.linkedin.com/company/saturdata/" },
       { type: "website", url: "https://saturdata.github.io/" },
     ],
+  },
+  {
+    type: "appearance",
+    badge: "interview",
+    title: "How does this make my developer's day better?",
+    role: "Interviewee",
+    organization: "HackerNoon",
+    description:
+      "Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.",
+    links: [
+      {
+        type: "website",
+        url: "https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams",
+      },
+    ],
+  },
+  {
+    type: "appearance",
+    badge: "interview",
+    title: "From Day One to a Team of Five",
+    role: "Interviewee",
+    organization: "GitNation",
+    description:
+      "Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.",
+    links: [{ type: "website", url: "https://gitnation.org/blog/render/" }],
+  },
+  {
+    type: "appearance",
+    badge: "conference",
+    title: "PR.ide",
+    role: "Host",
+    organization: "Render",
+    description:
+      "Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.",
+    links: [{ type: "website", url: "https://luma.com/8rw9j9t5" }],
   },
   {
     type: "appearance",
@@ -408,7 +431,94 @@ const PortfolioData = [
       "Delivered comprehensive workshop on computer science education pathways and AP exam preparation strategies, providing Bay Area students with practical study techniques, career guidance, and industry insights to maximize academic and professional success.",
     links: [],
   },
+
+  // ── Videos ────────────────────────────────────────────────────────────────
+  {
+    type: "video",
+    kind: "video",
+    title: "Why Render is the fastest path to production",
+    channel: "Render",
+    youtubeId: "vK4IiavkvnQ",
+    views: 10_670_133,
+    published: "2026-02",
+    description: "A Render product video about how to take an app from code to production.",
+    featured: true,
+  },
+  {
+    type: "video",
+    kind: "series",
+    title: "Crash Course: Code and Programming for Beginners",
+    channel: "Study Hall",
+    youtubeId: "yBFu9HxiD88",
+    url: "https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN",
+    // YouTube shows views per episode, so this total for the series is set by hand.
+    views: 180_000,
+    viewsLabel: "180K+",
+    episodes: 9,
+    published: "2024-03",
+    description: "A 9-episode series that teaches Java and object-oriented programming to beginners.",
+  },
+  {
+    type: "video",
+    kind: "talk",
+    title: "OpenAI Spiked Our Traffic Overnight (TechLeadConf)",
+    channel: "Tech Leadership by GitNation",
+    youtubeId: "IKOWgr3KXk8",
+    views: 3_400,
+    published: "2026-06",
+    description:
+      "Live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.",
+  },
+  {
+    type: "video",
+    kind: "talk",
+    title: "What your AI pipeline does when you're not looking (PyAI London at AIE 2026)",
+    channel: "Pydantic",
+    youtubeId: "KaQNo3BSfZM",
+    views: 366,
+    published: "2026-05",
+    description:
+      "How to make AI agents observable in production, and how Render infrastructure keeps agent runs durable.",
+  },
+  {
+    type: "video",
+    kind: "talk",
+    title: "Welcome to PR.ide: Celebrating LGBTQ+ builders",
+    channel: "Render",
+    // TODO: add the YouTube ID of the opening video. Videos without an ID do not render.
+    youtubeId: "",
+    views: 81,
+    published: "2026-09",
+    description:
+      "Opening remarks for PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week.",
+  },
+
+  // ── Blog posts ────────────────────────────────────────────────────────────
+  {
+    type: "post",
+    title: "Building production AI agents: a data pipeline approach",
+    publication: "Render blog",
+    url: "https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach",
+    published: "2026-12-14",
+  },
+  {
+    type: "post",
+    title: "How to turn your LinkedIn analytics into a year in review",
+    publication: "Render blog",
+    url: "https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review",
+    published: "2026-12-10",
+  },
+  {
+    type: "post",
+    title: 'What does "production" mean in the era of agentic development?',
+    publication: "Render blog",
+    url: "https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development",
+    published: "2026-11-17",
+  },
 ];
+
+// Date of the last manual update to the video view counts
+const VIDEOS_UPDATED = "2026-12-18";
 
 // Skills Data
 const SkillsData = [
