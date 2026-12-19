@@ -24,6 +24,14 @@ To run this website locally:
 
 The website will automatically open in your browser at `http://localhost:3000` with hot reload enabled.
 
+## llms.txt
+
+The site serves `llms.txt` and `llms-full.txt` for AI tools. A script builds both files from `data.js` and `content/about.txt`. After you change either source, run this command and commit the output:
+
+```bash
+npm run llms
+```
+
 ## Design
 
 The site uses a **database IDE aesthetic** — sections are SQL "files", navigation is a database explorer tree, and the color scheme is a dark OKLCH palette with cyan accents and syntax-highlighted elements.
