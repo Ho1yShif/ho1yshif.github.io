@@ -2,7 +2,7 @@
 const ExperiencesData = [
   {
     organization: "Render",
-    role: "Founding Developer Relations Engineer",
+    role: "Developer Relations Engineer",
     from_date: "Dec 2025",
     to_date: "Present",
     description:
