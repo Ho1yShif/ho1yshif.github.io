@@ -10,7 +10,9 @@ function initializeApp() {
     const initialHash = window.location.hash;
     renderAbout();
     renderProjects();
+    renderVideos();
     renderAppearances();
+    renderWriting();
     renderSkills();
     renderAcknowledgements();
     initializeSidebar();
@@ -338,8 +340,10 @@ function initializeKeyboardNavigation() {
                 '2': 'about',
                 '3': 'experience',
                 '4': 'projects',
-                '5': 'appearances',
-                '6': 'skills',
+                '5': 'videos',
+                '6': 'appearances',
+                '7': 'writing',
+                '8': 'skills',
             };
             const sectionId = sectionMap[e.key];
             if (sectionId) {
@@ -559,6 +563,90 @@ function renderAppearances() {
                     ${renderLinks(item.links)}
                 </div>` : ''}
             </div>
+        </div>
+    `).join('');
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// Format "2026-02" as "Feb 2026" and "2026-12-14" as "Dec 14, 2026".
+// Parse the parts by hand so the time zone does not change the date.
+function formatDate(isoDate) {
+    const [year, month, day] = isoDate.split('-').map(Number);
+    const monthName = MONTHS[month - 1];
+    return day ? `${monthName} ${day}, ${year}` : `${monthName} ${year}`;
+}
+
+// Format a raw view count as "10.7M", "3.4K", or "366".
+function formatViews(views) {
+    const units = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+    for (const [size, suffix] of units) {
+        if (views >= size) {
+            const value = views / size;
+            const digits = value < 100 ? 1 : 0;
+            return `${Number(value.toFixed(digits))}${suffix}`;
+        }
+    }
+    return String(views);
+}
+
+// Show the view count only at 1K or more, so small counts do not appear next to large ones.
+function videoFooter(video) {
+    const parts = [];
+    if (video.views >= 1000) parts.push(`${video.viewsLabel || formatViews(video.views)} views`);
+    parts.push(video.episodes ? `${video.episodes} episodes` : formatDate(video.published));
+    return parts.join(' · ');
+}
+
+function renderVideos() {
+    const container = document.getElementById('videos-list');
+    if (!container) return;
+
+    // Videos without a YouTube ID have no thumbnail or link, so do not show them.
+    const videos = PortfolioData
+        .filter(i => i.type === 'video' && i.youtubeId)
+        .sort((a, b) => b.views - a.views);
+
+    container.innerHTML = videos.map(video => `
+        <a class="videos-card${video.featured ? ' featured' : ''}"
+           href="${video.url || `https://www.youtube.com/watch?v=${video.youtubeId}`}"
+           target="_blank" rel="noopener noreferrer">
+            <div class="videos-thumbnail">
+                <img src="https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="videos-body">
+                <div class="appearances-badge" data-badge="${video.kind}">${video.kind}</div>
+                <h3 class="videos-title">${video.title}</h3>
+                <p class="videos-channel">${video.channel}</p>
+                <p class="videos-description">${video.description}</p>
+                ${video.featured
+                    ? `<p class="videos-featured-views">${formatViews(video.views)} views</p>
+                       <p class="videos-footer">${formatDate(video.published)}</p>`
+                    : `<p class="videos-footer">${videoFooter(video)}</p>`}
+            </div>
+        </a>
+    `).join('');
+
+    const rowCount = document.getElementById('videos-row-count');
+    if (rowCount) rowCount.textContent = `Query results · ${videos.length} rows returned`;
+    const updated = document.getElementById('videos-updated');
+    if (updated) updated.textContent = `views as of ${formatDate(VIDEOS_UPDATED.slice(0, 7))}`;
+}
+
+function renderWriting() {
+    const container = document.getElementById('writing-table-body');
+    if (!container) return;
+
+    const posts = PortfolioData
+        .filter(i => i.type === 'post')
+        .sort((a, b) => b.published.localeCompare(a.published));
+
+    container.innerHTML = posts.map((post, i) => `
+        <div class="writing-result-row">
+            <span class="result-row-num">${i + 1}</span>
+            <a href="${post.url}" class="writing-row-title" target="_blank" rel="noopener noreferrer">${post.title}</a>
+            <span class="writing-row-publication">${post.publication}</span>
+            <span class="writing-row-published">${formatDate(post.published)}</span>
         </div>
     `).join('');
 }
