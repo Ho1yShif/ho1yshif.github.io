@@ -1,6 +1,6 @@
 # Shifra Williams
 
-> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists her experience, projects, speaking appearances, and skills.
+> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists her experience, projects, videos, speaking appearances, writing, and skills.
 
 Source: https://ho1yshif.github.io/
 
@@ -86,7 +86,7 @@ Jan 2023 to May 2024
 
 Nov 2022 to Nov 2023
 
-- Authored 9 episodes of the [Crash Course: Code and Programming for Beginners](https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=29) series, amassing 135K+ views and 10K+ hours of watch time on YouTube
+- Authored 9 episodes of the [Crash Course: Code and Programming for Beginners](https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=29) series, amassing 180K+ views and 10K+ hours of watch time on YouTube
 
 ### Technical Writer & Product Manager, DataLemur
 
@@ -121,12 +121,6 @@ Jun 2021 to Aug 2021
 - Presented accomplishments throughout summer internship to CEO and C-Level managers
 
 ## Projects
-
-### Crash Course: Code and Programming for Beginners
-
-Educational video series teaching Java programming with 180K+ views, making complex programming concepts accessible to a broad audience.
-
-Links: [youtube](https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=28)
 
 ### Wrapped for LinkedIn
 
@@ -164,6 +158,42 @@ Predictive model for flood risk assessment in New Jersey using historical weathe
 
 Links: [github](https://github.com/Ho1yShif/cgi_flood_prediction_mitigation)
 
+## Videos
+
+View counts as of 2026-12-18.
+
+### Why Render is the fastest path to production
+
+Render, 2026-02 (video). 10,670,133 views.
+
+A Render product video about how to take an app from code to production.
+
+Link: https://www.youtube.com/watch?v=vK4IiavkvnQ
+
+### Crash Course: Code and Programming for Beginners
+
+Study Hall, 2024-03 (series). 180K+ views.
+
+A 9-episode series that teaches Java and object-oriented programming to beginners.
+
+Link: https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN
+
+### OpenAI Spiked Our Traffic Overnight (TechLeadConf)
+
+Tech Leadership by GitNation, 2026-06 (talk). 3,400 views.
+
+Live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.
+
+Link: https://www.youtube.com/watch?v=IKOWgr3KXk8
+
+### What your AI pipeline does when you're not looking (PyAI London at AIE 2026)
+
+Pydantic, 2026-05 (talk). 366 views.
+
+How to make AI agents observable in production, and how Render infrastructure keeps agent runs durable.
+
+Link: https://www.youtube.com/watch?v=KaQNo3BSfZM
+
 ## Appearances
 
 ### Saturdata
@@ -173,6 +203,30 @@ Co-host, Saturdata (podcast)
 Co-hosted the community podcast humanizing the data world for the next generation.
 
 Links: [youtube](https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1), [spotify](https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9), [linkedin](https://www.linkedin.com/company/saturdata/), [website](https://saturdata.github.io/)
+
+### How does this make my developer's day better?
+
+Interviewee, HackerNoon (interview)
+
+Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.
+
+Links: [website](https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams)
+
+### From Day One to a Team of Five
+
+Interviewee, GitNation (interview)
+
+Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.
+
+Links: [website](https://gitnation.org/blog/render/)
+
+### PR.ide
+
+Host, Render (conference)
+
+Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.
+
+Links: [website](https://luma.com/8rw9j9t5)
 
 ### Localhost
 
@@ -255,6 +309,12 @@ Participated in career panel for AP Computer Science students alongside Meta eng
 Educational advisor, BayCSC (education)
 
 Delivered comprehensive workshop on computer science education pathways and AP exam preparation strategies, providing Bay Area students with practical study techniques, career guidance, and industry insights to maximize academic and professional success.
+
+## Writing
+
+- [Building production AI agents: a data pipeline approach](https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach), Render blog, 2026-12-14
+- [How to turn your LinkedIn analytics into a year in review](https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review), Render blog, 2026-12-10
+- [What does "production" mean in the era of agentic development?](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development), Render blog, 2026-11-17
 
 ## Skills
 
