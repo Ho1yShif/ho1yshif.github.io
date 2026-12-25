@@ -294,29 +294,10 @@
                 <span class="tree-sql-badge">SQL</span>
                 experience.sql
               </a>
-              <a href="#projects" class="tree-child" data-section="projects">
+              <a href="#work" class="tree-child" data-section="work">
                 <span class="tree-child-spacer"></span>
                 <span class="tree-sql-badge">SQL</span>
-                projects.sql
-              </a>
-              <a href="#videos" class="tree-child" data-section="videos">
-                <span class="tree-child-spacer"></span>
-                <span class="tree-sql-badge">SQL</span>
-                videos.sql
-              </a>
-              <a
-                href="#appearances"
-                class="tree-child"
-                data-section="appearances"
-              >
-                <span class="tree-child-spacer"></span>
-                <span class="tree-sql-badge">SQL</span>
-                appearances.sql
-              </a>
-              <a href="#writing" class="tree-child" data-section="writing">
-                <span class="tree-child-spacer"></span>
-                <span class="tree-sql-badge">SQL</span>
-                writing.sql
+                work.sql
               </a>
               <a href="#skills" class="tree-child" data-section="skills">
                 <span class="tree-child-spacer"></span>
@@ -654,7 +635,7 @@
             </svg>
             experience.sql
           </a>
-          <a href="#projects" class="ide-tab" data-section="projects">
+          <a href="#work" class="ide-tab" data-section="work">
             <svg
               width="12"
               height="12"
@@ -668,62 +649,7 @@
                 stroke-width="1.5"
               />
             </svg>
-            projects.sql
-          </a>
-          <a href="#videos" class="ide-tab" data-section="videos">
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
-              <path d="m10 9 5 3-5 3z" stroke="currentColor" stroke-width="1.5" />
-            </svg>
-            videos.sql
-          </a>
-          <a href="#appearances" class="ide-tab" data-section="appearances">
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-              />
-              <path
-                d="M19 10v2a7 7 0 0 1-14 0v-2"
-                stroke="currentColor"
-                stroke-width="1.5"
-              />
-              <line
-                x1="12"
-                y1="19"
-                x2="12"
-                y2="22"
-                stroke="currentColor"
-                stroke-width="1.5"
-              />
-            </svg>
-            appearances.sql
-          </a>
-          <a href="#writing" class="ide-tab" data-section="writing">
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M12 20h9" stroke="currentColor" stroke-width="1.5" />
-              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" stroke="currentColor" stroke-width="1.5" />
-            </svg>
-            writing.sql
+            work.sql
           </a>
           <a href="#skills" class="ide-tab" data-section="skills">
             <svg
@@ -1057,46 +983,22 @@
             </div>
           </section>
 
-          <!-- ===== PROJECTS ===== -->
-          <section id="projects" class="projects">
+          <!-- ===== WORK ===== -->
+          <section id="work" class="work">
             <div class="container">
-              <h2 class="section-title">projects.sql</h2>
-              <div id="projects-list" class="projects-grid"></div>
-            </div>
-          </section>
-
-          <!-- ===== VIDEOS ===== -->
-          <section id="videos" class="videos">
-            <div class="container">
-              <h2 class="section-title">videos.sql</h2>
-              <div class="query-results-header videos-results-header">
-                <span id="videos-row-count">Query results</span>
-                <span id="videos-updated"></span>
-              </div>
-              <div id="videos-list" class="appearances-grid videos-grid"></div>
-            </div>
-          </section>
-
-          <!-- ===== APPEARANCES ===== -->
-          <section id="appearances" class="appearances">
-            <div class="container">
-              <h2 class="section-title">appearances.sql</h2>
-              <div id="appearances-list" class="appearances-grid"></div>
-            </div>
-          </section>
-
-          <!-- ===== WRITING ===== -->
-          <section id="writing" class="writing">
-            <div class="container">
-              <h2 class="section-title">writing.sql</h2>
-              <div class="writing-result-table">
-                <div class="writing-result-header">
-                  <span class="result-row-num"></span>
-                  <span class="writing-col-header">title</span>
-                  <span class="writing-col-header">publication</span>
-                  <span class="writing-col-header">published</span>
+              <h2 class="section-title">work.sql</h2>
+              <div id="work-featured" class="work-grid"></div>
+              <div class="work-table">
+                <div class="work-query">
+                  <code id="work-query"></code>
+                  <div id="work-filters" class="work-filters" role="group" aria-label="Filter work by skill"></div>
                 </div>
-                <div id="writing-table-body"></div>
+                <div class="query-results-header">
+                  <span id="work-row-count" aria-live="polite"></span>
+                  <span id="work-updated"></span>
+                </div>
+                <div id="work-table-body"></div>
+                <button type="button" id="work-show-all" class="work-show-all"></button>
               </div>
             </div>
           </section>

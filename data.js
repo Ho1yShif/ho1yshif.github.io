@@ -21,7 +21,7 @@ const ExperiencesData = [
     role: "Educational Curriculum Designer",
     from_date: "Jan 2023",
     to_date: "Present",
-    description: `● Designing curriculum and writing lessons for <a href="https://www.roblox.com/games/1334669864/Lua-Learning" target="_blank" rel="noopener noreferrer">Lua Learning</a>, an award-winning Roblox game with 9M+ visits and 150K+ monthly active users`,
+    description: `● Designing curriculum and writing lessons for <a href="https://www.roblox.com/games/1334669864/Lua-Learning" target="_blank" rel="noopener noreferrer">Lua Learning</a>, an award-winning Roblox game with 9.9M+ visits and 150K+ monthly active users`,
   },
   {
     organization: "LinkedIn",
@@ -132,7 +132,7 @@ const TypingRoles = [
   "Educator",
 ];
 
-// Link type → tooltip text (used by renderProjects and renderAppearances)
+// Link type → tooltip text (used by renderLinks)
 const LINK_TOOLTIPS = {
   github: "github",
   website: "visit",
@@ -143,27 +143,31 @@ const LINK_TOOLTIPS = {
   roblox: "roblox",
 };
 
-// Portfolio items: projects (type: 'project'), appearances (type: 'appearance'),
-// videos (type: 'video'), and blog posts (type: 'post')
+// Work entries for work.sql. The skill is build, teach, speak, or write.
+// A featured entry also needs an image and a summary. Its card opens the first link.
 const PortfolioData = [
-  // ── Projects ──────────────────────────────────────────────────────────────
+  // ── Build ─────────────────────────────────────────────────────────────────
   {
-    type: "project",
+    skill: "build",
     title: "Wrapped for LinkedIn",
+    role: "Developer",
+    organization: "Render",
+    featured: true,
+    summary: "A live app that turns LinkedIn analytics into a shareable year in review, with public code.",
     description:
       "Wrapped for LinkedIn transforms your LinkedIn activity into an engaging, visual story inspired by Spotify Wrapped. Discover your most impactful posts, understand who's engaging with your content, and check out your year in review.",
     image: "assets/images/projects/wrapped.png",
     links: [
       { type: "website", url: "https://wrappedforlinkedin.onrender.com/" },
-      {
-        type: "github",
-        url: "https://github.com/render-examples/wrapped-for-linkedin",
-      },
+      { type: "github", url: "https://github.com/render-examples/wrapped-for-linkedin" },
+      { type: "publication", url: "https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review" },
     ],
   },
   {
-    type: "project",
+    skill: "build",
     title: "Trender",
+    role: "Developer",
+    organization: "Render",
     description:
       "Trender is a distributed analytics platform that tracks trending GitHub repositories across Python, TypeScript/Next.js, Go, and the Render ecosystem. Uses Render Workflows for parallel processing and a 3-layer data pipeline (Raw → Staging → Analytics) for high-performance analytics.",
     image: "assets/images/projects/trender.png",
@@ -173,159 +177,86 @@ const PortfolioData = [
     ],
   },
   {
-    type: "project",
+    skill: "build",
     title: "DataLemur",
+    role: "Technical writer and product manager",
+    organization: "DataLemur",
     description:
       "SQL & data analytics interview practice and preparation platform for the data community.",
     image: "assets/images/projects/datalemur.webp",
-    links: [{ type: "website", url: "https://datalemur.com" }],
+    links: [
+      { type: "website", url: "https://datalemur.com" },
+    ],
   },
   {
-    type: "project",
+    skill: "build",
     title: "Classification of Fall Out Boy Eras",
+    role: "Researcher",
+    organization: "Rutgers University",
     description:
       "Academic research project applying machine learning techniques to classify different musical eras of Fall Out Boy, published in Rutgers academic journal.",
     image: "assets/images/projects/fob.jpg",
     links: [
       { type: "github", url: "https://github.com/Ho1yShif/FOB_LR_public" },
-      {
-        type: "publication",
-        url: "https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232",
-      },
+      { type: "publication", url: "https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232" },
     ],
   },
   {
-    type: "project",
-    title: "Lua Learning",
-    description:
-      "Interactive educational game teaching Lua programming concepts, reaching 8.4M+ visits and helping developers learn programming fundamentals.",
-    image: "assets/images/projects/lua-learning.webp",
-    links: [
-      {
-        type: "roblox",
-        url: "https://www.roblox.com/games/1334669864/Lua-Learning",
-      },
-    ],
-  },
-  {
-    type: "project",
+    skill: "build",
     title: "New Jersey Flood Prediction",
+    role: "Developer",
     description:
       "Predictive model for flood risk assessment in New Jersey using historical weather data and geographic information systems.",
     image: "assets/images/projects/flood-nj.jpeg",
     links: [
-      {
-        type: "github",
-        url: "https://github.com/Ho1yShif/cgi_flood_prediction_mitigation",
-      },
+      { type: "github", url: "https://github.com/Ho1yShif/cgi_flood_prediction_mitigation" },
     ],
   },
 
-  // ── Appearances ───────────────────────────────────────────────────────────
+  // ── Teach ─────────────────────────────────────────────────────────────────
   {
-    type: "appearance",
-    badge: "podcast",
-    title: "Saturdata",
-    organization: "Saturdata",
-    role: "Co-host",
+    skill: "teach",
+    title: "Lua Learning",
+    role: "Curriculum designer",
+    organization: "Torpedo Software",
+    metric: "9.9M+ visits",
+    featured: true,
+    summary: "Curriculum and lessons for an award-winning Roblox game that teaches programming.",
     description:
-      "Co-hosted the community podcast humanizing the data world for the next generation.",
+      "Interactive educational game teaching Lua programming concepts, reaching 9.9M+ visits and helping developers learn programming fundamentals.",
+    image: "assets/images/projects/lua-learning.webp",
     links: [
-      {
-        type: "youtube",
-        url: "https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1",
-      },
-      {
-        type: "spotify",
-        url: "https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9",
-      },
-      { type: "linkedin", url: "https://www.linkedin.com/company/saturdata/" },
-      { type: "website", url: "https://saturdata.github.io/" },
+      { type: "roblox", url: "https://www.roblox.com/games/1334669864/Lua-Learning" },
     ],
   },
   {
-    type: "appearance",
-    badge: "interview",
-    title: "How does this make my developer's day better?",
-    role: "Interviewee",
-    organization: "HackerNoon",
+    skill: "teach",
+    title: "Crash Course: Code and Programming for Beginners",
+    role: "Technical script writer",
+    organization: "Study Hall",
+    metric: "180K+ views",
+    featured: true,
+    summary: "Scripts for 9 episodes that teach Java and object-oriented programming to beginners.",
     description:
-      "Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.",
+      "A 9-episode series that teaches Java and object-oriented programming to beginners.",
+    image: "https://i.ytimg.com/vi/yBFu9HxiD88/hqdefault.jpg",
     links: [
-      {
-        type: "website",
-        url: "https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams",
-      },
+      { type: "youtube", url: "https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN" },
     ],
   },
   {
-    type: "appearance",
-    badge: "interview",
-    title: "From Day One to a Team of Five",
-    role: "Interviewee",
-    organization: "GitNation",
-    description:
-      "Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.",
-    links: [{ type: "website", url: "https://gitnation.org/blog/render/" }],
-  },
-  {
-    type: "appearance",
-    badge: "conference",
-    title: "PR.ide",
-    role: "Host",
-    organization: "Render",
-    description:
-      "Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.",
-    links: [{ type: "website", url: "https://luma.com/8rw9j9t5" }],
-  },
-  {
-    type: "appearance",
-    badge: "conference",
+    skill: "teach",
     title: "Localhost",
     role: "Workshop leader",
     organization: "Render",
     description:
       "Delivered a hands-on workshop building an agentic code reviewer three ways: a naive in-process agent, queue-based background agents, and Render Workflows. The progression showed how the built-in durability, automatic retries, and parallel fan-out in Workflows replace the fragile coordination code teams would otherwise own.",
     links: [
-      {
-        type: "website",
-        url: "https://render.com/tutorials/deploy-ai-agents-on-render",
-      },
+      { type: "website", url: "https://render.com/tutorials/deploy-ai-agents-on-render" },
     ],
   },
   {
-    type: "appearance",
-    badge: "conference",
-    title: "PyAI London @ AI Engineer Europe",
-    role: "Speaker",
-    organization: "Pydantic AI",
-    description:
-      "Spoke at the PyAI London event at the AI Engineer Europe conference, sharing how to build reliable, production-grade observable AI agents and the Render infrastructure that make agentic systems durable at scale.",
-    links: [
-      {
-        type: "youtube",
-        url: "https://www.youtube.com/watch?v=KaQNo3BSfZM&t=369s",
-      },
-    ],
-  },
-  {
-    type: "appearance",
-    badge: "conference",
-    title: "TechLeadConf",
-    role: "Speaker",
-    organization: "GitNation",
-    description:
-      "Gave a talk showing engineering leaders how to build for developer experience in a world where developers are both people and AI agents, rethinking tooling, platform decisions, and feedback loops so they serve human and agentic developers alike.",
-    links: [
-      {
-        type: "youtube",
-        url: "https://www.youtube.com/watch?v=IKOWgr3KXk8&t=12s",
-      },
-    ],
-  },
-  {
-    type: "appearance",
-    badge: "conference",
+    skill: "teach",
     title: "AI Coding Summit",
     role: "Workshop speaker",
     organization: "GitNation",
@@ -334,76 +265,7 @@ const PortfolioData = [
     links: [],
   },
   {
-    type: "appearance",
-    badge: "conference",
-    title: "Transforming Data with Intelligence (TDWI)",
-    role: "Speaker",
-    organization: "1105 Media",
-    description:
-      "Gave a talk showcasing the value of an autonomous agent that can diagnose an error in a data pipeline and automatically open a pull request to fix it, with no human in the loop.",
-    links: [],
-  },
-  {
-    type: "appearance",
-    badge: "finance",
-    title: "AI in Finance Forum",
-    role: "Featured speaker",
-    organization: "CFO Leadership",
-    description:
-      "Led a fireside chat exploring the role of the CFO as an AI leader: someone who doesn't need to build models but does need to lead transformation. Attendees gained clarity on building credibility, spotting opportunities, and bringing their teams along for the AI journey.",
-    links: [],
-  },
-  {
-    type: "appearance",
-    badge: "dei",
-    title: "Women in Data Boston",
-    role: "Featured speaker",
-    organization: "Sigma Computing",
-    description:
-      "Delivered keynote on data leadership and women in tech, resulting in all data leader prospects moving forward in the marketing funnel.",
-    links: [],
-  },
-  {
-    type: "appearance",
-    badge: "podcast",
-    title: "Data Science for Finance Professionals",
-    role: "Podcast guest",
-    organization: "FP&A Today",
-    description:
-      "Explored how data science transforms financial analysis and strategic decision-making, highlighting practical applications and the critical role of data-driven insights in modern corporate finance.",
-    links: [
-      {
-        type: "youtube",
-        url: "https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1",
-      },
-      {
-        type: "spotify",
-        url: "https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9",
-      },
-    ],
-  },
-  {
-    type: "appearance",
-    badge: "podcast",
-    title: "How to Pivot to a Career in Tech",
-    role: "Podcast guest",
-    organization: "Ready Set Do",
-    description:
-      "Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.",
-    links: [
-      {
-        type: "youtube",
-        url: "https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3",
-      },
-      {
-        type: "spotify",
-        url: "https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te",
-      },
-    ],
-  },
-  {
-    type: "appearance",
-    badge: "education",
+    skill: "teach",
     title: "Mastering Science Communication",
     role: "Science communicator",
     organization: "Midwest Big Data Hub",
@@ -412,8 +274,7 @@ const PortfolioData = [
     links: [],
   },
   {
-    type: "appearance",
-    badge: "education",
+    skill: "teach",
     title: "Computer Science Career Pathways",
     role: "Panelist",
     organization: "Carlmont High School",
@@ -422,8 +283,7 @@ const PortfolioData = [
     links: [],
   },
   {
-    type: "appearance",
-    badge: "education",
+    skill: "teach",
     title: "CS Education & AP Exam Success",
     role: "Educational advisor",
     organization: "BayCSC",
@@ -432,93 +292,187 @@ const PortfolioData = [
     links: [],
   },
 
-  // ── Videos ────────────────────────────────────────────────────────────────
+  // ── Speak ─────────────────────────────────────────────────────────────────
   {
-    type: "video",
-    kind: "video",
+    skill: "speak",
     title: "Why Render is the fastest path to production",
-    channel: "Render",
-    youtubeId: "vK4IiavkvnQ",
-    views: 10_670_133,
-    published: "2026-02",
-    description: "A Render product video about how to take an app from code to production.",
+    organization: "Render",
+    metric: "10.7M views",
     featured: true,
-  },
-  {
-    type: "video",
-    kind: "series",
-    title: "Crash Course: Code and Programming for Beginners",
-    channel: "Study Hall",
-    youtubeId: "yBFu9HxiD88",
-    url: "https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN",
-    // YouTube shows views per episode, so this total for the series is set by hand.
-    views: 180_000,
-    viewsLabel: "180K+",
-    episodes: 9,
-    published: "2024-03",
-    description: "A 9-episode series that teaches Java and object-oriented programming to beginners.",
-  },
-  {
-    type: "video",
-    kind: "talk",
-    title: "OpenAI Spiked Our Traffic Overnight (TechLeadConf)",
-    channel: "Tech Leadership by GitNation",
-    youtubeId: "IKOWgr3KXk8",
-    views: 3_400,
-    published: "2026-06",
+    summary: "A Render product video about how to take an app from code to production.",
     description:
-      "Live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.",
+      "A Render product video about how to take an app from code to production.",
+    image: "https://i.ytimg.com/vi/vK4IiavkvnQ/hqdefault.jpg",
+    links: [
+      { type: "youtube", url: "https://www.youtube.com/watch?v=vK4IiavkvnQ" },
+    ],
   },
   {
-    type: "video",
-    kind: "talk",
-    title: "What your AI pipeline does when you're not looking (PyAI London at AIE 2026)",
-    channel: "Pydantic",
-    youtubeId: "KaQNo3BSfZM",
-    views: 366,
-    published: "2026-05",
+    skill: "speak",
+    title: "TechLeadConf",
+    role: "Speaker",
+    organization: "GitNation",
+    metric: "3.4K views",
+    featured: true,
+    summary: "A recorded talk with a live demo of a RAG pipeline, traced end to end and deployed on Render.",
     description:
-      "How to make AI agents observable in production, and how Render infrastructure keeps agent runs durable.",
+      "Gave a talk showing engineering leaders how to build for developer experience in a world where developers are both people and AI agents, rethinking tooling, platform decisions, and feedback loops so they serve human and agentic developers alike. Included a live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.",
+    image: "https://i.ytimg.com/vi/IKOWgr3KXk8/hqdefault.jpg",
+    links: [
+      { type: "youtube", url: "https://www.youtube.com/watch?v=IKOWgr3KXk8&t=12s" },
+    ],
   },
   {
-    type: "video",
-    kind: "talk",
-    title: "Welcome to PR.ide: Celebrating LGBTQ+ builders",
-    channel: "Render",
-    // TODO: add the YouTube ID of the opening video. Videos without an ID do not render.
-    youtubeId: "",
-    views: 81,
-    published: "2026-09",
+    skill: "speak",
+    title: "PyAI London @ AI Engineer Europe",
+    role: "Speaker",
+    organization: "Pydantic AI",
     description:
-      "Opening remarks for PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week.",
+      "Spoke at the PyAI London event at the AI Engineer Europe conference, sharing how to build reliable, production-grade observable AI agents and the Render infrastructure that make agentic systems durable at scale.",
+    links: [
+      { type: "youtube", url: "https://www.youtube.com/watch?v=KaQNo3BSfZM&t=369s" },
+    ],
+  },
+  {
+    skill: "speak",
+    title: "PR.ide",
+    role: "Host",
+    organization: "Render",
+    description:
+      "Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.",
+    links: [
+      { type: "website", url: "https://luma.com/8rw9j9t5" },
+    ],
+  },
+  {
+    skill: "speak",
+    title: "Transforming Data with Intelligence (TDWI)",
+    role: "Speaker",
+    organization: "1105 Media",
+    description:
+      "Gave a talk showcasing the value of an autonomous agent that can diagnose an error in a data pipeline and automatically open a pull request to fix it, with no human in the loop.",
+    links: [],
+  },
+  {
+    skill: "speak",
+    title: "AI in Finance Forum",
+    role: "Featured speaker",
+    organization: "CFO Leadership",
+    description:
+      "Led a fireside chat exploring the role of the CFO as an AI leader: someone who doesn't need to build models but does need to lead transformation. Attendees gained clarity on building credibility, spotting opportunities, and bringing their teams along for the AI journey.",
+    links: [],
+  },
+  {
+    skill: "speak",
+    title: "Women in Data Boston",
+    role: "Featured speaker",
+    organization: "Sigma Computing",
+    description:
+      "Delivered keynote on data leadership and women in tech, resulting in all data leader prospects moving forward in the marketing funnel.",
+    links: [],
+  },
+  {
+    skill: "speak",
+    title: "Saturdata",
+    role: "Co-host",
+    organization: "Saturdata",
+    description:
+      "Co-hosted the community podcast humanizing the data world for the next generation.",
+    links: [
+      { type: "youtube", url: "https://www.youtube.com/@SaturdataPod" },
+      { type: "spotify", url: "https://open.spotify.com/show/5QolhKm1jDZzVuHO0S9ZBo" },
+      { type: "linkedin", url: "https://www.linkedin.com/company/saturdata/" },
+      { type: "website", url: "https://saturdata.github.io/" },
+    ],
+  },
+  {
+    skill: "speak",
+    title: "Data Science for Finance Professionals",
+    role: "Podcast guest",
+    organization: "FP&A Today",
+    description:
+      "Explored how data science transforms financial analysis and strategic decision-making, highlighting practical applications and the critical role of data-driven insights in modern corporate finance.",
+    links: [
+      { type: "youtube", url: "https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1" },
+      { type: "spotify", url: "https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9" },
+    ],
+  },
+  {
+    skill: "speak",
+    title: "How to Pivot to a Career in Tech",
+    role: "Podcast guest",
+    organization: "Ready Set Do",
+    description:
+      "Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.",
+    links: [
+      { type: "youtube", url: "https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3" },
+      { type: "spotify", url: "https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te" },
+    ],
+  },
+  {
+    skill: "speak",
+    title: "How does this make my developer's day better?",
+    role: "Interviewee",
+    organization: "HackerNoon",
+    description:
+      "Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.",
+    links: [
+      { type: "website", url: "https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams" },
+    ],
+  },
+  {
+    skill: "speak",
+    title: "From Day One to a Team of Five",
+    role: "Interviewee",
+    organization: "GitNation",
+    description:
+      "Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.",
+    links: [
+      { type: "website", url: "https://gitnation.org/blog/render/" },
+    ],
   },
 
-  // ── Blog posts ────────────────────────────────────────────────────────────
+  // ── Write ─────────────────────────────────────────────────────────────────
   {
-    type: "post",
+    skill: "write",
     title: "Building production AI agents: a data pipeline approach",
-    publication: "Render blog",
-    url: "https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach",
-    published: "2026-12-14",
+    role: "Author",
+    organization: "Render blog",
+    featured: true,
+    summary: "How to treat AI agents as data pipelines so they recover from errors in production.",
+    description:
+      "How treating AI agents as data pipelines improves reliability, error recovery, and observability in production, with Pydantic AI and Render Workflows. Published Dec 14, 2026.",
+    image: "assets/images/projects/production-ai-agents.jpg",
+    links: [
+      { type: "website", url: "https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach" },
+    ],
   },
   {
-    type: "post",
+    skill: "write",
     title: "How to turn your LinkedIn analytics into a year in review",
-    publication: "Render blog",
-    url: "https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review",
-    published: "2026-12-10",
+    role: "Author",
+    organization: "Render blog",
+    description:
+      "How to create a LinkedIn year in review with Wrapped for LinkedIn, from impressions and new followers to top posts and badges. Published Dec 10, 2026.",
+    links: [
+      { type: "website", url: "https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review" },
+    ],
   },
   {
-    type: "post",
-    title: 'What does "production" mean in the era of agentic development?',
-    publication: "Render blog",
-    url: "https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development",
-    published: "2026-11-17",
+    skill: "write",
+    title: "What does \"production\" mean in the era of agentic development?",
+    role: "Author",
+    organization: "Render blog",
+    description:
+      "What production means in the era of agents, with a self-check to try before the next deploy. Published Nov 17, 2026.",
+    links: [
+      { type: "website", url: "https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development" },
+    ],
   },
 ];
 
-// Date of the last manual update to the video view counts
-const VIDEOS_UPDATED = "2026-12-18";
+// Date of the last manual update to the metric values
+const METRICS_UPDATED = "Dec 2026";
 
 // Skills Data
 const SkillsData = [
