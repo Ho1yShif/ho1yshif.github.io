@@ -21,7 +21,7 @@ test("the structured data has the current role", () => {
   const person = JSON.parse(
     html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
   );
-  assert.equal(person.jobTitle, "Developer Relations Engineer");
+  assert.equal(person.jobTitle, "Senior Developer Relations Engineer");
   assert.equal(person.worksFor.name, "Render");
 });
 
@@ -32,6 +32,12 @@ test("every local file in index.html and every work image exists", () => {
       files.push(...[480, image.width].map((w) => `assets/images/work/${image.name}-${w}.webp`));
   }
   for (const file of files) assert.ok(fs.existsSync(path.join(root, file)), file);
+});
+
+test("the resume links open a page, because a file download breaks the Back button on phones", () => {
+  const links = [...html.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>Resume<\/a\s*>/g)].map((m) => m[1]);
+  assert.equal(links.length, 2);
+  for (const link of links) assert.match(link, /\/preview$/);
 });
 
 test("index.html has every contact link of the text files", () => {

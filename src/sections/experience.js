@@ -50,14 +50,8 @@ export function renderExperience(jobs) {
 
   const today = new Date();
   const firstYear = Math.min(...jobs.map((job) => job.from.year));
-  const years = [];
-  for (let year = firstYear; year <= today.getFullYear(); year += 1) {
-    const { left } = barPosition({ from: { year, month: 1 }, to: null }, firstYear, today);
-    const label = el("span", {}, String(year));
-    label.style.left = `${left}%`;
-    // A year that started recently has no space for its label.
-    if (left < 94) years.push(label);
-  }
+  // The set keeps one label if the first year is the current year.
+  const labelYears = [...new Set([firstYear, today.getFullYear()])];
   const yearWidth = barPosition(
     { from: { year: firstYear + 1, month: 1 }, to: null },
     firstYear,
@@ -71,7 +65,11 @@ export function renderExperience(jobs) {
     el(
       "div",
       { className: "axis", "aria-hidden": "true" },
-      el("div", { className: "axis-years" }, years),
+      el(
+        "div",
+        { className: "axis-years" },
+        labelYears.map((year) => el("span", {}, String(year))),
+      ),
     ),
     ...rows,
   );

@@ -9,6 +9,7 @@ import {
   setPressed,
 } from "../dom.js";
 import { createRow } from "../rows.js";
+import { renderSql } from "../sql.js";
 import { LINK_LABELS, getFeatured } from "../work-data.js";
 
 const ROWS_BEFORE_SHOW_ALL = 8;
@@ -25,7 +26,13 @@ const workTable = {
     return this.showAll ? this.items : this.items.slice(0, ROWS_BEFORE_SHOW_ALL);
   },
 
+  query() {
+    if (this.filter === "all") return "select * from work";
+    return `select highlight from work where skill = '${this.filter}'`;
+  },
+
   render() {
+    renderSql(byId("work-sql"), this.query());
     const visible = this.visibleItems();
     byId("work-rows").replaceChildren(...visible.map((item) => this.rows.get(item.id)));
     byId("work-show-all").hidden = this.filter !== "all" || visible.length === this.items.length;
@@ -39,7 +46,7 @@ const workTable = {
     if (animate && document.startViewTransition && !reducedMotion.matches)
       this.renderWithTransition();
     else this.render();
-    byId("work-status").textContent = `${this.visibleItems().length} entries shown`;
+    byId("work-status").textContent = `${this.visibleItems().length} results shown`;
   },
 
   // Give each row a name, so the browser can move it from its old position to its new one.
@@ -114,7 +121,7 @@ export function renderWork(items, categories) {
   // Without categories there are no filters, so show all entries.
   workTable.showAll = !categories.length;
   const showAll = byId("work-show-all");
-  showAll.textContent = `Show all ${items.length} entries`;
+  showAll.textContent = `Show all ${items.length} results`;
   showAll.addEventListener("click", () => {
     workTable.showAll = true;
     workTable.render();
