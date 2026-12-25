@@ -1,4 +1,13 @@
-import { byId, createImage, createLink, createLinkList, createToggleButtons, el, reducedMotion, setPressed } from "../dom.js";
+import {
+  byId,
+  createImage,
+  createLink,
+  createLinkList,
+  createToggleButtons,
+  el,
+  reducedMotion,
+  setPressed,
+} from "../dom.js";
 import { createRow } from "../rows.js";
 import { LINK_LABELS, getFeatured } from "../work-data.js";
 
@@ -24,9 +33,11 @@ const workTable = {
   },
 
   setFilter(filter, { animate = false } = {}) {
-    if (filter !== "all" && !this.categories.some((category) => category.id === filter)) filter = "all";
+    if (filter !== "all" && !this.categories.some((category) => category.id === filter))
+      filter = "all";
     this.filter = filter;
-    if (animate && document.startViewTransition && !reducedMotion.matches) this.renderWithTransition();
+    if (animate && document.startViewTransition && !reducedMotion.matches)
+      this.renderWithTransition();
     else this.render();
     byId("work-status").textContent = `${this.visibleItems().length} entries shown`;
   },
@@ -62,12 +73,13 @@ function createWorkRow(item) {
     { className: "work-line" },
     el("span", { className: "work-title" }, item.title),
     " ",
-    el("span", { className: "work-organization" }, item.organization)
+    el("span", { className: "work-organization" }, item.organization),
   );
   const links = item.links.map(({ type, url }) => ({ text: LINK_LABELS[type], url }));
   return createRow(`work/${item.id}`, label, [
     el("p", {}, item.description),
-    item.image && createImage(item.image, { sizes: "(max-width: 50em) 90vw, 26rem", deferred: true }),
+    item.image &&
+      createImage(item.image, { sizes: "(max-width: 50em) 90vw, 26rem", deferred: true }),
     links.length > 0 && createLinkList(links),
   ]);
 }
@@ -80,9 +92,9 @@ export function renderWork(items, categories) {
         { className: "card" },
         createImage(item.image, { sizes: "(max-width: 50em) 90vw, 524px" }),
         el("h3", {}, createLink({ text: item.title, url: item.links[0].url })),
-        el("p", {}, item.summary)
-      )
-    )
+        el("p", {}, item.summary),
+      ),
+    ),
   );
 
   workTable.items = items;
@@ -95,7 +107,7 @@ export function renderWork(items, categories) {
     createToggleButtons(
       filters,
       [{ id: "all", label: "All" }, ...categories.map(({ id, name }) => ({ id, label: name }))],
-      (id) => workTable.setFilter(id, { animate: true })
+      (id) => workTable.setFilter(id, { animate: true }),
     );
   }
 

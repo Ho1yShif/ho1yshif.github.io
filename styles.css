@@ -55,7 +55,10 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--cream);
-  font: 400 1.0625rem/1.5 "Figtree", system-ui, sans-serif;
+  font:
+    400 1.0625rem/1.5 "Figtree",
+    system-ui,
+    sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -222,7 +225,10 @@ section,
 
 /* ===== SQL ===== */
 .sql {
-  font: 400 clamp(0.8125rem, 4.2vw, 1rem)/1.6 "IBM Plex Mono", ui-monospace, monospace;
+  font:
+    400 clamp(0.8125rem, 4.2vw, 1rem)/1.6 "IBM Plex Mono",
+    ui-monospace,
+    monospace;
   white-space: pre-wrap;
 }
 
@@ -461,13 +467,17 @@ h1 {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
-  transition: grid-template-rows 180ms ease, visibility 0s 180ms;
+  transition:
+    grid-template-rows 180ms ease,
+    visibility 0s 180ms;
 }
 
 .row.is-open .row-panel {
   grid-template-rows: 1fr;
   visibility: visible;
-  transition: grid-template-rows 240ms ease, visibility 0s;
+  transition:
+    grid-template-rows 240ms ease,
+    visibility 0s;
 }
 
 .row-clip {

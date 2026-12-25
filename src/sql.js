@@ -16,7 +16,9 @@ function colorSql(sql) {
 }
 
 export function renderSql(code, sql) {
-  code.replaceChildren(...colorSql(sql).map(({ text, className }) => el("span", { className }, text)));
+  code.replaceChildren(
+    ...colorSql(sql).map(({ text, className }) => el("span", { className }, text)),
+  );
 }
 
 export function countResults(count) {

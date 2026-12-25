@@ -4,7 +4,12 @@ import { setRowOpen } from "./rows.js";
 import { revealWork, setWorkFilter } from "./sections/work.js";
 
 // Old section links open the work table with the matching filter.
-const OLD_SECTION_FILTERS = { projects: "build", videos: "speak", appearances: "speak", writing: "write" };
+const OLD_SECTION_FILTERS = {
+  projects: "build",
+  videos: "speak",
+  appearances: "speak",
+  writing: "write",
+};
 
 // Open the content for an address such as "#work/trender" or "#writing".
 // Return false when the browser can handle the address without help.

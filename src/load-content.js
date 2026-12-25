@@ -24,22 +24,24 @@ export async function loadContent(readText) {
     }
   }
 
-  const [work, career, skills, faqs, acknowledgements, experienceText, categoryText, about] = await Promise.all([
-    readJson("work.json", { metricsUpdated: "", items: [] }),
-    readJson("career.json", { accomplishments: [], subjectsTaught: [] }),
-    readJson("skills.json", []),
-    readJson("faqs.json", []),
-    readJson("acknowledgements.json", []),
-    read("experience.md"),
-    read("work-categories.md"),
-    read("about.txt"),
-  ]);
+  const [work, career, skills, faqs, acknowledgements, experienceText, categoryText, about] =
+    await Promise.all([
+      readJson("work.json", { metricsUpdated: "", items: [] }),
+      readJson("career.json", { accomplishments: [], subjectsTaught: [] }),
+      readJson("skills.json", []),
+      readJson("faqs.json", []),
+      readJson("acknowledgements.json", []),
+      read("experience.md"),
+      read("work-categories.md"),
+      read("about.txt"),
+    ]);
 
   const { roles, errors: roleErrors } = parseExperience(experienceText);
   const { categories, errors: categoryErrors } = parseWorkCategories(categoryText);
   errors.push(...roleErrors, ...categoryErrors);
   // If one of the two files did not load, every title would be an error.
-  if (work.items.length && categories.length) errors.push(...checkCategories(categories, work.items));
+  if (work.items.length && categories.length)
+    errors.push(...checkCategories(categories, work.items));
 
   return {
     work: addSkills(work.items, categories),

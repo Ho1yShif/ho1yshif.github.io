@@ -21,7 +21,5 @@ export function addSkills(work, categories) {
 
 // Return the featured entries in the order of their cards.
 export function getFeatured(work) {
-  return work
-    .filter((item) => item.featured)
-    .sort((a, b) => a.featured - b.featured);
+  return work.filter((item) => item.featured).sort((a, b) => a.featured - b.featured);
 }

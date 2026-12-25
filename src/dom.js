@@ -36,7 +36,13 @@ export function createImage(image, { sizes, deferred = false }) {
   const file = (width) => `assets/images/work/${image.name}-${width}.webp`;
   const src = file(image.width);
   const srcset = `${file(480)} 480w, ${src} ${image.width}w`;
-  const node = el("img", { loading: "lazy", alt: "", width: image.width, height: image.height, sizes });
+  const node = el("img", {
+    loading: "lazy",
+    alt: "",
+    width: image.width,
+    height: image.height,
+    sizes,
+  });
   // Set srcset before src, so the browser does not request the large file first.
   if (deferred) Object.assign(node.dataset, { srcset, src });
   else Object.assign(node, { srcset, src });
@@ -51,10 +57,11 @@ export function createToggleButtons(container, options, onSelect) {
       button.dataset.id = id;
       button.addEventListener("click", () => onSelect(id));
       return button;
-    })
+    }),
   );
 }
 
 export function setPressed(container, id) {
-  for (const button of container.children) button.setAttribute("aria-pressed", String(button.dataset.id === id));
+  for (const button of container.children)
+    button.setAttribute("aria-pressed", String(button.dataset.id === id));
 }

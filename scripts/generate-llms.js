@@ -103,7 +103,9 @@ export function buildFull({ work, metricsUpdated, categories, experience, about,
 async function main() {
   const content = await loadContent(readContentFile);
   if (content.errors.length) {
-    console.error(`Fix these problems, then run "npm run llms" again:\n- ${content.errors.join("\n- ")}`);
+    console.error(
+      `Fix these problems, then run "npm run llms" again:\n- ${content.errors.join("\n- ")}`,
+    );
     process.exit(1);
   }
   fs.writeFileSync(path.join(root, "llms.txt"), buildIndex());

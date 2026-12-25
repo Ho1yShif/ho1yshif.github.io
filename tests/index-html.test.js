@@ -18,7 +18,9 @@ test("the pronouns come after the name, and the first screen has no numbers", ()
 });
 
 test("the structured data has the current role", () => {
-  const person = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const person = JSON.parse(
+    html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
+  );
   assert.equal(person.jobTitle, "Developer Relations Engineer");
   assert.equal(person.worksFor.name, "Render");
 });
@@ -26,7 +28,8 @@ test("the structured data has the current role", () => {
 test("every local file in index.html and every work image exists", () => {
   const files = [...html.matchAll(/(?:href|src)="([^"#:]+)"/g)].map((m) => m[1]);
   for (const { image } of JSON.parse(readContentFile("work.json")).items) {
-    if (image) files.push(...[480, image.width].map((w) => `assets/images/work/${image.name}-${w}.webp`));
+    if (image)
+      files.push(...[480, image.width].map((w) => `assets/images/work/${image.name}-${w}.webp`));
   }
   for (const file of files) assert.ok(fs.existsSync(path.join(root, file)), file);
 });
@@ -37,6 +40,11 @@ test("index.html has every contact link of the text files", () => {
 
 test("index.html preloads every module in src", () => {
   const tags = [...html.matchAll(/<link\s+rel="modulepreload"\s+href="([^"]+)"/g)].map((m) => m[1]);
-  const files = fs.readdirSync(path.join(root, "src"), { recursive: true }).filter((file) => file.endsWith(".js"));
-  assert.deepEqual(tags.sort(), files.map((file) => `src/${file.replaceAll(path.sep, "/")}`).sort());
+  const files = fs
+    .readdirSync(path.join(root, "src"), { recursive: true })
+    .filter((file) => file.endsWith(".js"));
+  assert.deepEqual(
+    tags.sort(),
+    files.map((file) => `src/${file.replaceAll(path.sep, "/")}`).sort(),
+  );
 });

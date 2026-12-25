@@ -22,13 +22,21 @@ test("there are 28 work entries with unique ids and 13 roles", () => {
 test("each filter has the expected number of entries", () => {
   assert.deepEqual(
     content.categories.map((c) => [c.name, content.work.filter((w) => w.skill === c.id).length]),
-    [["Build", 6], ["Teach", 7], ["Speak", 12], ["Write", 3]]
+    [
+      ["Build", 6],
+      ["Teach", 7],
+      ["Speak", 12],
+      ["Write", 3],
+    ],
   );
 });
 
 test("the featured cards are in the chosen order, with an image and a summary", () => {
   const featured = getFeatured(content.work);
-  assert.deepEqual(featured.map((w) => w.id), ["render-video", "lua-learning", "ask-render"]);
+  assert.deepEqual(
+    featured.map((w) => w.id),
+    ["render-video", "lua-learning", "ask-render"],
+  );
   for (const w of featured) assert.ok(w.image && w.summary && w.links.length, w.title);
 });
 
@@ -45,11 +53,15 @@ test("every FAQ has a query, and no FAQ repeats a first-screen question", () => 
 });
 
 test("content files have no HTML codes, which the page would show as text", () => {
-  for (const job of content.experience) for (const result of job.results) assert.doesNotMatch(result, /&#?\w+;/);
+  for (const job of content.experience)
+    for (const result of job.results) assert.doesNotMatch(result, /&#?\w+;/);
 });
 
 test("the table starts with Crash Course and TechLeadConf", () => {
-  assert.deepEqual(content.work.slice(0, 2).map((w) => w.id), ["crash-course", "techleadconf"]);
+  assert.deepEqual(
+    content.work.slice(0, 2).map((w) => w.id),
+    ["crash-course", "techleadconf"],
+  );
 });
 
 test("work entries without links are at the end of the table", () => {
@@ -62,18 +74,28 @@ test("every work entry has an organization", () => {
 });
 
 test("the current roles question lists the roles without an end date", () => {
-  assert.deepEqual(answer("now").map((r) => [r.text, r.link.text, r.link.url]), [
-    ["Developer Relations Engineer", "Render", "https://render.com"],
-    ["Founder", "Saturdata", "https://saturdata.github.io/"],
-    ["Educational Curriculum Designer", "Torpedo Software", "https://www.roblox.com/games/1334669864/Lua-Learning"],
-    ["Content Creator", "LinkedIn", "https://www.linkedin.com/in/shifra-williams"],
-  ]);
+  assert.deepEqual(
+    answer("now").map((r) => [r.text, r.link.text, r.link.url]),
+    [
+      ["Developer Relations Engineer", "Render", "https://render.com"],
+      ["Founder", "Saturdata", "https://saturdata.github.io/"],
+      [
+        "Educational Curriculum Designer",
+        "Torpedo Software",
+        "https://www.roblox.com/games/1334669864/Lua-Learning",
+      ],
+      ["Content Creator", "LinkedIn", "https://www.linkedin.com/in/shifra-williams"],
+    ],
+  );
 });
 
 test("the accomplishments question sorts by pride and stops at three", () => {
   const career = [1, 4, 2, 3].map((pride) => ({ highlight: `h${pride}`, url: "u", pride }));
   const rows = answer("accomplishments", { ...content, career });
-  assert.deepEqual(rows.map((r) => r.link.text), ["h4", "h3", "h2"]);
+  assert.deepEqual(
+    rows.map((r) => r.link.text),
+    ["h4", "h3", "h2"],
+  );
 });
 
 test("the teaching question lists five subjects", () => assert.equal(answer("taught").length, 5));
