@@ -104,7 +104,12 @@
     <link rel="modulepreload" href="src/sections/faqs.js" />
     <link rel="modulepreload" href="src/sections/questions.js" />
     <link rel="modulepreload" href="src/sections/work.js" />
-    <script type="module" src="src/main.js"></script>
+    <!-- If a module does not load, show the header links without the menu. -->
+    <script
+      type="module"
+      src="src/main.js"
+      onerror="document.documentElement.classList.remove('js')"
+    ></script>
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to Work</a>
