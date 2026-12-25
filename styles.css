@@ -337,10 +337,29 @@ section,
 }
 
 :root:not([data-theme="light"]) .icon-moon,
-:root[data-theme="light"] .icon-sun,
-[aria-expanded="false"] > .icon-close,
-[aria-expanded="true"] > .icon-open {
+:root[data-theme="light"] .icon-sun {
   display: none;
+}
+
+/* The three lines of the menu icon change to an X when the menu opens. */
+.menu-button path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+.menu-button[aria-expanded="true"] path:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] path:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button[aria-expanded="true"] path:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
 }
 
 /* Below 801px, the links are in a menu that opens below the header. */
@@ -1082,6 +1101,7 @@ h1 {
     scroll-behavior: auto;
   }
 
+  .menu-button path,
   .answer,
   .answer.is-hidden,
   .row-panel,
