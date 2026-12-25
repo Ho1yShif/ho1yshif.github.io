@@ -378,8 +378,14 @@ h1 {
   padding-top: 1rem;
 }
 
+.output .sql {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: var(--page);
+}
+
 .answer {
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
   transition: opacity 350ms ease;
 }
 
@@ -618,6 +624,10 @@ h1 {
   max-width: none;
 }
 
+#experience .row.is-open {
+  background: none;
+}
+
 .job {
   display: grid;
 }
@@ -656,6 +666,11 @@ h1 {
 /* ===== FAQs, acknowledgements, footer ===== */
 #faqs {
   padding-top: 3.5rem;
+}
+
+/* A solid color covers the gradient behind open and closed rows. */
+#faqs .row {
+  background: var(--surface);
 }
 
 /* The query uses the full width, so it stays on one line on wide screens. */
