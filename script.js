@@ -547,7 +547,6 @@ function renderFeaturedWork() {
             </div>
             <div class="work-card-body">
                 <h3 class="work-card-title">${item.title}</h3>
-                <p class="work-role">${workRole(item)}</p>
                 <p class="work-card-summary">${item.summary}</p>
                 ${item.metric ? `<p class="work-card-metric">${item.metric}</p>` : ''}
             </div>

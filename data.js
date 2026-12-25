@@ -437,11 +437,8 @@ const PortfolioData = [
     title: "Building production AI agents: a data pipeline approach",
     role: "Author",
     organization: "Render blog",
-    featured: true,
-    summary: "How to treat AI agents as data pipelines so they recover from errors in production.",
     description:
       "How treating AI agents as data pipelines improves reliability, error recovery, and observability in production, with Pydantic AI and Render Workflows. Published Dec 14, 2026.",
-    image: "assets/images/projects/production-ai-agents.jpg",
     links: [
       { type: "website", url: "https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach" },
     ],
@@ -462,8 +459,11 @@ const PortfolioData = [
     title: "What does \"production\" mean in the era of agentic development?",
     role: "Author",
     organization: "Render blog",
+    featured: true,
+    summary: "What production means in the era of agents, with a self-check to try before your next deploy.",
     description:
       "What production means in the era of agents, with a self-check to try before the next deploy. Published Nov 17, 2026.",
+    image: "assets/images/projects/production-meaning.jpg",
     links: [
       { type: "website", url: "https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development" },
     ],
