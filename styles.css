@@ -144,7 +144,8 @@ section,
   scroll-margin-top: var(--header-height);
 }
 
-.row {
+.row,
+.filters {
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
@@ -270,13 +271,15 @@ section,
   display: none;
 }
 
-@media (max-height: 499px) {
+/* Short screens, and large text that wraps the header. */
+@media (max-height: 499px), (max-width: 19.9em) {
   .site-header {
     position: static;
   }
 
   section,
   .row,
+  .filters,
   #skills {
     scroll-margin-top: 0.5rem;
   }

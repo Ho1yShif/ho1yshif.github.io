@@ -166,7 +166,7 @@ Podcast guest, Ready Set Do
 
 Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.
 
-Links: [youtube](https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3), [spotify](https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te)
+Links: [youtube](https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3), [website](https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te)
 
 #### How does this make my developer's day better?
 

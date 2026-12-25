@@ -222,7 +222,7 @@ const PortfolioData = [
       "Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.",
     links: [
       { type: "youtube", url: "https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3" },
-      { type: "spotify", url: "https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te" },
+      { type: "website", url: "https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te" },
     ],
   },
   {

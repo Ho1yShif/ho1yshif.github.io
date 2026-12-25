@@ -77,3 +77,8 @@ test("the text files put Work before Experience and say their", () => {
     assert.ok(text.search(/^(## |- \[)Work/m) < text.search(/^(## |- \[)Experience/m));
   }
 });
+
+test("each Spotify link goes to Spotify", () => {
+  const links = site.db.work.flatMap((w) => w.links).filter((l) => l.type === "spotify");
+  for (const l of links) assert.match(l.url, /^https:\/\/open\.spotify\.com\//);
+});

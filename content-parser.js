@@ -4,7 +4,10 @@
   if (typeof module !== "undefined") module.exports = factory();
   else root.ContentParser = factory();
 })(globalThis, function () {
-  const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const MONTHS = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+  ];
 
   function slugify(text) {
     return text
@@ -26,11 +29,12 @@
       .filter((line) => line.text);
   }
 
-  // "Dec 2025" becomes { year: 2025, month: 12 }. Return null if it is not a date.
+  // Months can be short or full names. "Dec 2025" becomes { year: 2025, month: 12 }. Return null if it is not a date.
   function parseMonth(text) {
     const match = /^([a-z]+)\.? (\d{4})$/i.exec(text);
     if (!match) return null;
-    const month = MONTHS.indexOf(match[1].slice(0, 3).toLowerCase()) + 1;
+    const name = match[1].toLowerCase();
+    const month = name.length < 3 ? 0 : MONTHS.findIndex((full) => full.startsWith(name)) + 1;
     return month ? { year: Number(match[2]), month } : null;
   }
 
@@ -94,7 +98,8 @@
       } else if (/^role$/i.test(field[1])) {
         block.role.role = field[2];
       } else if (/^link$/i.test(field[1])) {
-        block.role.link = field[2];
+        if (/^https?:\/\//.test(field[2])) block.role.link = field[2];
+        else report(`the link must start with https://: "${field[2]}"`);
       } else if (/^related$/i.test(field[1])) {
         block.role.related.push(field[2]);
       } else {
@@ -190,7 +195,7 @@
   function parseInline(text) {
     const parts = [];
     let end = 0;
-    for (const match of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    for (const match of text.matchAll(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g)) {
       if (match.index > end) parts.push({ text: text.slice(end, match.index) });
       parts.push({ text: match[1], url: match[2] });
       end = match.index + match[0].length;

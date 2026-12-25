@@ -457,7 +457,7 @@ function renderQuestions(db) {
 // Open the content for an address such as "#work/trender" or "#writing".
 // Return false when the browser can handle the address without help.
 function openAddress(hash, { filter, behavior } = {}) {
-  let id = decodeURIComponent(hash.slice(1));
+  let id = hash.slice(1);
   if (Object.hasOwn(OLD_SECTION_FILTERS, id)) {
     filter = OLD_SECTION_FILTERS[id];
     id = "work";
@@ -473,7 +473,9 @@ function openAddress(hash, { filter, behavior } = {}) {
     setRowOpen(target, true);
     target.querySelector(".row-button").focus({ preventScroll: true });
   }
-  target.scrollIntoView({ behavior });
+  // The filters are below the featured work, so scroll to them to show the filtered table.
+  const filters = byId("work-filters");
+  (filter && !filters.hidden ? filters : target).scrollIntoView({ behavior });
   return true;
 }
 

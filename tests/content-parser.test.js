@@ -145,3 +145,22 @@ test("keeps a role that starts in the future inside the chart", () => {
   const { left, width } = barPosition({ from: { year: 2030, month: 1 }, to: null }, 2021, new Date(2022, 5, 15));
   assert.deepEqual([left, width], [100, 0]);
 });
+
+test("reports a month that only starts like a real month", () => {
+  const { errors } = parseExperience(PROSE.replace("Jan 2022 to", "Marble 2022 to"));
+  assert.match(errors.join(), /Marble 2022/);
+});
+
+test("reads full month names", () => {
+  const { roles } = parseExperience(PROSE.replace("Jan 2022 to", "January 2022 to"));
+  assert.equal(roles[0].from.month, 1);
+});
+
+test("reports a link that is not a full web address", () => {
+  const { errors } = parseExperience(RENDER.replace("https://render.com", "render.com"));
+  assert.match(errors.join(), /line 5.*render\.com/);
+});
+
+test("keeps parentheses inside a link address", () => {
+  assert.deepEqual(parseInline("[a](https://x.org/b_(c)) d"), [{ text: "a", url: "https://x.org/b_(c)" }, { text: " d" }]);
+});
