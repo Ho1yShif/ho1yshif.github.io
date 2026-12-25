@@ -21,6 +21,7 @@
   --page: #08110e;
   --glow: #132a22;
   --surface: #182e26;
+  --code: var(--page);
   --line: #36574a;
   --text: #fbf6ea;
   --muted: #c8d4ca;
@@ -44,12 +45,13 @@
 
 :root[data-theme="light"] {
   --page: #fbf8ef;
-  --glow: #e2ecd2;
-  --surface: #eef3e2;
-  --line: #c2d2b2;
+  --glow: #d5e9dc;
+  --surface: #e2f0e7;
+  --code: #f5fbf7;
+  --line: #b3d0bf;
   --text: #14241c;
   --muted: #46584e;
-  --accent: #4d6b2f;
+  --accent: #1f6b47;
   --past: #5f7d6c;
   --sql-table: #17606e;
   --sql-string: #96482a;
@@ -487,7 +489,7 @@ h1 {
 .output .sql {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-small);
-  background: var(--page);
+  background: var(--code);
 }
 
 .answer {
