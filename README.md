@@ -63,10 +63,15 @@ To show an entry as a card above the table, give it an image, a `summary`, and a
 | --- | --- |
 | `index.html` | Page structure and metadata |
 | `styles.css` | Dark theme, with colors as variables at the top |
-| `src/main.js` | Questions, filters, rows that open, and links inside the page |
-| `src/parse-content.js` | Reads the content files for the page and for `npm run llms` |
+| `content/` | The text and data of the page |
+| `src/main.js` | Loads the content and renders each section |
+| `src/load-content.js`, `src/parse-content.js` | Read and check the content, for the page and for `npm run llms` |
+| `src/sections/` | One file for each section of the page |
+| `src/navigation.js` | Links inside the page |
 | `scripts/generate-llms.js` | Writes the text files |
-| `tests/` | Tests for the parser, the data, and `index.html` |
+| `tests/` | Tests for the content, the parsers, the text files, and `index.html` |
+
+When you add a file to `src/`, also add a `modulepreload` tag for it in `index.html`.
 
 The fonts are [Figtree](https://github.com/erikdkennedy/figtree) and [IBM Plex Mono](https://github.com/IBM/plex). Their licenses are in `assets/fonts/`.
 
