@@ -336,9 +336,22 @@ section,
   stroke-linecap: round;
 }
 
-:root:not([data-theme="light"]) .icon-moon,
+/* The two theme icons are in the same place. One turns and fades out while the other fades in. */
+.theme-toggle svg {
+  position: absolute;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+:root:not([data-theme="light"]) .icon-moon {
+  transform: rotate(-90deg) scale(0.5);
+  opacity: 0;
+}
+
 :root[data-theme="light"] .icon-sun {
-  display: none;
+  transform: rotate(90deg) scale(0.5);
+  opacity: 0;
 }
 
 /* The three lines of the menu icon change to an X when the menu opens. */
@@ -1101,6 +1114,7 @@ h1 {
     scroll-behavior: auto;
   }
 
+  .theme-toggle svg,
   .menu-button path,
   .answer,
   .answer.is-hidden,
