@@ -46,6 +46,8 @@ Fetch content with `cache: "no-cache"` and without preload tags. A preload tag s
 
 ## Layout changes
 
+Make each change for desktop and for mobile.
+
 Run `npm run dev` and look at the page at 320, 390, 800, 801, and 1440 pixels wide. The layout changes at 801. Check with a row open, with a work filter on, and with reduced motion.
 
 ## Writing
