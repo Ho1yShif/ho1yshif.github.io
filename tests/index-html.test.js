@@ -30,3 +30,9 @@ test("every local file in index.html and every work image exists", () => {
   }
   for (const file of files) assert.ok(fs.existsSync(path.join(root, file)), file);
 });
+
+test("the resume links open a page, because a file download breaks the Back button on phones", () => {
+  const links = [...html.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>Resume<\/a>/g)].map((m) => m[1]);
+  assert.equal(links.length, 2);
+  for (const link of links) assert.match(link, /\/preview$/);
+});
