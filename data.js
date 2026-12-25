@@ -297,7 +297,7 @@ const PortfolioData = [
     skill: "speak",
     title: "Why Render is the fastest path to production",
     organization: "Render",
-    metric: "10.7M views",
+    metric: "10M+ views",
     featured: true,
     summary: "A Render product video about how to take an app from code to production.",
     description:

@@ -220,7 +220,7 @@ Delivered comprehensive workshop on computer science education pathways and AP e
 
 #### Why Render is the fastest path to production
 
-Render, 10.7M views
+Render, 10M+ views
 
 A Render product video about how to take an app from code to production.
 
