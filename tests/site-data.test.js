@@ -11,22 +11,22 @@ const answer = (id) => site.data.Questions.find((q) => q.id === id).answer(site.
 
 test("the content files have no errors", () => assert.deepEqual(site.errors, []));
 
-test("there are 29 work entries with unique ids and 13 roles", () => {
-  assert.equal(site.db.work.length, 29);
-  assert.equal(new Set(site.db.work.map((w) => w.id)).size, 29);
+test("there are 28 work entries with unique ids and 13 roles", () => {
+  assert.equal(site.db.work.length, 28);
+  assert.equal(new Set(site.db.work.map((w) => w.id)).size, 28);
   assert.equal(site.db.experience.length, 13);
 });
 
 test("each filter has the expected number of entries", () => {
   assert.deepEqual(
     site.categories.map((c) => [c.name, site.db.work.filter((w) => w.skill === c.id).length]),
-    [["Build", 6], ["Teach", 8], ["Speak", 12], ["Write", 3]]
+    [["Build", 6], ["Teach", 7], ["Speak", 12], ["Write", 3]]
   );
 });
 
 test("the featured cards are in the chosen order, with an image and a summary", () => {
   const featured = getFeatured(site.db.work);
-  assert.deepEqual(featured.map((w) => w.id), ["render-video", "class-constructors", "lua-learning", "ask-render"]);
+  assert.deepEqual(featured.map((w) => w.id), ["render-video", "lua-learning", "ask-render"]);
   for (const w of featured) assert.ok(w.image && w.summary && w.links.length, w.title);
 });
 

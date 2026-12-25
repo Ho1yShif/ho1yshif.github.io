@@ -15,7 +15,6 @@ Each title must match its title in data.js. Run "npm run llms" before you push t
 
 ## Teach
 
-- Chaining class constructors is like Lego
 - Lua Learning
 - Code and programming for beginners
 - Localhost
