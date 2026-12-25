@@ -1,7 +1,7 @@
 <!--
 This file sets the category of each work entry. The headings are the filter buttons.
 To change a category, move the line under a different heading, save, and reload the page.
-Each title must match its title in data.js. Run "npm run llms" before you push to check.
+Each title must match its title in work.json. Run "npm run llms" before you push to check.
 -->
 
 ## Build
@@ -15,7 +15,7 @@ Each title must match its title in data.js. Run "npm run llms" before you push t
 
 ## Teach
 
-- Lua Learning
+- Lua learning
 - Code and programming for beginners
 - Localhost
 - AI Coding Summit
@@ -29,7 +29,7 @@ Each title must match its title in data.js. Run "npm run llms" before you push t
 - TechLeadConf
 - PyAI London @ AI Engineer Europe
 - PR.ide
-- Transforming Data with Intelligence (TDWI)
+- Transforming Data with Intelligence
 - AI in Finance Forum
 - Women in Data Boston
 - Saturdata

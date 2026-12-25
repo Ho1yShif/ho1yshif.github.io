@@ -1,25 +1,31 @@
 {
-  "name": "ho1yshif.github.ioo",
+  "name": "ho1yshif.github.io",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "description": "Shifra Williams' portfolio website - A modern, responsive portfolio showcasing skills, projects, and expertise in data science and technology.",
-  "main": "script.js",
   "scripts": {
-    "dev": "live-server --port=3000 --host=localhost",
+    "dev": "browser-sync start --server --port 3000 --files index.html styles.css \"src/**\" \"content/**\"",
     "test": "node --test tests/*.test.js",
-    "llms": "node scripts/generate-llms.js"
+    "llms": "node scripts/generate-llms.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Ho1yShif/ho1yshif.github.io.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Shifra Williams",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/Ho1yShif/ho1yshif.github.io/issues"
   },
   "homepage": "https://github.com/Ho1yShif/ho1yshif.github.io#readme",
   "devDependencies": {
-    "live-server": "^1.2.2"
+    "@eslint/js": "^10.0.1",
+    "browser-sync": "^3.0.4",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }

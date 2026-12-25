@@ -1,0 +1,26 @@
+{
+  "accomplishments": [
+    {
+      "highlight": "11M+ views on YouTube",
+      "url": "https://www.youtube.com/watch?v=vK4IiavkvnQ",
+      "pride": 3
+    },
+    {
+      "highlight": "180K+ programming course views",
+      "url": "https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN",
+      "pride": 2
+    },
+    {
+      "highlight": "PR.ide event celebrating LGBTQ+ developers",
+      "url": "https://www.youtube.com/watch?v=1dZmv6q_ZqI&list=PLGtxBdM7nRLU",
+      "pride": 1
+    }
+  ],
+  "subjectsTaught": [
+    "Software engineering",
+    "Data science",
+    "Data analytics",
+    "Writing",
+    "Mathematics"
+  ]
+}

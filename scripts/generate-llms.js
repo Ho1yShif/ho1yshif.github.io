@@ -1,14 +1,15 @@
-// Generate llms.txt and llms-full.txt from data.js and the files in content/.
+// Generate llms.txt and llms-full.txt from the files in content/.
 // Run with: npm run llms
-const fs = require("fs");
-const path = require("path");
-const parser = require("../content-parser.js");
-const data = require("../data.js");
+import fs from "node:fs";
+import path from "node:path";
+import { loadContent } from "../src/load-content.js";
+
+const root = path.join(import.meta.dirname, "..");
 
 const siteUrl = "https://ho1yshif.github.io";
 
 const summary =
-  "Shifra Williams is a Developer Relations Engineer and Data Scientist. " +
+  "Shifra Williams is a Senior Developer Relations Engineer and Data Scientist. " +
   "This site lists their experience, work, and skills.";
 
 const sections = [
@@ -19,41 +20,25 @@ const sections = [
   { id: "faqs", title: "FAQs", text: "Short answers to common questions" },
 ];
 
-const contactLinks = [
+export const contactLinks = [
   ["LinkedIn", "https://www.linkedin.com/in/shifra-williams/"],
   ["GitHub", "https://github.com/Ho1yShif/"],
   ["GitHub Sponsors", "https://github.com/sponsors/Ho1yShif"],
   ["Email", "mailto:shifraisaacs@gmail.com"],
 ];
 
-// Read all content. The errors list has a message for each problem in the content files.
-function loadSite(root) {
-  const read = (name) => fs.readFileSync(path.join(root, "content", name), "utf8");
-  const { roles, errors: roleErrors } = parser.parseExperience(read("experience.md"));
-  const { categories, errors: categoryErrors } = parser.parseWorkCategories(read("work-categories.md"));
-  return {
-    data,
-    categories,
-    about: read("about.txt").trim(),
-    db: {
-      experience: roles,
-      work: parser.addSkills(data.PortfolioData, categories),
-      career: data.CareerData,
-      subjectsTaught: data.SubjectsTaughtData,
-    },
-    errors: [
-      ...roleErrors,
-      ...categoryErrors,
-      ...parser.checkCategories(categories, data.PortfolioData),
-    ],
-  };
+export function readContentFile(name) {
+  return fs.readFileSync(path.join(root, "content", name), "utf8");
 }
 
-function linkList(links) {
-  return links.map((link) => `[${link.type}](${link.url})`).join(", ");
+const contactLines = contactLinks.map(([name, url]) => `- [${name}](${url})`);
+
+// A work link has a type, and an FAQ link has text.
+function formatLinks(links) {
+  return `Links: ${links.map(({ text, type, url }) => `[${text ?? type}](${url})`).join(", ")}`;
 }
 
-function buildIndex() {
+export function buildIndex() {
   return [
     "# Shifra Williams",
     "",
@@ -69,7 +54,7 @@ function buildIndex() {
     "",
     "## Contact",
     "",
-    ...contactLinks.map(([name, url]) => `- [${name}](${url})`),
+    ...contactLines,
     "",
     "## Optional",
     "",
@@ -78,22 +63,22 @@ function buildIndex() {
   ].join("\n");
 }
 
-function buildFull({ data, categories, about, db }) {
+export function buildFull({ work, metricsUpdated, categories, experience, about, skills, faqs }) {
   const out = ["# Shifra Williams", "", `> ${summary}`, "", `Source: ${siteUrl}/`, ""];
 
-  out.push("## Work", "", `Counts are as of ${data.METRICS_UPDATED}.`, "");
+  out.push("## Work", "", `Counts are as of ${metricsUpdated}.`, "");
   for (const category of categories) {
     out.push(`### ${category.name}`, "");
-    for (const item of db.work.filter((entry) => entry.skill === category.id)) {
+    for (const item of work.filter((entry) => entry.skill === category.id)) {
       out.push(`#### ${item.title}`, "");
       out.push([item.role, item.organization, item.metric].filter(Boolean).join(", "), "");
       out.push(item.description, "");
-      if (item.links.length) out.push(`Links: ${linkList(item.links)}`, "");
+      if (item.links.length) out.push(formatLinks(item.links), "");
     }
   }
 
   out.push("## Experience", "");
-  for (const job of db.experience) {
+  for (const job of experience) {
     out.push(`### ${job.role}, ${job.organization}`, "", job.dates, "");
     if (job.results.length) out.push(...job.results.map((result) => `- ${result}`), "");
   }
@@ -101,32 +86,31 @@ function buildFull({ data, categories, about, db }) {
   out.push("## About", "", about, "");
 
   out.push("## Skills", "");
-  out.push(...data.SkillsData.map((group) => `- ${group.category}: ${group.tags.join(", ")}`), "");
+  out.push(...skills.map((group) => `- ${group.category}: ${group.tags.join(", ")}`), "");
 
   out.push("## FAQs", "");
-  for (const faq of data.FaqData) {
+  for (const faq of faqs) {
     out.push(`### ${faq.question}`, "", faq.answer, "");
-    if (faq.links) out.push(`Links: ${faq.links.map((link) => `[${link.text}](${link.url})`).join(", ")}`, "");
+    if (faq.links) out.push(formatLinks(faq.links), "");
   }
 
   out.push("## Contact", "");
-  out.push(...contactLinks.map(([name, url]) => `- [${name}](${url})`), "");
+  out.push(...contactLines, "");
 
   return out.join("\n");
 }
 
-function main() {
-  const root = path.join(__dirname, "..");
-  const site = loadSite(root);
-  if (site.errors.length) {
-    console.error(`Fix these problems, then run "npm run llms" again:\n- ${site.errors.join("\n- ")}`);
+async function main() {
+  const content = await loadContent(readContentFile);
+  if (content.errors.length) {
+    console.error(
+      `Fix these problems, then run "npm run llms" again:\n- ${content.errors.join("\n- ")}`,
+    );
     process.exit(1);
   }
   fs.writeFileSync(path.join(root, "llms.txt"), buildIndex());
-  fs.writeFileSync(path.join(root, "llms-full.txt"), buildFull(site));
+  fs.writeFileSync(path.join(root, "llms-full.txt"), buildFull(content));
   console.log("Wrote llms.txt and llms-full.txt");
 }
 
-if (require.main === module) main();
-
-module.exports = { loadSite, buildIndex, buildFull };
+if (process.argv[1] && import.meta.filename === fs.realpathSync(process.argv[1])) await main();

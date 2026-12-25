@@ -1,6 +1,6 @@
 # Shifra Williams
 
-> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists their experience, work, and skills.
+> Shifra Williams is a Senior Developer Relations Engineer and Data Scientist. This site lists their experience, work, and skills.
 
 The site is a single page. Each section below is an anchor on that page.
 The full text of every section is in [llms-full.txt](https://ho1yshif.github.io/llms-full.txt).
