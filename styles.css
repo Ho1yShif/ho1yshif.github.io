@@ -441,7 +441,7 @@ section:last-of-type {
     margin: 0 auto;
     padding: 0 2rem;
     display: grid;
-    grid-template-columns: 1fr 300px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     gap: 2.5rem;
     align-items: center;
 }
@@ -493,7 +493,7 @@ section:last-of-type {
 .query-line {
     display: block;
     line-height: 2;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .query-line-num {
@@ -1252,11 +1252,6 @@ a {
 
     .query-results {
         text-align: left;
-    }
-
-    .query-line {
-        white-space: pre-wrap;
-        word-break: break-word;
     }
 
     .hero-visual {
