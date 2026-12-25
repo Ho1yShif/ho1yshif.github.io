@@ -1,650 +1,515 @@
-// All data is loaded from data.js
+// Renders the page from data.js and the files in content/.
+const { parseExperience, parseWorkCategories, addSkills, parseInline, barPosition } = ContentParser;
 
-// DOM Content Loaded Event
-document.addEventListener('DOMContentLoaded', function() {
-    initializeApp();
-});
+const ROWS_BEFORE_SHOW_ALL = 8;
 
-function initializeApp() {
-    // Capture the deep-link target before the scroll observer overwrites the hash.
-    const initialHash = window.location.hash;
-    renderAbout();
-    renderFeaturedWork();
-    initializeWorkTable();
-    renderSkills();
-    renderAcknowledgements();
-    initializeSidebar();
-    initializeIDETabs();
-    initializeMobileSidebar();
-    initializeScrollObserver();
-    initializeAnimations();
-    initializeResumeDownload();
-    initializeExperience();
-    initializeKeyboardNavigation();
-    initializeTypingEffect();
-    initializeHashNavigation(initialHash);
+// Old section links open the work table with the matching filter.
+const OLD_SECTION_FILTERS = { projects: "build", videos: "speak", appearances: "speak", writing: "write" };
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const byId = (id) => document.getElementById(id);
+
+// ===== Elements =====
+
+// Create an element. Strings in children become text, and empty children are skipped.
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(props)) {
+    if (name in node) node[name] = value;
+    else node.setAttribute(name, value);
+  }
+  node.append(...children.flat().filter(Boolean));
+  return node;
 }
 
-// ===== URL HASH (anchor links) =====
-// Update the address bar without adding a history entry or triggering a native jump.
-function setHash(sectionId) {
-    if (!sectionId) return;
-    const newHash = `#${sectionId}`;
-    if (window.location.hash === newHash) return;
-    history.replaceState(null, '', newHash);
+// A link inside the page can have a filter for the work table.
+function createLink({ text, url, filter }, className = "") {
+  const link = el("a", { href: url, className }, text);
+  if (/^https?:/.test(url)) {
+    link.target = "_blank";
+    link.rel = "noopener";
+  }
+  if (filter) link.dataset.filter = filter;
+  return link;
 }
 
-// Links to the sections that work.sql replaced open it with the matching filter.
-const OLD_SECTION_FILTERS = {
-    projects: 'build',
-    videos: 'speak',
-    appearances: 'speak',
-    writing: 'write',
+function renderInline(text) {
+  return parseInline(text).map((part) => (part.url ? createLink(part) : part.text));
+}
+
+function createImage(image, props) {
+  const file = (width) => `assets/images/work/${image.name}-${width}.webp`;
+  return el("img", {
+    loading: "lazy",
+    alt: "",
+    width: image.width,
+    height: image.height,
+    srcset: `${file(480)} 480w, ${file(image.width)} ${image.width}w`,
+    ...props,
+    src: file(image.width),
+  });
+}
+
+function countResults(count) {
+  return `${count} ${count === 1 ? "result" : "results"} returned`;
+}
+
+// ===== SQL colors =====
+const SQL_KEYWORDS = /^(select|from|where|and|order|by|desc|limit|is|not|null)$/;
+
+// Split a query into parts, each with the class for its color.
+function colorSql(sql) {
+  let previous = "";
+  return sql.match(/'[^']*'|\w+|\s+|[^\w\s']+/g).map((text) => {
+    let className = "";
+    if (text.startsWith("'")) className = "sql-string";
+    else if (SQL_KEYWORDS.test(text)) className = "sql-keyword";
+    else if (previous === "from") className = "sql-table";
+    if (text.trim()) previous = text;
+    return { text, className };
+  });
+}
+
+function renderSql(code, sql) {
+  code.replaceChildren(...colorSql(sql).map(({ text, className }) => el("span", { className }, text)));
+}
+
+// ===== Rows that open in place =====
+
+// Create a row. Its id is also its link, such as "work/trender".
+function createRow(id, label, content) {
+  const panelId = `${id}/content`;
+  const button = el("button", { type: "button", className: "row-button", "aria-controls": panelId }, label);
+  const row = el(
+    "div",
+    { className: "row", id },
+    el("h3", {}, button),
+    el(
+      "div",
+      { className: "row-panel", id: panelId },
+      el("div", { className: "row-clip" }, el("div", { className: "row-content" }, content))
+    )
+  );
+  setRowOpen(row, false);
+  button.addEventListener("click", () => {
+    const open = !row.classList.contains("is-open");
+    setRowOpen(row, open);
+    const section = id.split("/")[0];
+    if (open) history.replaceState(null, "", `#${id}`);
+    else if (location.hash === `#${id}`) history.replaceState(null, "", `#${section}`);
+  });
+  return row;
+}
+
+function setRowOpen(row, open) {
+  row.classList.toggle("is-open", open);
+  row.querySelector(".row-button").setAttribute("aria-expanded", String(open));
+  // Load the images of a row when it opens for the first time.
+  if (open) {
+    for (const image of row.querySelectorAll("img[data-src]")) {
+      image.srcset = image.dataset.srcset;
+      image.src = image.dataset.src;
+      image.removeAttribute("data-src");
+    }
+  }
+}
+
+// ===== Work =====
+const workTable = {
+  items: [],
+  categories: [],
+  rows: new Map(),
+  filter: "all",
+  showAll: false,
+
+  visibleItems() {
+    if (this.filter !== "all") return this.items.filter((item) => item.skill === this.filter);
+    return this.showAll ? this.items : this.items.slice(0, ROWS_BEFORE_SHOW_ALL);
+  },
+
+  render() {
+    const visible = this.visibleItems();
+    byId("work-rows").replaceChildren(...visible.map((item) => this.rows.get(item.id)));
+    byId("work-show-all").hidden = this.filter !== "all" || visible.length === this.items.length;
+    for (const button of byId("work-filters").children) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === this.filter));
+    }
+  },
+
+  setFilter(filter, { animate = false } = {}) {
+    if (filter !== "all" && !this.categories.some((category) => category.id === filter)) filter = "all";
+    this.filter = filter;
+    if (animate && document.startViewTransition && !reducedMotion.matches) this.renderWithTransition();
+    else this.render();
+    byId("work-status").textContent = `${this.visibleItems().length} entries shown`;
+  },
+
+  // Give each row a name, so the browser can move it from its old position to its new one.
+  renderWithTransition() {
+    const header = document.querySelector(".site-header");
+    const setNames = (on) => {
+      header.style.viewTransitionName = on ? "site-header" : "";
+      for (const [id, row] of this.rows) row.style.viewTransitionName = on ? `work-${id}` : "";
+    };
+    setNames(true);
+    const transition = document.startViewTransition(() => this.render());
+    this.transition = transition;
+    transition.ready.catch(() => {});
+    transition.finished.finally(() => {
+      if (this.transition === transition) setNames(false);
+    });
+  },
+
+  // Make sure that a row is in the table. A filter can hide it.
+  reveal(id) {
+    if (!this.rows.has(id) || this.visibleItems().some((item) => item.id === id)) return;
+    this.filter = "all";
+    this.showAll = true;
+    this.render();
+  },
 };
 
-// Navigate to a section referenced by a URL hash (deep-linking + back/forward).
-function navigateToHash(hash, behavior = 'smooth') {
-    let sectionId = (hash || '').replace('#', '');
-    if (!sectionId) return;
-    if (Object.hasOwn(OLD_SECTION_FILTERS, sectionId)) {
-        renderWorkTable(OLD_SECTION_FILTERS[sectionId]);
-        sectionId = 'work';
-    }
-    if (!document.getElementById(sectionId)) return;
-    goToSection(sectionId, behavior);
+function createWorkRow(item) {
+  const label = el(
+    "span",
+    { className: "work-line" },
+    el("span", { className: "work-title" }, item.title),
+    " ",
+    el("span", { className: "work-organization" }, item.organization)
+  );
+  let image = null;
+  if (item.image) {
+    image = createImage(item.image, { sizes: "(max-width: 50em) 90vw, 26rem" });
+    image.dataset.src = image.getAttribute("src");
+    image.dataset.srcset = image.srcset;
+    image.removeAttribute("src");
+    image.removeAttribute("srcset");
+  }
+  const links = item.links.map(({ type, url }) => createLink({ text: LINK_LABELS[type], url }));
+  return createRow(`work/${item.id}`, label, [
+    el("p", {}, item.description),
+    image,
+    links.length > 0 && el("div", { className: "link-list" }, links),
+  ]);
 }
 
-// Scroll to a section, then update the sidebar, the tab bar, and the URL hash.
-function goToSection(sectionId, behavior = 'smooth') {
-    scrollToSection(sectionId, behavior);
-    setActiveSidebarItem(sectionId);
-    setActiveTab(sectionId);
-    setHash(sectionId);
+function renderWork(items, categories) {
+  const featured = categories
+    .map((category) => items.find((item) => item.featured && item.skill === category.id))
+    .filter(Boolean);
+  byId("featured").replaceChildren(
+    ...(featured.length ? featured : items.filter((item) => item.featured)).map((item) =>
+      el(
+        "article",
+        { className: "card" },
+        createImage(item.image, { sizes: "(max-width: 50em) 90vw, 524px" }),
+        el("h3", {}, createLink({ text: item.title, url: item.links[0].url })),
+        el("p", {}, item.summary)
+      )
+    )
+  );
+
+  workTable.items = items;
+  workTable.categories = categories;
+  workTable.rows = new Map(items.map((item) => [item.id, createWorkRow(item)]));
+
+  const filters = categories.length ? [{ id: "all", name: "All" }, ...categories] : [];
+  byId("work-filters").hidden = !filters.length;
+  byId("work-filters").replaceChildren(
+    ...filters.map(({ id, name }) => {
+      const button = el("button", { type: "button" }, name);
+      button.dataset.filter = id;
+      button.addEventListener("click", () => workTable.setFilter(id, { animate: true }));
+      return button;
+    })
+  );
+
+  // Without categories there are no filters, so show all entries.
+  workTable.showAll = !categories.length;
+  const showAll = byId("work-show-all");
+  showAll.textContent = `Show all ${items.length} entries`;
+  showAll.addEventListener("click", () => {
+    workTable.showAll = true;
+    workTable.render();
+    workTable.rows.get(items[ROWS_BEFORE_SHOW_ALL].id).querySelector("button").focus();
+  });
+  workTable.render();
 }
 
-function initializeHashNavigation(initialHash) {
-    // Deep-link on initial load. Jump instantly so the page lands in place.
-    if (initialHash) {
-        // Delay a tick so dynamically rendered sections have their final height.
-        requestAnimationFrame(() => navigateToHash(initialHash, 'auto'));
-    }
-    // Respond to back/forward navigation.
-    window.addEventListener('hashchange', () => navigateToHash(window.location.hash, 'smooth'));
+// ===== Experience =====
+function createJobRow(job, work, firstYear, today) {
+  const { left, width } = barPosition(job, firstYear, today);
+  const bar = el("span", { className: job.to ? "bar" : "bar is-current" });
+  bar.style.left = `min(${left}%, 100% - 8px)`;
+  bar.style.width = `${width}%`;
+
+  const label = el(
+    "span",
+    { className: "job" },
+    el(
+      "span",
+      {},
+      el("span", { className: "job-organization" }, job.organization),
+      " ",
+      el("span", { className: "job-role" }, job.role)
+    ),
+    " ",
+    el("span", { className: "job-dates" }, job.dates),
+    el("span", { className: "track", "aria-hidden": "true" }, bar)
+  );
+
+  const related = job.related
+    .map((title) => work.find((item) => item.title === title))
+    .filter(Boolean)
+    .map((item) => createLink({ text: item.title, url: `#work/${item.id}` }));
+
+  return createRow(`experience/${job.id}`, label, [
+    job.results.length > 0 &&
+      el("ul", { className: "results-list" }, job.results.map((result) => el("li", {}, renderInline(result)))),
+    related.length > 0 &&
+      el("div", { className: "link-list" }, el("span", { className: "link-list-label" }, "Related work:"), related),
+  ]);
 }
 
-// ===== SIDEBAR =====
-function initializeSidebar() {
-    const sidebarLinks = document.querySelectorAll('.tree-child[data-section]');
+function renderExperience(jobs, work) {
+  const container = byId("experience-rows");
+  if (!jobs.length) {
+    container.replaceChildren(
+      el("p", {}, renderInline("See my work history on [LinkedIn](https://www.linkedin.com/in/shifra-williams/)."))
+    );
+    return;
+  }
 
-    sidebarLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            goToSection(this.getAttribute('data-section'));
+  const today = new Date();
+  const firstYear = Math.min(...jobs.map((job) => job.from.year));
+  const years = [];
+  for (let year = firstYear; year <= today.getFullYear(); year += 1) {
+    const { left } = barPosition({ from: { year, month: 1 }, to: null }, firstYear, today);
+    const label = el("span", {}, String(year));
+    label.style.left = `${left}%`;
+    // A year that started recently has no space for its label.
+    if (left < 94) years.push(label);
+  }
+  const yearWidth = barPosition({ from: { year: firstYear + 1, month: 1 }, to: null }, firstYear, today).left;
+  container.style.setProperty("--year-width", `${yearWidth}%`);
 
-            // Close sidebar on mobile
-            if (window.innerWidth < 1024) {
-                closeMobileSidebar();
-            }
-        });
-    });
+  const rows = jobs.map((job) => createJobRow(job, work, firstYear, today));
+  setRowOpen(rows[0], true);
+  container.replaceChildren(
+    el("div", { className: "axis", "aria-hidden": "true" }, el("div", { className: "axis-years" }, years)),
+    ...rows
+  );
 }
 
-function setActiveSidebarItem(sectionId) {
-    document.querySelectorAll('.tree-child').forEach(item => {
-        item.classList.remove('active');
-    });
-    const active = document.querySelector(`.tree-child[data-section="${sectionId}"]`);
-    if (active) active.classList.add('active');
+// ===== About, FAQs, acknowledgements =====
+function renderAbout(text) {
+  const paragraphs = (text || "").split("\n").filter((line) => line.trim());
+  byId("about-text").replaceChildren(...paragraphs.map((line) => el("p", {}, line.trim())));
+  byId("skills").replaceChildren(
+    ...SkillsData.map(({ category, tags }) => el("div", {}, el("dt", {}, category), el("dd", {}, tags.join(", "))))
+  );
 }
 
-// ===== FOLDER TOGGLE =====
-function toggleFolder(folderId) {
-    const children = document.getElementById(folderId);
-    if (!children) return;
-
-    const chevronId = folderId.replace('-folder', '-chevron');
-    const chevron = document.getElementById(chevronId);
-
-    children.classList.toggle('open');
-    if (chevron) {
-        chevron.classList.toggle('open');
-    }
-}
-
-// ===== TAB BAR =====
-function initializeIDETabs() {
-    const tabs = document.querySelectorAll('.ide-tab[data-section]');
-
-    tabs.forEach(tab => {
-        tab.addEventListener('click', function(e) {
-            e.preventDefault();
-            goToSection(this.getAttribute('data-section'));
-        });
-    });
-}
-
-function setActiveTab(sectionId) {
-    document.querySelectorAll('.ide-tab').forEach(tab => {
-        tab.classList.remove('active');
-    });
-    const active = document.querySelector(`.ide-tab[data-section="${sectionId}"]`);
-    if (active) {
-        active.classList.add('active');
-        // Scroll tab into view in the tab bar
-        active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-    }
-}
-
-// ===== SCROLL TO SECTION =====
-// Track the in-flight custom scroll so a new navigation cancels the previous one.
-let activeScrollRaf = null;
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// easeInOutCubic — slow start, quick middle, gentle settle for a polished feel.
-function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
-
-function scrollToSection(sectionId, behavior = 'smooth') {
-    const section = document.getElementById(sectionId);
-    const content = document.getElementById('main-content');
-    if (!section || !content) return;
-
-    const targetTop = Math.max(0, section.offsetTop - 32);
-
-    // Cancel any animation already running so rapid clicks don't fight.
-    if (activeScrollRaf !== null) {
-        cancelAnimationFrame(activeScrollRaf);
-        activeScrollRaf = null;
-    }
-
-    // Instant jump for deep-links and when the user prefers reduced motion.
-    if (behavior === 'auto' || prefersReducedMotion) {
-        content.scrollTo({ top: targetTop });
-        return;
-    }
-
-    const startTop = content.scrollTop;
-    const distance = targetTop - startTop;
-    if (distance === 0) return;
-
-    // Duration scales with distance (capped) so short and long hops both feel right.
-    const duration = Math.min(900, Math.max(450, Math.abs(distance) * 0.6));
-    let startTime = null;
-
-    function step(now) {
-        if (startTime === null) startTime = now;
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        content.scrollTop = startTop + distance * easeInOutCubic(progress);
-        if (progress < 1) {
-            activeScrollRaf = requestAnimationFrame(step);
-        } else {
-            activeScrollRaf = null;
-        }
-    }
-
-    activeScrollRaf = requestAnimationFrame(step);
-}
-
-// ===== SCROLL OBSERVER (sync active state on scroll) =====
-function initializeScrollObserver() {
-    const content = document.getElementById('main-content');
-    if (!content) return;
-
-    const sections = Array.from(document.querySelectorAll('section[id]'));
-    let rafId = null;
-    let hashTimer = null;
-
-    function getActiveSection() {
-        const triggerPoint = content.scrollTop + content.clientHeight * 0.3;
-        let active = sections[0];
-        for (const section of sections) {
-            if (section.offsetTop <= triggerPoint) active = section;
-        }
-        return active;
-    }
-
-    function updateActiveSection() {
-        const active = getActiveSection();
-        if (!active) return;
-        const id = active.id;
-        setActiveSidebarItem(id);
-        setActiveTab(id);
-        const mobileTitle = document.querySelector('.mobile-header-title');
-        if (mobileTitle) mobileTitle.textContent = `shifra_db / ${id}.sql`;
-
-        // Defer the address-bar update until scrolling settles. Writing the hash
-        // on every scroll frame janks the scroll and trips Safari's
-        // history.replaceState rate limit.
-        clearTimeout(hashTimer);
-        hashTimer = setTimeout(() => setHash(id), 120);
-    }
-
-    // Throttle to one update per frame so the scroll stays smooth.
-    function onScroll() {
-        if (rafId !== null) return;
-        rafId = requestAnimationFrame(() => {
-            rafId = null;
-            updateActiveSection();
-        });
-    }
-
-    content.addEventListener('scroll', onScroll, { passive: true });
-    updateActiveSection();
-}
-
-// ===== MOBILE SIDEBAR =====
-function initializeMobileSidebar() {
-    const hamburger = document.getElementById('mobile-hamburger');
-    const sidebar = document.getElementById('ide-sidebar');
-    const overlay = document.getElementById('sidebar-overlay');
-
-    if (hamburger) {
-        hamburger.addEventListener('click', function() {
-            if (sidebar.classList.contains('open')) {
-                closeMobileSidebar();
-            } else {
-                openMobileSidebar();
-            }
-        });
-    }
-
-    if (overlay) {
-        overlay.addEventListener('click', function() {
-            closeMobileSidebar();
-        });
-    }
-}
-
-function openMobileSidebar() {
-    const sidebar = document.getElementById('ide-sidebar');
-    const overlay = document.getElementById('sidebar-overlay');
-    sidebar.classList.add('open');
-    overlay.classList.add('active');
-}
-
-function closeMobileSidebar() {
-    const sidebar = document.getElementById('ide-sidebar');
-    const overlay = document.getElementById('sidebar-overlay');
-    sidebar.classList.remove('open');
-    overlay.classList.remove('active');
-}
-
-// ===== ANIMATIONS =====
-function initializeAnimations() {
-    const observerOptions = {
-        threshold: 0.08,
-        rootMargin: '0px 0px -30px 0px',
-        root: document.getElementById('main-content'),
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, observerOptions);
-
-    const elementsToObserve = document.querySelectorAll('.value-item, .episode-card, .experience-card');
-    elementsToObserve.forEach(element => {
-        element.classList.add('fade-in');
-        observer.observe(element);
-    });
-}
-
-// ===== TYPING EFFECT =====
-function initializeTypingEffect() {
-    const el = document.getElementById('typed-role');
-    if (!el) return;
-
-    const roles = TypingRoles;
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-
-    const typeSpeed = 80;
-    const deleteSpeed = 45;
-    const pauseAfterType = 1800;
-    const pauseAfterDelete = 400;
-
-    function tick() {
-        const currentRole = roles[roleIndex];
-
-        if (!isDeleting) {
-            el.textContent = currentRole.slice(0, charIndex + 1);
-            charIndex++;
-            if (charIndex === currentRole.length) {
-                isDeleting = true;
-                setTimeout(tick, pauseAfterType);
-                return;
-            }
-            setTimeout(tick, typeSpeed);
-        } else {
-            el.textContent = currentRole.slice(0, charIndex - 1);
-            charIndex--;
-            if (charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                setTimeout(tick, pauseAfterDelete);
-                return;
-            }
-            setTimeout(tick, deleteSpeed);
-        }
-    }
-
-    tick();
-}
-
-// ===== KEYBOARD NAVIGATION =====
-function initializeKeyboardNavigation() {
-    document.addEventListener('keydown', function(e) {
-        if (e.altKey) {
-            const sectionMap = {
-                '1': 'home',
-                '2': 'about',
-                '3': 'experience',
-                '4': 'work',
-                '5': 'skills',
-            };
-            const sectionId = sectionMap[e.key];
-            if (sectionId) {
-                e.preventDefault();
-                goToSection(sectionId);
-            }
-        }
-
-        if (e.key === 'Escape') {
-            closeMobileSidebar();
-        }
-    });
-}
-
-// ===== RESUME DOWNLOAD =====
-function initializeResumeDownload() {
-    ['resume-download', 'sidebar-resume-download'].forEach(function(id) {
-        const btn = document.getElementById(id);
-        if (btn) {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                downloadResumeFromGoogleDrive();
-            });
-        }
-    });
-}
-
-function downloadResumeFromGoogleDrive() {
-    const downloadUrl = 'https://docs.google.com/document/d/1KBnF9S5ot0XMx3fBoncZMl690q3BDPhMZGImKiMNIPQ/export?format=pdf';
-    const spinner = document.getElementById('resume-spinner');
-    if (!spinner.hidden) return;
-
-    spinner.hidden = false;
-    fetch(downloadUrl)
-        .then(response => {
-            if (!response.ok) throw new Error('Download failed');
-            return response.blob();
-        })
-        .then(blob => {
-            const objectUrl = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = objectUrl;
-            link.download = 'Shifra_Williams_Resume.pdf';
-            link.click();
-            setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
-        })
-        .catch(() => {
-            // If the fetch fails, let the browser download the file directly.
-            window.location.href = downloadUrl;
-        })
-        .finally(() => {
-            spinner.hidden = true;
-        });
-}
-
-// ===== EXPERIENCE SECTION =====
-function initializeExperience() {
-    generateExperienceCards();
-    setupExperienceInteractions();
-}
-
-function parseMarkdownLinks(text) {
-    return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-}
-
-function generateExperienceCards() {
-    const timeline = document.getElementById('experience-timeline');
-    if (!timeline) return;
-
-    const experienceHTML = ExperiencesData.map((exp, index) => `
-        <div class="experience-card${exp.logo ? ' has-logo' : ''}" data-index="${index}" role="button" tabindex="0"
-             aria-expanded="false" aria-controls="exp-content-${index}">
-            ${exp.logo ? `<img src="${exp.logo}" class="experience-logo" alt="${exp.organization} logo">` : ''}
-            <div class="experience-header">
-                <div class="experience-meta">
-                    <div class="experience-title">
-                        <h3>${exp.organization}</h3>
-                        <h4>${exp.role}</h4>
-                    </div>
-                    <div class="experience-dates">
-                        <span class="date-full">${exp.from_date} - ${exp.to_date}</span>
-                        <span class="date-mobile">${formatDateForMobile(exp.from_date)} - ${formatDateForMobile(exp.to_date)}</span>
-                    </div>
-                </div>
-            </div>
-            <div class="experience-content" id="exp-content-${index}">
-                <div class="experience-content-inner">
-                    <div class="experience-description">${exp.description.split('\n').map(line => `<div class="experience-bullet">${parseMarkdownLinks(line)}</div>`).join('')}</div>
-                </div>
-            </div>
-        </div>
-    `).join('');
-
-    timeline.innerHTML = experienceHTML;
-}
-
-function formatDateForMobile(dateString) {
-    const monthMap = {
-        'January': 'Jan', 'February': 'Feb', 'March': 'Mar', 'April': 'Apr',
-        'May': 'May', 'June': 'Jun', 'July': 'Jul', 'August': 'Aug',
-        'September': 'Sep', 'October': 'Oct', 'November': 'Nov', 'December': 'Dec'
-    };
-    let formatted = dateString;
-    for (const [full, short] of Object.entries(monthMap)) {
-        formatted = formatted.replace(full, short);
-    }
-    return formatted;
-}
-
-function setupExperienceInteractions() {
-    const timeline = document.getElementById('experience-timeline');
-    if (!timeline) return;
-
-    timeline.addEventListener('click', function(e) {
-        if (e.target.closest('a')) return;
-        const card = e.target.closest('.experience-card');
-        if (card) toggleExperienceCard.call(card, e);
-    });
-
-    timeline.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-            const card = e.target.closest('.experience-card');
-            if (card) {
-                e.preventDefault();
-                toggleExperienceCard.call(card, e);
-            }
-        }
-    });
-}
-
-function toggleExperienceCard() {
-    const card = this;
-    const isExpanded = card.classList.contains('expanded');
-    card.classList.toggle('expanded');
-    card.setAttribute('aria-expanded', String(!isExpanded));
-}
-
-// ===== RENDER FUNCTIONS =====
-
-const _ICONS = {
-    github:      `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" stroke-width="2"/></svg>`,
-    website:     `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke="currentColor" stroke-width="2"/><polyline points="15,3 21,3 21,9" stroke="currentColor" stroke-width="2"/><line x1="10" y1="14" x2="21" y2="3" stroke="currentColor" stroke-width="2"/></svg>`,
-    publication: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/><polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/><line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2"/><line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2"/></svg>`,
-    linkedin:    `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>`,
-    youtube:     `<img src="assets/images/logos/youtube.png" height="16" alt="YouTube" style="display:block;width:auto;" />`,
-    spotify:     `<img src="assets/images/logos/spotify.png" height="16" alt="Spotify" style="display:block;width:auto;" />`,
-    roblox:      `<img src="assets/images/logos/roblox.png" height="16" alt="Roblox" style="display:block;width:auto;" />`
-};
-
-function renderLinks(links) {
-    return links.map(link => {
-        const label = LINK_TOOLTIPS[link.type] || link.type;
-        return `
-        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${label}" aria-label="${label}">
-            ${_ICONS[link.type] || ''}
-        </a>
-    `;
-    }).join('');
-}
-
-// Load the about text. Each line is a paragraph.
-async function renderAbout() {
-    const container = document.getElementById('about-text');
-    if (!container) return;
-
-    try {
-        const response = await fetch('content/about.txt');
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const text = await response.text();
-        container.replaceChildren(...text.split('\n').filter(line => line.trim()).map(line => {
-            const p = document.createElement('p');
-            p.className = 'about-intro';
-            p.textContent = line.trim();
-            return p;
-        }));
-    } catch (error) {
-        console.error('Could not load about text:', error);
-    }
-}
-
-function renderFeaturedWork() {
-    const container = document.getElementById('work-featured');
-    if (!container) return;
-
-    // Entries with a metric come first, largest number first.
-    const featured = PortfolioData
-        .filter(item => item.featured)
-        .sort((a, b) => metricValue(b) - metricValue(a));
-
-    container.innerHTML = featured.map(item => `
-        <a class="work-card" href="${item.links[0].url}" target="_blank" rel="noopener noreferrer">
-            <div class="work-card-image">
-                <img src="${item.image}" alt="" loading="lazy" />
-            </div>
-            <div class="work-card-body">
-                <h3 class="work-card-title">${item.title}</h3>
-                <p class="work-card-summary">${item.summary}</p>
-                ${item.metric ? `<p class="work-card-metric">${item.metric}</p>` : ''}
-            </div>
-        </a>
-    `).join('');
-}
-
-// Convert a metric such as "9M+ visits" to a number for sorting.
-function metricValue(item) {
-    const [, number, unit] = (item.metric || '').match(/^([\d.]+)([KM])/) || [];
-    return number ? Number(number) * (unit === 'M' ? 1e6 : 1e3) : 0;
-}
-
-const WORK_PREVIEW_ROWS = 8;
-
-function initializeWorkTable() {
-    const filters = document.getElementById('work-filters');
-    const showAll = document.getElementById('work-show-all');
-    if (!filters || !showAll) return;
-
-    filters.innerHTML = ['all', ...WORK_SKILLS].map(skill => {
-        const count = PortfolioData.filter(item => skill === 'all' || item.skill === skill).length;
-        return `<button type="button" class="work-filter" data-filter="${skill}">${skill} <span>${count}</span></button>`;
-    }).join('');
-    filters.addEventListener('click', e => {
-        const button = e.target.closest('.work-filter');
-        if (button) renderWorkTable(button.dataset.filter);
-    });
-
-    showAll.textContent = `Show all ${PortfolioData.length}`;
-    showAll.addEventListener('click', () => {
-        renderWorkTable('all', true);
-        // The button is now hidden, so move the focus to the first new row.
-        document.querySelectorAll('#work-table-body summary')[WORK_PREVIEW_ROWS].focus({ preventScroll: true });
-    });
-
-    renderWorkTable('all');
-}
-
-function renderWorkTable(filter, expanded = false) {
-    // The cards already show the featured entries, so put them last in the full list.
-    const matches = filter === 'all'
-        ? [...PortfolioData].sort((a, b) => Boolean(a.featured) - Boolean(b.featured))
-        : PortfolioData.filter(item => item.skill === filter);
-    const rows = filter === 'all' && !expanded ? matches.slice(0, WORK_PREVIEW_ROWS) : matches;
-
-    const where = filter === 'all'
-        ? ''
-        : ` <span class="sql-keyword">WHERE</span> skill = <span class="sql-string">'${filter}'</span>`;
-    const limit = rows.length < matches.length
-        ? ` <span class="sql-keyword">LIMIT</span> ${rows.length}`
-        : '';
-    document.getElementById('work-query').innerHTML =
-        `<span class="sql-keyword">SELECT</span> title, links <span class="sql-keyword">FROM</span> work${where}${limit};`;
-
-    document.querySelectorAll('.work-filter').forEach(button => {
-        button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-    });
-    document.getElementById('work-row-count').textContent = `Query results · ${rows.length} rows returned`;
-    document.getElementById('work-show-all').hidden = rows.length === matches.length;
-
-    document.getElementById('work-table-body').innerHTML = rows.map(item => `
-        <div class="work-row">
-            <details>
-                <summary>
-                    <span class="work-row-title">${item.title}</span>
-                </summary>
-                <p class="work-row-description">${item.description}</p>
-            </details>
-            <div class="work-row-links">${renderLinks(item.links)}</div>
-        </div>
-    `).join('');
-}
-
-function renderSkills() {
-    const container = document.getElementById('skills-table-body');
-    if (!container) return;
-
-    container.innerHTML = SkillsData.map((row, i) => `
-        <div class="skills-result-row">
-            <span class="result-row-num">${i + 1}</span>
-            <span class="skills-row-category">${row.category}</span>
-            <div class="skills-row-tags">
-                ${row.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
-            </div>
-        </div>
-    `).join('');
+function renderFaqs() {
+  const rows = FaqData.map((faq) => {
+    const code = el("code");
+    if (faq.sql) renderSql(code, faq.sql);
+    return createRow(`faqs/${faq.id}`, el("span", { className: "faq-question" }, faq.question), [
+      faq.sql && el("pre", { className: "sql" }, code),
+      el("p", {}, renderInline(faq.answer)),
+      faq.links && el("div", { className: "link-list" }, faq.links.map((link) => createLink(link))),
+    ]);
+  });
+  setRowOpen(rows[0], true);
+  byId("faq-rows").replaceChildren(...rows);
 }
 
 function renderAcknowledgements() {
-    const container = document.getElementById('ack-table-body');
-    if (!container) return;
-
-    container.innerHTML = AcknowledgementsData.map((person, i) => `
-        <div class="ack-result-row">
-            <span class="result-row-num">${i + 1}</span>
-            <a href="${person.url}" class="ack-result-name" target="_blank" rel="noopener noreferrer">${person.name}</a>
-        </div>
-    `).join('');
+  renderSql(byId("acknowledgements-sql"), "select name from acknowledgements");
+  byId("acknowledgements-count").textContent = countResults(AcknowledgementsData.length);
+  byId("acknowledgements-names").replaceChildren(
+    ...AcknowledgementsData.map(({ name, url }) => el("li", {}, createLink({ text: name, url })))
+  );
 }
 
-// ===== ERROR HANDLING =====
-window.addEventListener('error', function(e) {
-    console.error('An error occurred:', e.error);
-});
+// ===== Questions on the first screen =====
+const TYPING_MS = 500;
+const FADE_OUT_MS = 120;
+const PAUSE_MS = 100;
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function renderAnswer(container, { results, next }) {
+  container.replaceChildren(
+    el("p", { className: "result-count" }, countResults(results.length)),
+    el(
+      "ul",
+      { className: "results" },
+      results.map(({ text, link }) => el("li", {}, text, text && link && ", ", link && createResultLink(link)))
+    ),
+    createLink(next, "next")
+  );
+}
+
+// A current role can have no link in experience.md.
+function createResultLink(link) {
+  return link.url ? createLink(link) : link.text;
+}
+
+function renderQuestions(db) {
+  // An answer is empty when its content file did not load. Do not show its question.
+  const questions = Questions.map((question) => ({ ...question, results: question.answer(db) })).filter(
+    (question) => question.results.length
+  );
+  const output = byId("output");
+  const code = output.querySelector("code");
+  const answer = output.querySelector(".answer");
+  const status = byId("answer-status");
+  let currentRun = 0;
+
+  // Type the query. Every letter has its place from the start, so nothing moves.
+  async function typeSql(sql, isCurrent) {
+    renderSql(code, sql);
+    const letters = [];
+    for (const span of code.children) {
+      const parts = [...span.textContent].map((letter) => el("span", { className: "untyped" }, letter));
+      span.replaceChildren(...parts);
+      letters.push(...parts);
+    }
+    const start = performance.now();
+    let shown = 0;
+    while (shown < letters.length) {
+      const now = await new Promise(requestAnimationFrame);
+      if (!isCurrent()) return;
+      const target = Math.min(letters.length, Math.ceil(((now - start) / TYPING_MS) * letters.length));
+      for (; shown < target; shown += 1) letters[shown].className = "";
+    }
+  }
+
+  async function ask(question) {
+    const run = ++currentRun;
+    const isCurrent = () => run === currentRun;
+    for (const button of byId("questions").children) {
+      button.setAttribute("aria-pressed", String(button.dataset.question === question.id));
+    }
+    status.textContent = "";
+
+    if (reducedMotion.matches) {
+      renderSql(code, question.sql);
+      renderAnswer(answer, question);
+    } else {
+      answer.classList.add("is-hidden");
+      answer.inert = true;
+      const typing = typeSql(question.sql, isCurrent);
+      await wait(FADE_OUT_MS);
+      if (!isCurrent()) return;
+      renderAnswer(answer, question);
+      await typing;
+      await wait(PAUSE_MS);
+      if (!isCurrent()) return;
+    }
+
+    answer.inert = false;
+    answer.classList.remove("is-hidden");
+    const lines = [...answer.querySelectorAll("li")].map((item) => item.textContent);
+    status.textContent = `${countResults(lines.length)}: ${lines.join("; ")}`;
+  }
+
+  byId("questions").replaceChildren(
+    ...questions.map((question, index) => {
+      const button = el("button", { type: "button", "aria-pressed": String(index === 0) }, question.question);
+      button.dataset.question = question.id;
+      button.addEventListener("click", () => ask(question));
+      return button;
+    })
+  );
+  renderSql(code, questions[0].sql);
+  renderAnswer(answer, questions[0]);
+
+  // Make the output as tall as the longest answer, so a new answer does not move the page.
+  function setOutputHeight() {
+    const copy = output.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${output.offsetWidth}px`;
+    output.after(copy);
+    const heights = questions.map((question) => {
+      renderSql(copy.querySelector("code"), question.sql);
+      renderAnswer(copy.querySelector(".answer"), question);
+      return copy.getBoundingClientRect().height;
+    });
+    copy.remove();
+    output.style.minHeight = `${Math.ceil(Math.max(...heights))}px`;
+  }
+
+  // Mobile browsers also resize when the address bar hides, so compare the width.
+  let lastWidth = output.offsetWidth;
+  new ResizeObserver(() => {
+    if (output.offsetWidth === lastWidth) return;
+    lastWidth = output.offsetWidth;
+    setOutputHeight();
+  }).observe(output);
+  setOutputHeight();
+  document.fonts.ready.then(setOutputHeight);
+}
+
+// ===== Links inside the page =====
+
+// Open the content for an address such as "#work/trender" or "#writing".
+// Return false when the browser can handle the address without help.
+function openAddress(hash, { filter, behavior } = {}) {
+  let id = decodeURIComponent(hash.slice(1));
+  if (Object.hasOwn(OLD_SECTION_FILTERS, id)) {
+    filter = OLD_SECTION_FILTERS[id];
+    id = "work";
+  }
+  if (filter) workTable.setFilter(filter);
+
+  const [section, item] = id.split("/");
+  if (section === "work" && item) workTable.reveal(item);
+  const target = byId(id);
+  if (!target || (!item && !filter)) return false;
+
+  if (item && target.classList.contains("row")) {
+    setRowOpen(target, true);
+    target.querySelector(".row-button").focus({ preventScroll: true });
+  }
+  target.scrollIntoView({ behavior });
+  return true;
+}
+
+function initializeLinks() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!openAddress(link.hash, { filter: link.dataset.filter })) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+  });
+  window.addEventListener("hashchange", () => openAddress(location.hash));
+
+  // The browser looked for the address before the content existed, so look again.
+  if (location.hash && !openAddress(location.hash, { behavior: "instant" })) {
+    byId(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }
+}
+
+// ===== Start =====
+async function start() {
+  const [experienceText, categoryText, aboutText] = await Promise.all(
+    ["experience.md", "work-categories.md", "about.txt"].map((name) => window.contentFiles[name])
+  );
+  const { roles, errors: roleErrors } = parseExperience(experienceText || "");
+  const { categories, errors: categoryErrors } = parseWorkCategories(categoryText || "");
+  for (const message of [...roleErrors, ...categoryErrors]) console.warn(message);
+
+  const work = addSkills(PortfolioData, categories);
+  renderQuestions({ experience: roles, work, career: CareerData, subjectsTaught: SubjectsTaughtData });
+  renderWork(work, categories);
+  renderExperience(roles, work);
+  renderAbout(aboutText);
+  renderFaqs();
+  renderAcknowledgements();
+  initializeLinks();
+}
+
+start();

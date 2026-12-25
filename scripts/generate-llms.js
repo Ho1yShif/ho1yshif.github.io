@@ -1,29 +1,22 @@
-// Generate llms.txt and llms-full.txt from data.js and content/about.txt.
+// Generate llms.txt and llms-full.txt from data.js and the files in content/.
 // Run with: npm run llms
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
+const parser = require("../content-parser.js");
+const data = require("../data.js");
 
-const root = path.join(__dirname, "..");
 const siteUrl = "https://ho1yshif.github.io";
-
-// data.js declares top-level consts for the browser. Expose them to this script.
-const dataSource = fs.readFileSync(path.join(root, "data.js"), "utf8");
-const data = vm.runInNewContext(
-  `${dataSource}
-  ({ ExperiencesData, PortfolioData, SkillsData, WORK_SKILLS, METRICS_UPDATED });`
-);
-const about = fs.readFileSync(path.join(root, "content", "about.txt"), "utf8").trim();
 
 const summary =
   "Shifra Williams is a Developer Relations Engineer and Data Scientist. " +
-  "This site lists her experience, work, and skills.";
+  "This site lists their experience, work, and skills.";
 
 const sections = [
-  { id: "about", title: "About", text: "Background and current role" },
-  { id: "experience", title: "Experience", text: "Work history" },
   { id: "work", title: "Work", text: "Projects, teaching, talks, and writing" },
+  { id: "experience", title: "Experience", text: "Work history" },
+  { id: "about", title: "About", text: "Background and current role" },
   { id: "skills", title: "Skills", text: "Skills by category" },
+  { id: "faqs", title: "FAQs", text: "Short answers to common questions" },
 ];
 
 const contactLinks = [
@@ -33,12 +26,28 @@ const contactLinks = [
   ["Email", "mailto:shifraisaacs@gmail.com"],
 ];
 
-// Convert HTML anchors in data.js descriptions to Markdown links.
-function toMarkdown(text) {
-  return text
-    .replace(/<a\s+[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g, "[$2]($1)")
-    .replace(/<[^>]+>/g, "")
-    .replace(/^●\s*/gm, "- ");
+// Read all content. The errors list has a message for each problem in the content files.
+function loadSite(root) {
+  const read = (name) => fs.readFileSync(path.join(root, "content", name), "utf8");
+  const { roles, errors: roleErrors } = parser.parseExperience(read("experience.md"));
+  const { categories, errors: categoryErrors } = parser.parseWorkCategories(read("work-categories.md"));
+  return {
+    data,
+    categories,
+    about: read("about.txt").trim(),
+    db: {
+      experience: roles,
+      work: parser.addSkills(data.PortfolioData, categories),
+      career: data.CareerData,
+      subjectsTaught: data.SubjectsTaughtData,
+    },
+    errors: [
+      ...roleErrors,
+      ...categoryErrors,
+      ...parser.checkCategories(categories, data.PortfolioData),
+      ...parser.checkRelated(roles, data.PortfolioData),
+    ],
+  };
 }
 
 function linkList(links) {
@@ -70,35 +79,38 @@ function buildIndex() {
   ].join("\n");
 }
 
-function buildFull() {
+function buildFull({ data, categories, about, db }) {
   const out = ["# Shifra Williams", "", `> ${summary}`, "", `Source: ${siteUrl}/`, ""];
 
-  out.push("## About", "", about, "");
-
-  out.push("## Experience", "");
-  for (const job of data.ExperiencesData) {
-    out.push(`### ${job.role}, ${job.organization}`, "");
-    out.push(`${job.from_date} to ${job.to_date}`, "");
-    out.push(toMarkdown(job.description), "");
-  }
-
   out.push("## Work", "", `Counts are as of ${data.METRICS_UPDATED}.`, "");
-  for (const skill of data.WORK_SKILLS) {
-    out.push(`### ${skill[0].toUpperCase()}${skill.slice(1)}`, "");
-    for (const item of data.PortfolioData.filter((p) => p.skill === skill)) {
+  for (const category of categories) {
+    out.push(`### ${category.name}`, "");
+    for (const item of db.work.filter((entry) => entry.skill === category.id)) {
       out.push(`#### ${item.title}`, "");
-      const facts = [item.role, item.organization, item.metric].filter(Boolean);
-      if (facts.length) out.push(facts.join(", "), "");
+      out.push([item.role, item.organization, item.metric].filter(Boolean).join(", "), "");
       out.push(item.description, "");
       if (item.links.length) out.push(`Links: ${linkList(item.links)}`, "");
     }
   }
 
-  out.push("## Skills", "");
-  for (const group of data.SkillsData) {
-    out.push(`- ${group.category}: ${group.tags.join(", ")}`);
+  out.push("## Experience", "");
+  for (const job of db.experience) {
+    out.push(`### ${job.role}, ${job.organization}`, "", job.dates, "");
+    if (job.results.length) out.push(...job.results.map((result) => `- ${result}`), "");
+    if (job.related.length) out.push(`Related work: ${job.related.join(", ")}`, "");
   }
-  out.push("");
+
+  out.push("## About", "", about, "");
+
+  out.push("## Skills", "");
+  out.push(...data.SkillsData.map((group) => `- ${group.category}: ${group.tags.join(", ")}`), "");
+
+  out.push("## FAQs", "");
+  for (const faq of data.FaqData) {
+    out.push(`### ${faq.question}`, "", faq.answer, "");
+    const links = (faq.links || []).filter((link) => !link.url.startsWith("#"));
+    if (links.length) out.push(`Links: ${links.map((link) => `[${link.text}](${link.url})`).join(", ")}`, "");
+  }
 
   out.push("## Contact", "");
   out.push(...contactLinks.map(([name, url]) => `- [${name}](${url})`), "");
@@ -106,6 +118,18 @@ function buildFull() {
   return out.join("\n");
 }
 
-fs.writeFileSync(path.join(root, "llms.txt"), buildIndex());
-fs.writeFileSync(path.join(root, "llms-full.txt"), buildFull());
-console.log("Wrote llms.txt and llms-full.txt");
+function main() {
+  const root = path.join(__dirname, "..");
+  const site = loadSite(root);
+  if (site.errors.length) {
+    console.error(`Fix these problems, then run "npm run llms" again:\n- ${site.errors.join("\n- ")}`);
+    process.exit(1);
+  }
+  fs.writeFileSync(path.join(root, "llms.txt"), buildIndex(site));
+  fs.writeFileSync(path.join(root, "llms-full.txt"), buildFull(site));
+  console.log("Wrote llms.txt and llms-full.txt");
+}
+
+if (require.main === module) main();
+
+module.exports = { loadSite, buildIndex, buildFull };
