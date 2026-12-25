@@ -13,9 +13,9 @@ const answer = (id, source = content) => heroQuestions.find((q) => q.id === id).
 
 test("the content files have no errors", () => assert.deepEqual(content.errors, []));
 
-test("there are 28 work entries with unique ids and 13 roles", () => {
-  assert.equal(content.work.length, 28);
-  assert.equal(new Set(content.work.map((w) => w.id)).size, 28);
+test("there are 29 work entries with unique ids and 13 roles", () => {
+  assert.equal(content.work.length, 29);
+  assert.equal(new Set(content.work.map((w) => w.id)).size, 29);
   assert.equal(content.experience.length, 13);
 });
 
@@ -23,7 +23,7 @@ test("each filter has the expected number of entries", () => {
   assert.deepEqual(
     content.categories.map((c) => [c.name, content.work.filter((w) => w.skill === c.id).length]),
     [
-      ["Build", 6],
+      ["Build", 7],
       ["Teach", 7],
       ["Speak", 12],
       ["Write", 3],

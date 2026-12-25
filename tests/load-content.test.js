@@ -36,7 +36,7 @@ test("loads every content file with no errors", async () => {
       content.faqs,
       content.acknowledgements,
     ].map((list) => list.length),
-    [28, 13, 4, 7, 6, 5],
+    [29, 13, 4, 7, 6, 5],
   );
 });
 
@@ -56,7 +56,7 @@ test("names a JSON file that it cannot read", async () => {
   );
   assert.match(content.errors.join("\n"), /faqs\.json/);
   assert.deepEqual(content.faqs, []);
-  assert.equal(content.work.length, 28);
+  assert.equal(content.work.length, 29);
 });
 
 test("reports a work title that has no category", async () => {
@@ -93,5 +93,5 @@ test("reports every work title when the category file has no categories", async 
   const content = await loadContent((file) =>
     file === "work-categories.md" ? "<!-- None -->" : readContentFile(file),
   );
-  assert.equal(content.errors.length, 28);
+  assert.equal(content.errors.length, 29);
 });
