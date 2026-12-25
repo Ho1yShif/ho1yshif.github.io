@@ -50,7 +50,7 @@ export async function loadContent(readText) {
       readJson("acknowledgements.json", []),
       read("experience.md"),
       read("work-categories.md"),
-      read("about.txt"),
+      read("about.md"),
     ]);
 
   const { roles, errors: roleErrors } = parseExperience(experienceText);

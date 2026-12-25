@@ -11,7 +11,7 @@ const CONTENT_FILES = [
   "acknowledgements.json",
   "experience.md",
   "work-categories.md",
-  "about.txt",
+  "about.md",
 ];
 const LISTS = [
   "work",

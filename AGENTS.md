@@ -33,7 +33,7 @@ Change both places together:
 - Each SQL query in `src/hero-questions.js` and the `answer` function next to it. The function must return what the query describes.
 - A title in `content/work.json` and the same title in `content/work-categories.md`.
 - The contact links in `index.html` and in `scripts/generate-llms.js`. The copy in `index.html` is for visitors without JavaScript.
-- The job title in `content/experience.md`, `content/about.txt`, `scripts/generate-llms.js`, and the metadata in `index.html`.
+- The job title in `content/experience.md`, `content/about.md`, `scripts/generate-llms.js`, and the metadata in `index.html`.
 - The files in `src/` and the `modulepreload` tags in `index.html`.
 
 ## Content loading

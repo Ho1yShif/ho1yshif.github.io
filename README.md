@@ -23,7 +23,7 @@ The site opens at `http://localhost:3000` and reloads when you save a file.
 | The category of a work entry, and the filter buttons      | `work-categories.md`         |
 | Work entries and featured cards                           | `work.json`                  |
 | Accomplishments and subjects taught, for the first screen | `career.json`                |
-| The About paragraphs                                      | `about.txt`                  |
+| The About paragraphs                                      | `about.md`                   |
 | Skills                                                    | `skills.json`                |
 | FAQs                                                      | `faqs.json`                  |
 | Acknowledgements                                          | `acknowledgements.json`      |
