@@ -584,7 +584,7 @@ h1 {
   font-weight: 600;
 }
 
-#work .row.is-open {
+.row.is-open {
   background: var(--surface);
 }
 
