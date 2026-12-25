@@ -1542,21 +1542,6 @@ a {
     flex: 1;
 }
 
-.work-badge {
-    align-self: flex-start;
-    padding: 0.2rem 0.6rem;
-    border-radius: var(--radius);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-}
-
-.work-badge[data-skill="build"] { background: rgba(35,187,125,0.12);  color: #23bb7d; }
-.work-badge[data-skill="teach"] { background: rgba(255,159,67,0.12);  color: #ff9f43; }
-.work-badge[data-skill="speak"] { background: rgba(56,182,255,0.12);  color: #38b6ff; }
-.work-badge[data-skill="write"] { background: rgba(197,107,255,0.12); color: #c56bff; }
-
 .work-card-title {
     font-family: 'JetBrains Mono', monospace;
     font-size: 1rem;

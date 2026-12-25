@@ -546,7 +546,6 @@ function renderFeaturedWork() {
                 <img src="${item.image}" alt="" loading="lazy" />
             </div>
             <div class="work-card-body">
-                <span class="work-badge" data-skill="${item.skill}">${item.skill}</span>
                 <h3 class="work-card-title">${item.title}</h3>
                 <p class="work-role">${workRole(item)}</p>
                 <p class="work-card-summary">${item.summary}</p>
