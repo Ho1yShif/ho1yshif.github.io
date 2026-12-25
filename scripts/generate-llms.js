@@ -11,21 +11,18 @@ const siteUrl = "https://ho1yshif.github.io";
 const dataSource = fs.readFileSync(path.join(root, "data.js"), "utf8");
 const data = vm.runInNewContext(
   `${dataSource}
-  ({ ExperiencesData, PortfolioData, SkillsData, AcknowledgementsData, VIDEOS_UPDATED });`
+  ({ ExperiencesData, PortfolioData, SkillsData, AcknowledgementsData, METRICS_UPDATED });`
 );
 const about = fs.readFileSync(path.join(root, "content", "about.txt"), "utf8").trim();
 
 const summary =
   "Shifra Williams is a Developer Relations Engineer and Data Scientist. " +
-  "This site lists her experience, projects, videos, speaking appearances, writing, and skills.";
+  "This site lists her experience, work, and skills.";
 
 const sections = [
   { id: "about", title: "About", text: "Background and current role" },
   { id: "experience", title: "Experience", text: "Work history" },
-  { id: "projects", title: "Projects", text: "Selected projects with links" },
-  { id: "videos", title: "Videos", text: "Videos and talks with view counts" },
-  { id: "appearances", title: "Appearances", text: "Talks, workshops, podcasts, and interviews" },
-  { id: "writing", title: "Writing", text: "Blog posts" },
+  { id: "work", title: "Work", text: "Projects, teaching, talks, and writing" },
   { id: "skills", title: "Skills", text: "Skills by category" },
 ];
 
@@ -85,40 +82,17 @@ function buildFull() {
     out.push(toMarkdown(job.description), "");
   }
 
-  out.push("## Projects", "");
-  for (const item of data.PortfolioData.filter((p) => p.type === "project")) {
-    out.push(`### ${item.title}`, "", item.description, "");
-    if (item.links.length) out.push(`Links: ${linkList(item.links)}`, "");
+  out.push("## Work", "", `Counts are as of ${data.METRICS_UPDATED}.`, "");
+  for (const skill of ["build", "teach", "speak", "write"]) {
+    out.push(`### ${skill[0].toUpperCase()}${skill.slice(1)}`, "");
+    for (const item of data.PortfolioData.filter((p) => p.skill === skill)) {
+      out.push(`#### ${item.title}`, "");
+      const facts = [item.role, item.organization, item.metric].filter(Boolean);
+      if (facts.length) out.push(facts.join(", "), "");
+      out.push(item.description, "");
+      if (item.links.length) out.push(`Links: ${linkList(item.links)}`, "");
+    }
   }
-
-  out.push("## Videos", "", `View counts as of ${data.VIDEOS_UPDATED}.`, "");
-  const videos = data.PortfolioData
-    .filter((p) => p.type === "video" && p.youtubeId)
-    .sort((a, b) => b.views - a.views);
-  for (const item of videos) {
-    const url = item.url || `https://www.youtube.com/watch?v=${item.youtubeId}`;
-    const views = item.viewsLabel || item.views.toLocaleString("en-US");
-    out.push(`### ${item.title}`, "");
-    out.push(`${item.channel}, ${item.published} (${item.kind}). ${views} views.`, "");
-    out.push(item.description, "", `Link: ${url}`, "");
-  }
-
-  out.push("## Appearances", "");
-  for (const item of data.PortfolioData.filter((p) => p.type === "appearance")) {
-    out.push(`### ${item.title}`, "");
-    out.push(`${item.role}, ${item.organization} (${item.badge})`, "");
-    out.push(item.description, "");
-    if (item.links.length) out.push(`Links: ${linkList(item.links)}`, "");
-  }
-
-  out.push("## Writing", "");
-  const posts = data.PortfolioData
-    .filter((p) => p.type === "post")
-    .sort((a, b) => b.published.localeCompare(a.published));
-  for (const post of posts) {
-    out.push(`- [${post.title}](${post.url}), ${post.publication}, ${post.published}`);
-  }
-  out.push("");
 
   out.push("## Skills", "");
   for (const group of data.SkillsData) {

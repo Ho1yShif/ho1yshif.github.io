@@ -1,6 +1,6 @@
 # Shifra Williams
 
-> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists her experience, projects, videos, speaking appearances, writing, and skills.
+> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists her experience, work, and skills.
 
 Source: https://ho1yshif.github.io/
 
@@ -28,7 +28,7 @@ Jan 2025 to Present
 
 Jan 2023 to Present
 
-- Designing curriculum and writing lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and 150K+ monthly active users
+- Designing curriculum and writing lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9.9M+ visits and 150K+ monthly active users
 
 ### Content Creator, LinkedIn
 
@@ -120,201 +120,219 @@ Jun 2021 to Aug 2021
 - Developed multinomial logistic regression model for loan classification in Python
 - Presented accomplishments throughout summer internship to CEO and C-Level managers
 
-## Projects
+## Work
 
-### Wrapped for LinkedIn
+Counts are as of Dec 2026.
+
+### Build
+
+#### Wrapped for LinkedIn
+
+Developer, Render
 
 Wrapped for LinkedIn transforms your LinkedIn activity into an engaging, visual story inspired by Spotify Wrapped. Discover your most impactful posts, understand who's engaging with your content, and check out your year in review.
 
-Links: [website](https://wrappedforlinkedin.onrender.com/), [github](https://github.com/render-examples/wrapped-for-linkedin)
+Links: [website](https://wrappedforlinkedin.onrender.com/), [github](https://github.com/render-examples/wrapped-for-linkedin), [publication](https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review)
 
-### Trender
+#### Trender
+
+Developer, Render
 
 Trender is a distributed analytics platform that tracks trending GitHub repositories across Python, TypeScript/Next.js, Go, and the Render ecosystem. Uses Render Workflows for parallel processing and a 3-layer data pipeline (Raw → Staging → Analytics) for high-performance analytics.
 
 Links: [website](https://trender.onrender.com/), [github](https://github.com/render-examples/trender)
 
-### DataLemur
+#### DataLemur
+
+Technical writer and product manager, DataLemur
 
 SQL & data analytics interview practice and preparation platform for the data community.
 
 Links: [website](https://datalemur.com)
 
-### Classification of Fall Out Boy Eras
+#### Classification of Fall Out Boy Eras
+
+Researcher, Rutgers University
 
 Academic research project applying machine learning techniques to classify different musical eras of Fall Out Boy, published in Rutgers academic journal.
 
 Links: [github](https://github.com/Ho1yShif/FOB_LR_public), [publication](https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232)
 
-### Lua Learning
+#### New Jersey Flood Prediction
 
-Interactive educational game teaching Lua programming concepts, reaching 8.4M+ visits and helping developers learn programming fundamentals.
-
-Links: [roblox](https://www.roblox.com/games/1334669864/Lua-Learning)
-
-### New Jersey Flood Prediction
+Developer
 
 Predictive model for flood risk assessment in New Jersey using historical weather data and geographic information systems.
 
 Links: [github](https://github.com/Ho1yShif/cgi_flood_prediction_mitigation)
 
-## Videos
+### Teach
 
-View counts as of 2026-12-18.
+#### Lua Learning
 
-### Why Render is the fastest path to production
+Curriculum designer, Torpedo Software, 9.9M+ visits
 
-Render, 2026-02 (video). 10,670,133 views.
+Interactive educational game teaching Lua programming concepts, reaching 9.9M+ visits and helping developers learn programming fundamentals.
 
-A Render product video about how to take an app from code to production.
+Links: [roblox](https://www.roblox.com/games/1334669864/Lua-Learning)
 
-Link: https://www.youtube.com/watch?v=vK4IiavkvnQ
+#### Crash Course: Code and Programming for Beginners
 
-### Crash Course: Code and Programming for Beginners
-
-Study Hall, 2024-03 (series). 180K+ views.
+Technical script writer, Study Hall, 180K+ views
 
 A 9-episode series that teaches Java and object-oriented programming to beginners.
 
-Link: https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN
+Links: [youtube](https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN)
 
-### OpenAI Spiked Our Traffic Overnight (TechLeadConf)
+#### Localhost
 
-Tech Leadership by GitNation, 2026-06 (talk). 3,400 views.
-
-Live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.
-
-Link: https://www.youtube.com/watch?v=IKOWgr3KXk8
-
-### What your AI pipeline does when you're not looking (PyAI London at AIE 2026)
-
-Pydantic, 2026-05 (talk). 366 views.
-
-How to make AI agents observable in production, and how Render infrastructure keeps agent runs durable.
-
-Link: https://www.youtube.com/watch?v=KaQNo3BSfZM
-
-## Appearances
-
-### Saturdata
-
-Co-host, Saturdata (podcast)
-
-Co-hosted the community podcast humanizing the data world for the next generation.
-
-Links: [youtube](https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1), [spotify](https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9), [linkedin](https://www.linkedin.com/company/saturdata/), [website](https://saturdata.github.io/)
-
-### How does this make my developer's day better?
-
-Interviewee, HackerNoon (interview)
-
-Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.
-
-Links: [website](https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams)
-
-### From Day One to a Team of Five
-
-Interviewee, GitNation (interview)
-
-Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.
-
-Links: [website](https://gitnation.org/blog/render/)
-
-### PR.ide
-
-Host, Render (conference)
-
-Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.
-
-Links: [website](https://luma.com/8rw9j9t5)
-
-### Localhost
-
-Workshop leader, Render (conference)
+Workshop leader, Render
 
 Delivered a hands-on workshop building an agentic code reviewer three ways: a naive in-process agent, queue-based background agents, and Render Workflows. The progression showed how the built-in durability, automatic retries, and parallel fan-out in Workflows replace the fragile coordination code teams would otherwise own.
 
 Links: [website](https://render.com/tutorials/deploy-ai-agents-on-render)
 
-### PyAI London @ AI Engineer Europe
+#### AI Coding Summit
 
-Speaker, Pydantic AI (conference)
+Workshop speaker, GitNation
+
+Led a hands-on workshop deploying a real-time voice agent to the cloud using LiveKit and Render, covering architecture, environment configuration, debugging, and scaling.
+
+#### Mastering Science Communication
+
+Science communicator, Midwest Big Data Hub
+
+Shared insider tips and strategies for effective science communication, focusing on translating complex technical concepts for diverse audiences.
+
+#### Computer Science Career Pathways
+
+Panelist, Carlmont High School
+
+Participated in career panel for AP Computer Science students alongside Meta engineers, sharing insights on industry pathways, daily responsibilities in tech roles, and practical advice for transitioning from academics to professional software development.
+
+#### CS Education & AP Exam Success
+
+Educational advisor, BayCSC
+
+Delivered comprehensive workshop on computer science education pathways and AP exam preparation strategies, providing Bay Area students with practical study techniques, career guidance, and industry insights to maximize academic and professional success.
+
+### Speak
+
+#### Why Render is the fastest path to production
+
+Render, 10.7M views
+
+A Render product video about how to take an app from code to production.
+
+Links: [youtube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
+
+#### TechLeadConf
+
+Speaker, GitNation, 3.4K views
+
+Gave a talk showing engineering leaders how to build for developer experience in a world where developers are both people and AI agents, rethinking tooling, platform decisions, and feedback loops so they serve human and agentic developers alike. Included a live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.
+
+Links: [youtube](https://www.youtube.com/watch?v=IKOWgr3KXk8&t=12s)
+
+#### PyAI London @ AI Engineer Europe
+
+Speaker, Pydantic AI
 
 Spoke at the PyAI London event at the AI Engineer Europe conference, sharing how to build reliable, production-grade observable AI agents and the Render infrastructure that make agentic systems durable at scale.
 
 Links: [youtube](https://www.youtube.com/watch?v=KaQNo3BSfZM&t=369s)
 
-### TechLeadConf
+#### PR.ide
 
-Speaker, GitNation (conference)
+Host, Render
 
-Gave a talk showing engineering leaders how to build for developer experience in a world where developers are both people and AI agents, rethinking tooling, platform decisions, and feedback loops so they serve human and agentic developers alike.
+Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.
 
-Links: [youtube](https://www.youtube.com/watch?v=IKOWgr3KXk8&t=12s)
+Links: [website](https://luma.com/8rw9j9t5)
 
-### AI Coding Summit
+#### Transforming Data with Intelligence (TDWI)
 
-Workshop speaker, GitNation (conference)
-
-Led a hands-on workshop deploying a real-time voice agent to the cloud using LiveKit and Render, covering architecture, environment configuration, debugging, and scaling.
-
-### Transforming Data with Intelligence (TDWI)
-
-Speaker, 1105 Media (conference)
+Speaker, 1105 Media
 
 Gave a talk showcasing the value of an autonomous agent that can diagnose an error in a data pipeline and automatically open a pull request to fix it, with no human in the loop.
 
-### AI in Finance Forum
+#### AI in Finance Forum
 
-Featured speaker, CFO Leadership (finance)
+Featured speaker, CFO Leadership
 
 Led a fireside chat exploring the role of the CFO as an AI leader: someone who doesn't need to build models but does need to lead transformation. Attendees gained clarity on building credibility, spotting opportunities, and bringing their teams along for the AI journey.
 
-### Women in Data Boston
+#### Women in Data Boston
 
-Featured speaker, Sigma Computing (dei)
+Featured speaker, Sigma Computing
 
 Delivered keynote on data leadership and women in tech, resulting in all data leader prospects moving forward in the marketing funnel.
 
-### Data Science for Finance Professionals
+#### Saturdata
 
-Podcast guest, FP&A Today (podcast)
+Co-host, Saturdata
+
+Co-hosted the community podcast humanizing the data world for the next generation.
+
+Links: [youtube](https://www.youtube.com/@SaturdataPod), [spotify](https://open.spotify.com/show/5QolhKm1jDZzVuHO0S9ZBo), [linkedin](https://www.linkedin.com/company/saturdata/), [website](https://saturdata.github.io/)
+
+#### Data Science for Finance Professionals
+
+Podcast guest, FP&A Today
 
 Explored how data science transforms financial analysis and strategic decision-making, highlighting practical applications and the critical role of data-driven insights in modern corporate finance.
 
 Links: [youtube](https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1), [spotify](https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9)
 
-### How to Pivot to a Career in Tech
+#### How to Pivot to a Career in Tech
 
-Podcast guest, Ready Set Do (podcast)
+Podcast guest, Ready Set Do
 
 Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.
 
 Links: [youtube](https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3), [spotify](https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te)
 
-### Mastering Science Communication
+#### How does this make my developer's day better?
 
-Science communicator, Midwest Big Data Hub (education)
+Interviewee, HackerNoon
 
-Shared insider tips and strategies for effective science communication, focusing on translating complex technical concepts for diverse audiences.
+Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.
 
-### Computer Science Career Pathways
+Links: [website](https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams)
 
-Panelist, Carlmont High School (education)
+#### From Day One to a Team of Five
 
-Participated in career panel for AP Computer Science students alongside Meta engineers, sharing insights on industry pathways, daily responsibilities in tech roles, and practical advice for transitioning from academics to professional software development.
+Interviewee, GitNation
 
-### CS Education & AP Exam Success
+Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.
 
-Educational advisor, BayCSC (education)
+Links: [website](https://gitnation.org/blog/render/)
 
-Delivered comprehensive workshop on computer science education pathways and AP exam preparation strategies, providing Bay Area students with practical study techniques, career guidance, and industry insights to maximize academic and professional success.
+### Write
 
-## Writing
+#### Building production AI agents: a data pipeline approach
 
-- [Building production AI agents: a data pipeline approach](https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach), Render blog, 2026-12-14
-- [How to turn your LinkedIn analytics into a year in review](https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review), Render blog, 2026-12-10
-- [What does "production" mean in the era of agentic development?](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development), Render blog, 2026-11-17
+Author, Render blog
+
+How treating AI agents as data pipelines improves reliability, error recovery, and observability in production, with Pydantic AI and Render Workflows. Published Dec 14, 2026.
+
+Links: [website](https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach)
+
+#### How to turn your LinkedIn analytics into a year in review
+
+Author, Render blog
+
+How to create a LinkedIn year in review with Wrapped for LinkedIn, from impressions and new followers to top posts and badges. Published Dec 10, 2026.
+
+Links: [website](https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review)
+
+#### What does "production" mean in the era of agentic development?
+
+Author, Render blog
+
+What production means in the era of agents, with a self-check to try before the next deploy. Published Nov 17, 2026.
+
+Links: [website](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development)
 
 ## Skills
 
