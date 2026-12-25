@@ -17,16 +17,27 @@ The site opens at `http://localhost:3000` and reloads when you save a file.
 
 ## Edit the content
 
-| To change this | Edit this file |
+| To change this | Edit this file in `content/` |
 | --- | --- |
-| Roles, dates, and results | `content/experience.md` |
-| The category of a work entry, and the filter buttons | `content/work-categories.md` |
-| The About paragraphs | `content/about.txt` |
-| Work entries, first-screen questions, skills, FAQs, and acknowledgements | `src/data.js` |
+| Roles, dates, and results | `experience.md` |
+| The category of a work entry, and the filter buttons | `work-categories.md` |
+| Work entries and featured cards | `work.json` |
+| Accomplishments and subjects taught, for the first screen | `career.json` |
+| The About paragraphs | `about.txt` |
+| Skills | `skills.json` |
+| FAQs | `faqs.json` |
+| Acknowledgements | `acknowledgements.json` |
 
-The two Markdown files in `content/` have instructions at the top. Save the file and reload the page to see a change.
+The two Markdown files have instructions at the top. Save a file and reload the page to see a change.
 
-When you update a view or visit count, also update `METRICS_UPDATED` in `src/data.js`.
+The questions on the first screen are in `src/hero-questions.js`. Each SQL query is next to the function that answers it, so change them together.
+
+- **Order:** The page shows entries in file order. Put work entries without links last. The first FAQ is open when the page loads.
+- **Ids:** An `id` in `work.json` or `faqs.json` is part of a public link, such as `#work/trender`. Do not change it.
+- **Links:** Results in `experience.md` and answers in `faqs.json` can contain `[text](address)` links.
+- **Accomplishments:** The first screen shows the three with the highest `pride` value.
+- **Counts:** When you update a view or visit count, also update `metricsUpdated` in `work.json`.
+- **FAQs:** Do not repeat a question from the first screen.
 
 ### Check the content before you push
 
@@ -39,11 +50,12 @@ npm test
 
 ### Add a work entry
 
-1. Add the entry to `PortfolioData` in `src/data.js` with a new `id`. The `id` is part of the link to the entry, such as `#work/trender`.
-2. Add its title under a heading in `content/work-categories.md`.
-3. If it has an image, export two WebP files to `assets/images/work/`: `<name>-480.webp`, and `<name>-<width>.webp` at up to 960px wide.
+1. Add the entry to `items` in `content/work.json` with a new `id`.
+2. Add its title under a heading in `content/work-categories.md`. The two titles must match.
+3. If it has an image, export two WebP files to `assets/images/work/`: `<name>-480.webp`, and `<name>-<width>.webp` at up to 960px wide. Set `image` to the name, and to the width and height of the larger file.
+4. If a link has a new `type`, add its text to `LINK_LABELS` in `src/work-data.js`.
 
-To show an entry as a card above the table, give it a `summary` and a `featured` number. The number sets the position of the card.
+To show an entry as a card above the table, give it an image, a `summary`, and a `featured` number. The number sets the position of the card. The card opens the first link of the entry.
 
 ## Files
 

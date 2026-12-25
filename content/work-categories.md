@@ -1,7 +1,7 @@
 <!--
 This file sets the category of each work entry. The headings are the filter buttons.
 To change a category, move the line under a different heading, save, and reload the page.
-Each title must match its title in data.js. Run "npm run llms" before you push to check.
+Each title must match its title in work.json. Run "npm run llms" before you push to check.
 -->
 
 ## Build

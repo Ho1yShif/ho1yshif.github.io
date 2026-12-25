@@ -1,0 +1,48 @@
+[
+  {
+    "id": "drives",
+    "question": "What drives you?",
+    "sql": "select moment from teaching where sound = 'aha!'",
+    "answer": "Creating \"aha!\" moments, those lightbulb flashes when a concept finally clicks and unlocks someone's next step. I also love building bridges: between tools and users, between technical experts and early-career learners, and between pockets of community that grow stronger together."
+  },
+  {
+    "id": "based",
+    "question": "Where are you based?",
+    "sql": "select home from california where fog = 'dramatic' and sourdough is not null",
+    "answer": "SF Bay Area."
+  },
+  {
+    "id": "matcha",
+    "question": "What's your favorite matcha?",
+    "sql": "select name from matchas order by deliciousness desc limit 1",
+    "answer": "[Daigyo Shizuku](https://us.theroasterspack.com/collections/matcha/products/daigyo-shizuku) is my favorite so far."
+  },
+  {
+    "id": "musician",
+    "question": "Who's your favorite musician?",
+    "sql": "select name from musicians where band = 'Paramore' and hair = 'legendary'",
+    "answer": "Hayley Williams."
+  },
+  {
+    "id": "fall-out-boy",
+    "question": "Did you really use machine learning on Fall Out Boy?",
+    "sql": "select era from fall_out_boy where eyeliner = 'heavy' order by song_title_length desc",
+    "answer": "Yes. I trained a model to classify their songs into two different eras, and Rutgers actually published the paper. I also wrote stochastic gradient descent from scratch.",
+    "links": [
+      {
+        "text": "Paper",
+        "url": "https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232"
+      },
+      {
+        "text": "Code",
+        "url": "https://github.com/Ho1yShif/FOB_LR_public"
+      }
+    ]
+  },
+  {
+    "id": "fun",
+    "question": "What do you do for fun?",
+    "sql": "select hobby from weekends where laptop = 'closed'",
+    "answer": "I read, write, sing, cook, bake, and travel."
+  }
+]

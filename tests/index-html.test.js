@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { PortfolioData } from "../src/data.js";
+import { readContentFile } from "../scripts/generate-llms.js";
 
 const root = path.join(import.meta.dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -25,7 +25,7 @@ test("the structured data has the current role", () => {
 
 test("every local file in index.html and every work image exists", () => {
   const files = [...html.matchAll(/(?:href|src)="([^"#:]+)"/g)].map((m) => m[1]);
-  for (const { image } of PortfolioData) {
+  for (const { image } of JSON.parse(readContentFile("work.json")).items) {
     if (image) files.push(...[480, image.width].map((w) => `assets/images/work/${image.name}-${w}.webp`));
   }
   for (const file of files) assert.ok(fs.existsSync(path.join(root, file)), file);
