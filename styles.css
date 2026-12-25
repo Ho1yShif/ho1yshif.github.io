@@ -170,12 +170,17 @@ section,
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
+/* The steps get smaller near the top, so the fade has no visible edge. */
 .glow {
-  background: radial-gradient(ellipse at 70% 40%, var(--glow) 0%, var(--page) 70%);
-}
-
-.glow-left {
-  background: radial-gradient(ellipse at 25% 50%, var(--glow) 0%, var(--page) 70%);
+  background: linear-gradient(
+    to top,
+    var(--glow),
+    color-mix(in srgb, var(--glow) 84%, var(--page)) 16%,
+    color-mix(in srgb, var(--glow) 50%, var(--page)) 42%,
+    color-mix(in srgb, var(--glow) 20%, var(--page)) 68%,
+    color-mix(in srgb, var(--glow) 5%, var(--page)) 87%,
+    var(--page)
+  );
 }
 
 .prose {
