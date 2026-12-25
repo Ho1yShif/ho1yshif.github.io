@@ -40,7 +40,7 @@ Role: Educational Curriculum Designer
 Dates: Jan 2023 to now
 Link: https://www.roblox.com/games/1334669864/Lua-Learning
 
-- Design curriculum and write lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and 150K+ monthly active users
+- Design curriculum and write lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and a peak of 150K monthly active users (MAU)
 
 ## LinkedIn
 
