@@ -595,7 +595,9 @@ h1 {
 }
 
 /* ===== Experience ===== */
-.axis {
+/* The timeline shows only on wide screens, where the year labels fit. */
+.axis,
+.track {
   display: none;
 }
 
@@ -620,17 +622,9 @@ h1 {
   display: grid;
 }
 
-.track {
-  position: relative;
-  height: 0.375rem;
-  margin-top: 0.625rem;
-  border-radius: 3px;
-  background: rgb(251 246 234 / 12%);
-}
-
 .bar {
   position: absolute;
-  inset-block: 0;
+  inset-block: calc(50% - 0.375rem);
   min-width: 8px;
   border-radius: 3px;
   background: var(--past);
@@ -707,6 +701,11 @@ h1 {
 
 .footer-links {
   margin-top: 1.25rem;
+}
+
+/* On small screens, the links after the break start on a new line. */
+.line-break {
+  flex-basis: 100%;
 }
 
 .footer-end {
@@ -843,6 +842,10 @@ h1 {
     margin-block: 1.5rem 0;
   }
 
+  .line-break {
+    display: none;
+  }
+
   .link-list a {
     min-height: 2rem;
   }
@@ -895,20 +898,16 @@ h1 {
   }
 
   .track {
+    display: block;
+    position: relative;
     grid-area: 1 / 2;
     align-self: stretch;
-    height: auto;
     margin: -0.75rem 0;
-    border-radius: 0;
     background: repeating-linear-gradient(
       to right,
       rgb(251 246 234 / 12%) 0 1px,
       transparent 1px var(--year-width)
     );
-  }
-
-  .bar {
-    inset-block: calc(50% - 0.375rem);
   }
 
   /* The columns match the featured work cards. */
