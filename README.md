@@ -56,7 +56,7 @@ The site uses a **database IDE aesthetic** — sections are SQL "files", navigat
 ### Responsive & Accessible
 - Sidebar collapses to hamburger overlay on mobile (< 1024px)
 - Semantic HTML with ARIA attributes
-- Keyboard navigation (Alt+1–8 for section jumps, Escape to close sidebar)
+- Keyboard navigation (Alt+1–5 for section jumps, Escape to close sidebar)
 - JetBrains Mono used throughout for monospace elements
 
 ## Stack

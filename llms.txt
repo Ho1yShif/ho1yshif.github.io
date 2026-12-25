@@ -1,6 +1,6 @@
 # Shifra Williams
 
-> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists her experience, projects, speaking appearances, and skills.
+> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists her experience, work, and skills.
 
 The site is a single page. Each section below is an anchor on that page.
 The full text of every section is in [llms-full.txt](https://ho1yshif.github.io/llms-full.txt).
@@ -10,8 +10,7 @@ The full text of every section is in [llms-full.txt](https://ho1yshif.github.io/
 - [Home](https://ho1yshif.github.io/): Introduction and contact links
 - [About](https://ho1yshif.github.io/#about): Background and current role
 - [Experience](https://ho1yshif.github.io/#experience): Work history
-- [Projects](https://ho1yshif.github.io/#projects): Selected projects with links
-- [Appearances](https://ho1yshif.github.io/#appearances): Talks, workshops, and podcasts
+- [Work](https://ho1yshif.github.io/#work): Projects, teaching, talks, and writing
 - [Skills](https://ho1yshif.github.io/#skills): Skills by category
 
 ## Contact

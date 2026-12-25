@@ -9,8 +9,8 @@ function initializeApp() {
     // Capture the deep-link target before the scroll observer overwrites the hash.
     const initialHash = window.location.hash;
     renderAbout();
-    renderProjects();
-    renderAppearances();
+    renderFeaturedWork();
+    initializeWorkTable();
     renderSkills();
     renderAcknowledgements();
     initializeSidebar();
@@ -34,12 +34,28 @@ function setHash(sectionId) {
     history.replaceState(null, '', newHash);
 }
 
+// Links to the sections that work.sql replaced open it with the matching filter.
+const OLD_SECTION_FILTERS = {
+    projects: 'build',
+    videos: 'speak',
+    appearances: 'speak',
+    writing: 'write',
+};
+
 // Navigate to a section referenced by a URL hash (deep-linking + back/forward).
 function navigateToHash(hash, behavior = 'smooth') {
-    const sectionId = (hash || '').replace('#', '');
+    let sectionId = (hash || '').replace('#', '');
     if (!sectionId) return;
-    const section = document.getElementById(sectionId);
-    if (!section) return;
+    if (Object.hasOwn(OLD_SECTION_FILTERS, sectionId)) {
+        renderWorkTable(OLD_SECTION_FILTERS[sectionId]);
+        sectionId = 'work';
+    }
+    if (!document.getElementById(sectionId)) return;
+    goToSection(sectionId, behavior);
+}
+
+// Scroll to a section, then update the sidebar, the tab bar, and the URL hash.
+function goToSection(sectionId, behavior = 'smooth') {
     scrollToSection(sectionId, behavior);
     setActiveSidebarItem(sectionId);
     setActiveTab(sectionId);
@@ -63,11 +79,7 @@ function initializeSidebar() {
     sidebarLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            const sectionId = this.getAttribute('data-section');
-            scrollToSection(sectionId);
-            setActiveSidebarItem(sectionId);
-            setActiveTab(sectionId);
-            setHash(sectionId);
+            goToSection(this.getAttribute('data-section'));
 
             // Close sidebar on mobile
             if (window.innerWidth < 1024) {
@@ -106,11 +118,7 @@ function initializeIDETabs() {
     tabs.forEach(tab => {
         tab.addEventListener('click', function(e) {
             e.preventDefault();
-            const sectionId = this.getAttribute('data-section');
-            scrollToSection(sectionId);
-            setActiveTab(sectionId);
-            setActiveSidebarItem(sectionId);
-            setHash(sectionId);
+            goToSection(this.getAttribute('data-section'));
         });
     });
 }
@@ -337,17 +345,13 @@ function initializeKeyboardNavigation() {
                 '1': 'home',
                 '2': 'about',
                 '3': 'experience',
-                '4': 'projects',
-                '5': 'appearances',
-                '6': 'skills',
+                '4': 'work',
+                '5': 'skills',
             };
             const sectionId = sectionMap[e.key];
             if (sectionId) {
                 e.preventDefault();
-                scrollToSection(sectionId);
-                setActiveSidebarItem(sectionId);
-                setActiveTab(sectionId);
-                setHash(sectionId);
+                goToSection(sectionId);
             }
         }
 
@@ -493,11 +497,14 @@ const _ICONS = {
 };
 
 function renderLinks(links) {
-    return links.map(link => `
-        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${LINK_TOOLTIPS[link.type] || link.type}">
+    return links.map(link => {
+        const label = LINK_TOOLTIPS[link.type] || link.type;
+        return `
+        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${label}" aria-label="${label}">
             ${_ICONS[link.type] || ''}
         </a>
-    `).join('');
+    `;
+    }).join('');
 }
 
 // Load the about text. Each line is a paragraph.
@@ -520,45 +527,92 @@ async function renderAbout() {
     }
 }
 
-function renderProjects() {
-    const container = document.getElementById('projects-list');
+function renderFeaturedWork() {
+    const container = document.getElementById('work-featured');
     if (!container) return;
 
-    container.innerHTML = PortfolioData.filter(i => i.type === 'project').map(project => `
-        <div class="project-card">
-            <div class="project-image">
-                <img src="${project.image}" alt="${project.title}" />
+    // Entries with a metric come first, largest number first.
+    const featured = PortfolioData
+        .filter(item => item.featured)
+        .sort((a, b) => metricValue(b) - metricValue(a));
+
+    container.innerHTML = featured.map(item => `
+        <a class="work-card" href="${item.links[0].url}" target="_blank" rel="noopener noreferrer">
+            <div class="work-card-image">
+                <img src="${item.image}" alt="" loading="lazy" />
             </div>
-            <div class="project-content">
-                <h3 class="project-title">${project.title}</h3>
-                <p class="project-description">${project.description}</p>
-                <div class="project-icon-links">
-                    ${renderLinks(project.links)}
-                </div>
+            <div class="work-card-body">
+                <h3 class="work-card-title">${item.title}</h3>
+                <p class="work-card-summary">${item.summary}</p>
+                ${item.metric ? `<p class="work-card-metric">${item.metric}</p>` : ''}
             </div>
-        </div>
+        </a>
     `).join('');
 }
 
-function renderAppearances() {
-    const container = document.getElementById('appearances-list');
-    if (!container) return;
+// Convert a metric such as "9M+ visits" to a number for sorting.
+function metricValue(item) {
+    const [, number, unit] = (item.metric || '').match(/^([\d.]+)([KM])/) || [];
+    return number ? Number(number) * (unit === 'M' ? 1e6 : 1e3) : 0;
+}
 
-    container.innerHTML = PortfolioData.filter(i => i.type === 'appearance').map(item => `
-        <div class="appearances-card">
-            <div class="appearances-header">
-                <div class="appearances-badge" data-badge="${item.badge}">${item.badge}</div>
-                <h3 class="appearances-title">${item.title}</h3>
+const WORK_PREVIEW_ROWS = 8;
 
-                <p class="appearances-organization">${item.organization}</p>
-            </div>
-            <div class="appearances-content">
-                <p class="appearances-description">${item.description}</p>
-                ${item.links.length ? `
-                <div class="project-icon-links">
-                    ${renderLinks(item.links)}
-                </div>` : ''}
-            </div>
+function initializeWorkTable() {
+    const filters = document.getElementById('work-filters');
+    const showAll = document.getElementById('work-show-all');
+    if (!filters || !showAll) return;
+
+    filters.innerHTML = ['all', ...WORK_SKILLS].map(skill => {
+        const count = PortfolioData.filter(item => skill === 'all' || item.skill === skill).length;
+        return `<button type="button" class="work-filter" data-filter="${skill}">${skill} <span>${count}</span></button>`;
+    }).join('');
+    filters.addEventListener('click', e => {
+        const button = e.target.closest('.work-filter');
+        if (button) renderWorkTable(button.dataset.filter);
+    });
+
+    showAll.textContent = `Show all ${PortfolioData.length}`;
+    showAll.addEventListener('click', () => {
+        renderWorkTable('all', true);
+        // The button is now hidden, so move the focus to the first new row.
+        document.querySelectorAll('#work-table-body summary')[WORK_PREVIEW_ROWS].focus({ preventScroll: true });
+    });
+
+    renderWorkTable('all');
+}
+
+function renderWorkTable(filter, expanded = false) {
+    // The cards already show the featured entries, so put them last in the full list.
+    const matches = filter === 'all'
+        ? [...PortfolioData].sort((a, b) => Boolean(a.featured) - Boolean(b.featured))
+        : PortfolioData.filter(item => item.skill === filter);
+    const rows = filter === 'all' && !expanded ? matches.slice(0, WORK_PREVIEW_ROWS) : matches;
+
+    const where = filter === 'all'
+        ? ''
+        : ` <span class="sql-keyword">WHERE</span> skill = <span class="sql-string">'${filter}'</span>`;
+    const limit = rows.length < matches.length
+        ? ` <span class="sql-keyword">LIMIT</span> ${rows.length}`
+        : '';
+    document.getElementById('work-query').innerHTML =
+        `<span class="sql-keyword">SELECT</span> title, links <span class="sql-keyword">FROM</span> work${where}${limit};`;
+
+    document.querySelectorAll('.work-filter').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+    });
+    document.getElementById('work-row-count').textContent = `Query results · ${rows.length} rows returned`;
+    document.getElementById('work-show-all').hidden = rows.length === matches.length;
+
+    document.getElementById('work-table-body').innerHTML = rows.map(item => `
+        <div class="work-row">
+            <details>
+                <summary>
+                    <span class="work-row-title">${item.title}</span>
+                </summary>
+                <p class="work-row-description">${item.description}</p>
+            </details>
+            <div class="work-row-links">${renderLinks(item.links)}</div>
         </div>
     `).join('');
 }
