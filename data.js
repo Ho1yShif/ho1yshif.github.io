@@ -312,7 +312,6 @@ const PortfolioData = [
     title: "TechLeadConf",
     role: "Speaker",
     organization: "GitNation",
-    metric: "3.4K views",
     featured: true,
     summary: "A recorded talk with a live demo of a RAG pipeline, traced end to end and deployed on Render.",
     description:

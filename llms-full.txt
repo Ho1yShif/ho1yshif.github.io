@@ -228,7 +228,7 @@ Links: [youtube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
 
 #### TechLeadConf
 
-Speaker, GitNation, 3.4K views
+Speaker, GitNation
 
 Gave a talk showing engineering leaders how to build for developer experience in a world where developers are both people and AI agents, rethinking tooling, platform decisions, and feedback loops so they serve human and agentic developers alike. Included a live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.
 
