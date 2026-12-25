@@ -614,7 +614,7 @@ h1 {
 }
 
 /* ===== Experience ===== */
-/* The timeline shows only on wide screens, where the year labels fit. */
+/* The timeline shows only on wide screens, where the bars fit. */
 .axis,
 .track {
   display: none;
@@ -872,7 +872,7 @@ h1 {
   .axis,
   .job {
     display: grid;
-    grid-template-columns: 24rem minmax(0, 1fr) 11.5rem;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 8fr) 11.5rem;
     column-gap: 1.5rem;
     align-items: center;
   }
@@ -886,13 +886,9 @@ h1 {
   }
 
   .axis-years {
-    position: relative;
+    display: flex;
     grid-column: 2;
-    height: 1.5rem;
-  }
-
-  .axis-years span {
-    position: absolute;
+    justify-content: space-between;
   }
 
   .job-dates {
