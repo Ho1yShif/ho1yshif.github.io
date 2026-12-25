@@ -56,6 +56,8 @@ npm test
 3. If it has an image, export two WebP files to `assets/images/work/`: `<name>-480.webp`, and `<name>-<width>.webp` at up to 960px wide. Set `image` to the name, and to the width and height of the larger file.
 4. If a link has a new `type`, add its text to `LINK_LABELS` in `src/work-data.js`.
 
+Some tests check the number of entries and the order of the first ones. Update them when you add or remove work entries, roles, skill categories, FAQs, or acknowledgements.
+
 To show an entry as a card above the table, give it an image, a `summary`, and a `featured` number. The number sets the position of the card. The card opens the first link of the entry.
 
 ## Files

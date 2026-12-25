@@ -66,3 +66,32 @@ test("reports a work title that has no category", async () => {
   });
   assert.match(content.errors.join("\n"), /"Trender" has no category/);
 });
+
+for (const name of CONTENT_FILES) {
+  test(`reports ${name} when it is empty`, async () => {
+    const content = await loadContent((file) => (file === name ? "\n" : readContentFile(file)));
+    assert.deepEqual(content.errors, [`${name}: the file is empty`]);
+  });
+}
+
+for (const [name, text] of [
+  ["work.json", "{}"],
+  ["work.json", "[]"],
+  ["work.json", "null"],
+  ["career.json", "{}"],
+  ["skills.json", "{}"],
+]) {
+  test(`reports ${name} when it contains ${text}`, async () => {
+    const content = await loadContent((file) => (file === name ? text : readContentFile(file)));
+    assert.equal(content.errors.length, 1);
+    assert.match(content.errors[0], new RegExp(name));
+    for (const key of LISTS) assert.ok(Array.isArray(content[key]), key);
+  });
+}
+
+test("reports every work title when the category file has no categories", async () => {
+  const content = await loadContent((file) =>
+    file === "work-categories.md" ? "<!-- None -->" : readContentFile(file),
+  );
+  assert.equal(content.errors.length, 28);
+});

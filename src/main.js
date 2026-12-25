@@ -23,12 +23,22 @@ async function start() {
   const content = await loadContent(fetchText);
   for (const message of content.errors) console.warn(message);
 
-  renderQuestions(content);
-  renderWork(content.work, content.categories);
-  renderExperience(content.experience);
-  renderAbout(content.about, content.skills);
-  renderFaqs(content.faqs);
-  renderAcknowledgements(content.acknowledgements);
+  const sections = [
+    () => renderQuestions(content),
+    () => renderWork(content.work, content.categories),
+    () => renderExperience(content.experience),
+    () => renderAbout(content.about, content.skills),
+    () => renderFaqs(content.faqs),
+    () => renderAcknowledgements(content.acknowledgements),
+  ];
+  // A problem in one section must not stop the others.
+  for (const render of sections) {
+    try {
+      render();
+    } catch (error) {
+      console.error(error);
+    }
+  }
   byId("copyright-year").textContent = new Date().getFullYear();
   initializeLinks();
 }
