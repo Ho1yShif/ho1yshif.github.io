@@ -23,6 +23,9 @@ const PortfolioData = [
     role: "Technical script writer",
     organization: "Crash Course Study Hall",
     metric: "180K+ views",
+    featured: 4,
+    summary:
+      "Wrote 9 episodes of the Crash Course Study Hall series with 180K+ views and 5K+ students enrolled in the accompanying Arizona State University course.",
     description:
       "An educational series that teaches Java and object-oriented programming to beginners.",
     image: { name: "crash-course", width: 960, height: 540 },
@@ -275,7 +278,7 @@ const PortfolioData = [
     role: "Curriculum designer",
     organization: "Torpedo Software",
     metric: "9M+ visits",
-    featured: 3,
+    featured: 2,
     summary:
       "Design the curriculum and write lessons for an award-winning educational Roblox game that has 9M+ visits.",
     description:
@@ -323,7 +326,7 @@ const PortfolioData = [
     title: "Ask Render anything",
     role: "Developer",
     organization: "Render",
-    featured: 4,
+    featured: 3,
     summary:
       "Shipped an AI assistant that answers questions from the Render docs, then checks each answer for accuracy and quality. Built with Render, Pydantic AI, and Logfire.",
     description:

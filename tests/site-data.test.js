@@ -26,7 +26,7 @@ test("each filter has the expected number of entries", () => {
 
 test("the featured cards are in the chosen order, with an image and a summary", () => {
   const featured = getFeatured(site.db.work);
-  assert.deepEqual(featured.map((w) => w.id), ["render-video", "lua-learning", "ask-render"]);
+  assert.deepEqual(featured.map((w) => w.id), ["render-video", "lua-learning", "ask-render", "crash-course"]);
   for (const w of featured) assert.ok(w.image && w.summary && w.links.length, w.title);
 });
 
