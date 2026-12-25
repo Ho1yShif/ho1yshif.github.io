@@ -4,7 +4,7 @@ export const heroQuestions = [
   {
     id: "accomplishments",
     question: "What are you proudest of?",
-    sql: "select highlight\nfrom career\norder by pride desc\nlimit 3",
+    sql: "select highlight\nfrom career\norder by pride desc",
     answer: ({ career }) =>
       [...career]
         .sort((a, b) => b.pride - a.pride)

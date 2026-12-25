@@ -27,7 +27,7 @@
       "title": "TechLeadConf",
       "role": "Speaker",
       "organization": "GitNation",
-      "description": "Gave a talk showing engineering leaders how to build for developer experience in a world where developers are both people and AI agents, rethinking tooling, platform decisions, and feedback loops so they serve human and agentic developers alike. Included a live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.",
+      "description": "Presented a talk to engineering leaders about how to build for people and for the agents that recommend and use their products. Covered answer engine optimization, the interfaces that agents need (MCP servers, skills, CLI commands, Markdown docs, and llms.txt), the agents that Render runs, and why people still approve the work.",
       "image": {
         "name": "techleadconf",
         "width": 960,
@@ -75,7 +75,7 @@
       "image": {
         "name": "trender",
         "width": 960,
-        "height": 449
+        "height": 504
       },
       "links": [
         {
@@ -85,6 +85,28 @@
         {
           "type": "github",
           "url": "https://github.com/render-examples/trender"
+        }
+      ]
+    },
+    {
+      "id": "grouplink",
+      "title": "Grouplink",
+      "role": "Developer",
+      "organization": "Render",
+      "description": "Grouplink is a Render-branded link-in-bio page for events and profiles. It puts signup, credits, and contact links at one URL, so a conference booth needs only one QR code. Links are edited in Notion, and a Render Workflow rebuilds the page about a minute after the last edit.",
+      "image": {
+        "name": "grouplink",
+        "width": 960,
+        "height": 504
+      },
+      "links": [
+        {
+          "type": "website",
+          "url": "https://render.com/links/shifra"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/render-lab/grouplink-py"
         }
       ]
     },

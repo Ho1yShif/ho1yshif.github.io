@@ -34,6 +34,8 @@ Change both places together:
 - A title in `content/work.json` and the same title in `content/work-categories.md`.
 - The contact links in `index.html` and in `scripts/generate-llms.js`. The copy in `index.html` is for visitors without JavaScript.
 - The job title in `content/experience.md`, `content/about.md`, `scripts/generate-llms.js`, and the metadata in `index.html`.
+- The `theme` key in `localStorage`, in `src/theme.js` and in the script in the head of `index.html`.
+- The 801px layout width, in `src/menu.js` and in `styles.css`.
 - The files in `src/` and the `modulepreload` tags in `index.html`.
 
 ## Content loading
@@ -48,7 +50,7 @@ Fetch content with `cache: "no-cache"` and without preload tags. A preload tag s
 
 Make each change for desktop and for mobile.
 
-Run `npm run dev` and look at the page at 320, 390, 800, 801, and 1440 pixels wide. The layout changes at 801. Check with a row open, with a work filter on, and with reduced motion.
+Run `npm run dev` and look at the page at 320, 390, 800, 801, and 1440 pixels wide. The layout changes at 801. Check both themes, with a row open, with a work filter on, and with reduced motion.
 
 ## Writing
 

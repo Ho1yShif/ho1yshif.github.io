@@ -21,21 +21,42 @@
   --page: #08110e;
   --glow: #132a22;
   --surface: #182e26;
+  --code: var(--page);
   --line: #36574a;
-  --cream: #fbf6ea;
-  --cream-faint: rgb(251 246 234 / 16%);
+  --text: #fbf6ea;
   --muted: #c8d4ca;
-  --sage: #b2d6ac;
+  --accent: #b2d6ac;
   --past: #8aa999;
   --sql-table: #9bd0dc;
   --sql-string: #f3b79f;
+  --line-faint: color-mix(in srgb, var(--text) 16%, transparent);
+  --year-line: color-mix(in srgb, var(--text) 12%, transparent);
+  /* An SVG in a url() cannot use a variable, so each theme has its own icon. */
+  --external-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23fbf6ea' stroke-width='1.4'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
 
-  --header-height: 2.75rem;
+  /* The tap size and the border. */
+  --header-height: calc(2.75rem + 1px);
   --row-inset: 0.75rem;
   --tap-size: 2.75rem;
   --radius: 14px;
   --radius-small: 6px;
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --page: #fbf8ef;
+  --glow: #d5e9dc;
+  --surface: #e2f0e7;
+  --code: #f5fbf7;
+  --line: #b3d0bf;
+  --text: #14241c;
+  --muted: #46584e;
+  --accent: #1f6b47;
+  --past: #5f7d6c;
+  --sql-table: #17606e;
+  --sql-string: #96482a;
+  --external-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%2314241c' stroke-width='1.4'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
+  color-scheme: light;
 }
 
 /* ===== Base ===== */
@@ -54,7 +75,7 @@ html {
 body {
   margin: 0;
   background: var(--page);
-  color: var(--cream);
+  color: var(--text);
   font:
     400 1.0625rem/1.5 "Figtree",
     system-ui,
@@ -119,7 +140,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--sage);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -129,8 +150,7 @@ button {
 a[target="_blank"]::after {
   content: "\2060";
   padding-left: 0.95em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23fbf6ea' stroke-width='1.4'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E")
-    right center / 0.65em no-repeat;
+  background: var(--external-icon) right center / 0.65em no-repeat;
 }
 
 .wrap {
@@ -152,12 +172,17 @@ section,
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
+/* The steps get smaller near the top, so the fade has no visible edge. */
 .glow {
-  background: radial-gradient(ellipse at 70% 40%, var(--glow) 0%, var(--page) 70%);
-}
-
-.glow-left {
-  background: radial-gradient(ellipse at 25% 50%, var(--glow) 0%, var(--page) 70%);
+  background: linear-gradient(
+    to top,
+    var(--glow),
+    color-mix(in srgb, var(--glow) 84%, var(--page)) 16%,
+    color-mix(in srgb, var(--glow) 50%, var(--page)) 42%,
+    color-mix(in srgb, var(--glow) 20%, var(--page)) 68%,
+    color-mix(in srgb, var(--glow) 5%, var(--page)) 87%,
+    var(--page)
+  );
 }
 
 .prose {
@@ -183,7 +208,7 @@ section,
   top: -4rem;
   left: 1rem;
   padding: 0.75rem 1rem;
-  background: var(--cream);
+  background: var(--text);
   color: var(--page);
 }
 
@@ -197,7 +222,7 @@ section,
   min-height: var(--tap-size);
   padding: 0 1.25rem;
   border-radius: var(--radius);
-  background: var(--cream);
+  background: var(--text);
   color: var(--page);
   font-weight: 600;
   text-decoration: none;
@@ -237,7 +262,7 @@ section,
 }
 
 .sql-keyword {
-  color: var(--sage);
+  color: var(--accent);
 }
 
 .sql-table {
@@ -284,6 +309,107 @@ section,
   white-space: pre;
 }
 
+/* The buttons need JavaScript. A script in index.html adds the "js" class. */
+.header-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+}
+
+.header-button:focus-visible {
+  outline-offset: -3px;
+}
+
+.js .header-button {
+  display: flex;
+}
+
+.header-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* The two theme icons are in the same place. One turns and fades out while the other fades in. */
+.theme-toggle svg {
+  position: absolute;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+:root:not([data-theme="light"]) .icon-moon {
+  transform: rotate(-90deg) scale(0.5);
+  opacity: 0;
+}
+
+:root[data-theme="light"] .icon-sun {
+  transform: rotate(90deg) scale(0.5);
+  opacity: 0;
+}
+
+/* The three lines of the menu icon change to an X when the menu opens. */
+.menu-button path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+.menu-button[aria-expanded="true"] path:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] path:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button[aria-expanded="true"] path:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Below 801px, the links are in a menu that opens below the header. */
+@media not all and (min-width: 50.0625em) {
+  .theme-toggle {
+    margin-left: auto;
+  }
+
+  /* The negative margin aligns the icon with the right edge of the content. */
+  .menu-button {
+    order: 1;
+    margin-right: -0.75rem;
+  }
+
+  .js .site-header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: 0.5rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--page);
+  }
+
+  .js .menu-button[aria-expanded="true"] + nav {
+    display: block;
+  }
+
+  .js .site-header nav a {
+    justify-content: flex-start;
+    height: auto;
+    min-height: var(--tap-size);
+    font-size: 1.0625rem;
+  }
+}
+
 .site-header .site-name {
   font-weight: 600;
 }
@@ -299,7 +425,7 @@ section,
 /* Short screens, and large text that wraps the header. */
 @media (max-height: 499px), (max-width: 19.9em) {
   .site-header {
-    position: static;
+    position: relative;
   }
 
   section,
@@ -383,7 +509,7 @@ h1 {
 }
 
 .questions button[aria-pressed="true"] {
-  color: var(--cream);
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -395,7 +521,7 @@ h1 {
 .output .sql {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-small);
-  background: var(--page);
+  background: var(--code);
 }
 
 .answer {
@@ -423,7 +549,7 @@ h1 {
 }
 
 .results li + li {
-  border-top: 1px solid var(--cream-faint);
+  border-top: 1px solid var(--line-faint);
 }
 
 /* ===== Rows that open in place ===== */
@@ -584,7 +710,7 @@ h1 {
 }
 
 .filters button[aria-pressed="true"] {
-  background: var(--cream);
+  background: var(--text);
   color: var(--page);
   font-weight: 600;
 }
@@ -645,7 +771,7 @@ h1 {
 }
 
 .bar.is-current {
-  background: var(--sage);
+  background: var(--accent);
 }
 
 /* ===== About ===== */
@@ -789,6 +915,19 @@ h1 {
     display: inline;
   }
 
+  .site-header nav {
+    margin-left: auto;
+  }
+
+  .js .menu-button {
+    display: none;
+  }
+
+  .theme-toggle {
+    margin-right: -0.75rem;
+    margin-left: clamp(0.5rem, 2vw, 1.25rem);
+  }
+
   .hero {
     padding-block: 1.75rem 2rem;
   }
@@ -909,7 +1048,7 @@ h1 {
     margin: -0.75rem 0;
     background: repeating-linear-gradient(
       to right,
-      rgb(251 246 234 / 12%) 0 1px,
+      var(--year-line) 0 1px,
       transparent 1px var(--year-width)
     );
   }
@@ -936,12 +1075,13 @@ h1 {
   .site-header a:hover,
   .card a:hover,
   .questions button:hover,
+  .header-button:hover,
   .show-all:hover {
-    color: var(--sage);
+    color: var(--accent);
   }
 
   .button:hover {
-    background: var(--sage);
+    background: var(--accent);
   }
 
   .filters button:not([aria-pressed="true"]):hover {
@@ -950,7 +1090,7 @@ h1 {
 
   /* Change only the arrow. A row background flashes when the page scrolls below the pointer. */
   .row-button:hover::after {
-    border-color: var(--sage);
+    border-color: var(--accent);
   }
 }
 
@@ -974,6 +1114,8 @@ h1 {
     scroll-behavior: auto;
   }
 
+  .theme-toggle svg,
+  .menu-button path,
   .answer,
   .answer.is-hidden,
   .row-panel,

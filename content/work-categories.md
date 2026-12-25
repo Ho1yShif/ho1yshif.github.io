@@ -9,6 +9,7 @@ Each title must match its title in work.json. Run "npm run llms" before you push
 - Wrapped for LinkedIn
 - Ask Render anything
 - Trender
+- Grouplink
 - DataLemur
 - Classification of Fall Out Boy eras
 - New Jersey flood prediction

@@ -1,6 +1,7 @@
 // Renders the page from the files in content/.
 import { byId } from "./dom.js";
 import { loadContent } from "./load-content.js";
+import { initializeMenu } from "./menu.js";
 import { initializeLinks } from "./navigation.js";
 import { renderAbout } from "./sections/about.js";
 import { renderAcknowledgements } from "./sections/acknowledgements.js";
@@ -8,6 +9,7 @@ import { renderExperience } from "./sections/experience.js";
 import { renderFaqs } from "./sections/faqs.js";
 import { renderQuestions } from "./sections/questions.js";
 import { renderWork } from "./sections/work.js";
+import { initializeTheme } from "./theme.js";
 
 // "no-cache" shows an edited file after a normal reload.
 async function fetchText(name) {
@@ -44,4 +46,6 @@ async function start() {
   console.log("🍵 Poking around? Say hi: shifraisaacs@gmail.com");
 }
 
+initializeTheme();
+initializeMenu();
 start();
