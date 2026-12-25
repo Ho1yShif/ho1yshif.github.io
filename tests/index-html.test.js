@@ -21,7 +21,7 @@ test("the structured data has the current role", () => {
   const person = JSON.parse(
     html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
   );
-  assert.equal(person.jobTitle, "Developer Relations Engineer");
+  assert.equal(person.jobTitle, "Senior Developer Relations Engineer");
   assert.equal(person.worksFor.name, "Render");
 });
 

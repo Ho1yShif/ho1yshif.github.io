@@ -77,7 +77,7 @@ test("the current roles question lists the roles without an end date", () => {
   assert.deepEqual(
     answer("now").map((r) => [r.text, r.link.text, r.link.url]),
     [
-      ["Developer Relations Engineer", "Render", "https://render.com"],
+      ["Senior Developer Relations Engineer", "Render", "https://render.com"],
       ["Founder", "Saturdata", "https://saturdata.github.io/"],
       [
         "Educational Curriculum Designer",

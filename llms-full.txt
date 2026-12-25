@@ -1,6 +1,6 @@
 # Shifra Williams
 
-> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists their experience, work, and skills.
+> Shifra Williams is a Senior Developer Relations Engineer and Data Scientist. This site lists their experience, work, and skills.
 
 Source: https://ho1yshif.github.io/
 
@@ -228,7 +228,7 @@ Links: [blog](https://render.com/blog/what-does-production-mean-in-the-era-of-ag
 
 ## Experience
 
-### Developer Relations Engineer, Render
+### Senior Developer Relations Engineer, Render
 
 Dec 2025 – Present
 
@@ -328,7 +328,7 @@ Jun 2021 – Aug 2021
 
 ## About
 
-Shifra is a Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people.
+Shifra is a Senior Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people.
 
 At Render, they build AI agent demos, contribute to open-source projects, and turn developers' questions into guides and videos.
 

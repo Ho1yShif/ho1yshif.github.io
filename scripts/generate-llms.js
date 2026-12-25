@@ -9,7 +9,7 @@ const root = path.join(import.meta.dirname, "..");
 const siteUrl = "https://ho1yshif.github.io";
 
 const summary =
-  "Shifra Williams is a Developer Relations Engineer and Data Scientist. " +
+  "Shifra Williams is a Senior Developer Relations Engineer and Data Scientist. " +
   "This site lists their experience, work, and skills.";
 
 const sections = [

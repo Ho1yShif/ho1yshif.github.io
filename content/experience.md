@@ -17,7 +17,7 @@ Run "npm run llms" before you push. It checks this file and updates the text fil
 
 ## Render
 
-Role: Developer Relations Engineer
+Role: Senior Developer Relations Engineer
 Dates: Dec 2025 to now
 Link: https://render.com
 
