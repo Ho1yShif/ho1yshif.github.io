@@ -624,7 +624,8 @@ h1 {
   max-width: none;
 }
 
-#experience .row.is-open {
+#experience .row.is-open,
+#faqs .row.is-open {
   background: none;
 }
 
@@ -666,11 +667,6 @@ h1 {
 /* ===== FAQs, acknowledgements, footer ===== */
 #faqs {
   padding-top: 3.5rem;
-}
-
-/* A solid color covers the gradient behind open and closed rows. */
-#faqs .row {
-  background: var(--surface);
 }
 
 /* The query uses the full width, so it stays on one line on wide screens. */
