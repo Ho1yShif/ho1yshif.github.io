@@ -28,7 +28,7 @@ Jan 2025 to Present
 
 Jan 2023 to Present
 
-- Designing curriculum and writing lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9.9M+ visits and 150K+ monthly active users
+- Designing curriculum and writing lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and 150K+ monthly active users
 
 ### Content Creator, LinkedIn
 
@@ -170,9 +170,9 @@ Links: [github](https://github.com/Ho1yShif/cgi_flood_prediction_mitigation)
 
 #### Lua Learning
 
-Curriculum designer, Torpedo Software, 9.9M+ visits
+Curriculum designer, Torpedo Software, 9M+ visits
 
-Interactive educational game teaching Lua programming concepts, reaching 9.9M+ visits and helping developers learn programming fundamentals.
+Interactive educational game teaching Lua programming concepts, reaching 9M+ visits and helping developers learn programming fundamentals.
 
 Links: [roblox](https://www.roblox.com/games/1334669864/Lua-Learning)
 

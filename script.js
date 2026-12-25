@@ -555,7 +555,7 @@ function renderFeaturedWork() {
     `).join('');
 }
 
-// Convert a metric such as "9.9M+ visits" to a number for sorting.
+// Convert a metric such as "9M+ visits" to a number for sorting.
 function metricValue(item) {
     const [, number, unit] = (item.metric || '').match(/^([\d.]+)([KM])/) || [];
     return number ? Number(number) * (unit === 'M' ? 1e6 : 1e3) : 0;

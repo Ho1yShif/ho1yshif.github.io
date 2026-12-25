@@ -21,7 +21,7 @@ const ExperiencesData = [
     role: "Educational Curriculum Designer",
     from_date: "Jan 2023",
     to_date: "Present",
-    description: `● Designing curriculum and writing lessons for <a href="https://www.roblox.com/games/1334669864/Lua-Learning" target="_blank" rel="noopener noreferrer">Lua Learning</a>, an award-winning Roblox game with 9.9M+ visits and 150K+ monthly active users`,
+    description: `● Designing curriculum and writing lessons for <a href="https://www.roblox.com/games/1334669864/Lua-Learning" target="_blank" rel="noopener noreferrer">Lua Learning</a>, an award-winning Roblox game with 9M+ visits and 150K+ monthly active users`,
   },
   {
     organization: "LinkedIn",
@@ -219,11 +219,11 @@ const PortfolioData = [
     title: "Lua Learning",
     role: "Curriculum designer",
     organization: "Torpedo Software",
-    metric: "9.9M+ visits",
+    metric: "9M+ visits",
     featured: true,
     summary: "Curriculum and lessons for an award-winning Roblox game that teaches programming.",
     description:
-      "Interactive educational game teaching Lua programming concepts, reaching 9.9M+ visits and helping developers learn programming fundamentals.",
+      "Interactive educational game teaching Lua programming concepts, reaching 9M+ visits and helping developers learn programming fundamentals.",
     image: "assets/images/projects/lua-learning.webp",
     links: [
       { type: "roblox", url: "https://www.roblox.com/games/1334669864/Lua-Learning" },
