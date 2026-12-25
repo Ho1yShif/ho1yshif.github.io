@@ -271,7 +271,7 @@ const PortfolioData = [
   },
   {
     id: "lua-learning",
-    title: "Lua Learning",
+    title: "Lua learning",
     role: "Curriculum designer",
     organization: "Torpedo Software",
     metric: "9M+ visits",
@@ -378,7 +378,7 @@ const PortfolioData = [
   },
   {
     id: "tdwi",
-    title: "Transforming Data with Intelligence (TDWI)",
+    title: "Transforming Data with Intelligence",
     role: "Speaker",
     organization: "1105 Media",
     description:

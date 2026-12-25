@@ -76,7 +76,7 @@ Delivered a hands-on workshop building an agentic code reviewer three ways: a na
 
 Links: [website](https://render.com/tutorials/deploy-ai-agents-on-render)
 
-#### Lua Learning
+#### Lua learning
 
 Curriculum designer, Torpedo Software, 9M+ visits
 
@@ -182,7 +182,7 @@ A Render product video about how to take an app from code to production.
 
 Links: [youtube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
 
-#### Transforming Data with Intelligence (TDWI)
+#### Transforming Data with Intelligence
 
 Speaker, 1105 Media
 
