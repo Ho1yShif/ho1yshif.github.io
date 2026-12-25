@@ -590,10 +590,6 @@ h1 {
   font-weight: 600;
 }
 
-#work .row.is-open {
-  background: var(--surface);
-}
-
 .work-title,
 .work-organization {
   display: block;
