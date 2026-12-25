@@ -65,12 +65,13 @@ To show an entry as a card above the table, give it an image, a `summary`, and a
 | File                                          | Purpose                                                              |
 | --------------------------------------------- | -------------------------------------------------------------------- |
 | `index.html`                                  | Page structure and metadata                                          |
-| `styles.css`                                  | Dark theme, with colors as variables at the top                      |
+| `styles.css`                                  | Dark and light themes, with colors as variables at the top           |
 | `content/`                                    | The text and data of the page                                        |
 | `src/main.js`                                 | Loads the content and renders each section                           |
 | `src/load-content.js`, `src/parse-content.js` | Read and check the content, for the page and for `npm run llms`      |
 | `src/sections/`                               | One file for each section of the page                                |
 | `src/navigation.js`                           | Links inside the page                                                |
+| `src/theme.js`, `src/menu.js`                 | The theme button and the menu on small screens                       |
 | `scripts/generate-llms.js`                    | Writes the text files                                                |
 | `tests/`                                      | Tests for the content, the parsers, the text files, and `index.html` |
 
