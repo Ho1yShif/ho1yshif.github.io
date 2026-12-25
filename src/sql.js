@@ -20,7 +20,3 @@ export function renderSql(code, sql) {
     ...colorSql(sql).map(({ text, className }) => el("span", { className }, text)),
   );
 }
-
-export function countResults(count) {
-  return `${count} ${count === 1 ? "result" : "results"} returned`;
-}

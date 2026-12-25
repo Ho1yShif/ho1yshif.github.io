@@ -7,6 +7,8 @@
       "role": "Technical script writer",
       "organization": "Crash Course Study Hall",
       "metric": "180K+ views",
+      "featured": 4,
+      "summary": "Wrote 9 episodes of the Crash Course Study Hall series with 180K+ views and 5K+ students enrolled in the accompanying Arizona State University course.",
       "description": "An educational series that teaches Java and object-oriented programming to beginners.",
       "image": {
         "name": "crash-course",
@@ -300,11 +302,11 @@
     },
     {
       "id": "lua-learning",
-      "title": "Lua Learning",
+      "title": "Lua learning",
       "role": "Curriculum designer",
       "organization": "Torpedo Software",
       "metric": "9M+ visits",
-      "featured": 3,
+      "featured": 2,
       "summary": "Design the curriculum and write lessons for an award-winning educational Roblox game that has 9M+ visits.",
       "description": "Interactive educational game teaching Lua programming concepts, reaching 9M+ visits and helping developers learn programming fundamentals.",
       "image": {
@@ -362,7 +364,7 @@
       "title": "Ask Render anything",
       "role": "Developer",
       "organization": "Render",
-      "featured": 4,
+      "featured": 3,
       "summary": "Shipped an AI assistant that answers questions from the Render docs, then checks each answer for accuracy and quality. Built with Render, Pydantic AI, and Logfire.",
       "description": "A Q&A assistant for the Render docs, built with Pydantic AI agents, Logfire, and Render Workflows. Each answer goes through a seven-stage pipeline that checks its claims, accuracy, and quality, and the app shows what each stage cost.",
       "image": {
@@ -415,7 +417,7 @@
     },
     {
       "id": "tdwi",
-      "title": "Transforming Data with Intelligence (TDWI)",
+      "title": "Transforming Data with Intelligence",
       "role": "Speaker",
       "organization": "1105 Media",
       "description": "Gave a talk showcasing the value of an autonomous agent that can diagnose an error in a data pipeline and automatically open a pull request to fix it, with no human in the loop.",

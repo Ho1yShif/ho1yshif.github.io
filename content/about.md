@@ -1,4 +1,4 @@
-Shifra is a Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people.
+Shifra is a Senior Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people.
 
 At Render, they build AI agent demos, contribute to open-source projects, and turn developers' questions into guides and videos.
 

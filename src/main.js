@@ -41,6 +41,7 @@ async function start() {
   }
   byId("copyright-year").textContent = new Date().getFullYear();
   initializeLinks();
+  console.log("🍵 Poking around? Say hi: shifraisaacs@gmail.com");
 }
 
 start();

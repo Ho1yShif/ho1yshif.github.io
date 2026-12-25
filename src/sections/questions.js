@@ -1,6 +1,6 @@
 import { byId, createLink, createToggleButtons, el, reducedMotion, setPressed } from "../dom.js";
 import { heroQuestions } from "../hero-questions.js";
-import { countResults, renderSql } from "../sql.js";
+import { renderSql } from "../sql.js";
 
 const TYPING_MS = 500;
 const FADE_OUT_MS = 120;
@@ -10,7 +10,6 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function renderAnswer(container, { results }) {
   container.replaceChildren(
-    el("p", { className: "result-count" }, countResults(results.length)),
     el(
       "ul",
       { className: "results" },
@@ -89,7 +88,7 @@ export function renderQuestions(content) {
     answer.inert = false;
     answer.classList.remove("is-hidden");
     const lines = [...answer.querySelectorAll("li")].map((item) => item.textContent);
-    status.textContent = `${countResults(lines.length)}: ${lines.join("; ")}`;
+    status.textContent = lines.join("; ");
   }
 
   createToggleButtons(

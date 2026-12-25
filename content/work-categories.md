@@ -15,7 +15,7 @@ Each title must match its title in work.json. Run "npm run llms" before you push
 
 ## Teach
 
-- Lua Learning
+- Lua learning
 - Code and programming for beginners
 - Localhost
 - AI Coding Summit
@@ -29,7 +29,7 @@ Each title must match its title in work.json. Run "npm run llms" before you push
 - TechLeadConf
 - PyAI London @ AI Engineer Europe
 - PR.ide
-- Transforming Data with Intelligence (TDWI)
+- Transforming Data with Intelligence
 - AI in Finance Forum
 - Women in Data Boston
 - Saturdata

@@ -52,8 +52,8 @@
     "tags": [
       "Developer experience",
       "agent experience",
+      "UI/UX design",
       "product management",
-      "product launches",
       "user research"
     ]
   },
@@ -66,9 +66,20 @@
       "hackathons",
       "developer events",
       "partnerships",
-      "community building",
+      "community building"
+    ]
+  },
+  {
+    "category": "Marketing",
+    "tags": [
+      "Go-to-market strategy",
+      "product launches",
+      "content marketing",
+      "video ads",
       "social media",
-      "answer engine optimization (AEO)"
+      "answer engine optimization (AEO)",
+      "marketing attribution",
+      "audience segmentation"
     ]
   },
   {
