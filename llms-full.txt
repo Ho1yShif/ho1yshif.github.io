@@ -242,7 +242,7 @@ Dec 2025 – Present
 
 - Created a 20-second video ad with [11M+ views on YouTube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
 - Contributed one-click Render deploys to three open-source AI projects with 130K+ combined GitHub stars: [nanobot](https://github.com/HKUDS/nanobot/pull/4937), [GitNexus](https://github.com/abhigyanpatwari/GitNexus/pull/2804), and [GPT Researcher](https://github.com/assafelovic/gpt-researcher/pull/2184)
-- Built and launched [Wrapped for LinkedIn](https://wrappedforlinkedin.onrender.com/) within two weeks of joining
+- Launched the [Render Workflows integration for Pydantic AI](https://pydantic.dev/docs/ai/harness/render-workflows/) in collaboration with Pydantic by building [Ask Render Anything](https://pydantic-agents-workflows-frontend.onrender.com/), an example app that fact-checks its answers and retries failed model calls without repeating finished stages
 - Wrote [opinionated blog posts](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development) answering developers' most pressing questions about AI agents
 
 ### Founder, Saturdata
@@ -338,13 +338,13 @@ Jun 2021 – Aug 2021
 
 Shifra is a Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people.
 
-At Render, she builds AI agent demos, contributes to open-source projects, and turns developers' questions into guides and videos.
+At Render, they build AI agent demos, contribute to open-source projects, and turn developers' questions into guides and videos.
 
 Teaching runs through all of their work. They've written episodes of Crash Course, designed lessons for a Roblox game with 9M+ visits, and taught college students SQL and Python.
 
 Before developer relations, they worked in data science and analytics, and helped improve DataLemur as a technical writer and product manager.
 
-They love connecting technical experts with early-career developers.
+Their favorite place to be is between the technical experts who know the answers and the early-career developers still figuring out what to ask. Shifra gets them talking, and keeps translating until it clicks.
 
 ## Skills
 

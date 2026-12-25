@@ -23,7 +23,7 @@ Link: https://render.com
 
 - Created a 20-second video ad with [11M+ views on YouTube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
 - Contributed one-click Render deploys to three open-source AI projects with 130K+ combined GitHub stars: [nanobot](https://github.com/HKUDS/nanobot/pull/4937), [GitNexus](https://github.com/abhigyanpatwari/GitNexus/pull/2804), and [GPT Researcher](https://github.com/assafelovic/gpt-researcher/pull/2184)
-- Built and launched [Wrapped for LinkedIn](https://wrappedforlinkedin.onrender.com/) within two weeks of joining
+- Launched the [Render Workflows integration for Pydantic AI](https://pydantic.dev/docs/ai/harness/render-workflows/) in collaboration with Pydantic by building [Ask Render Anything](https://pydantic-agents-workflows-frontend.onrender.com/), an example app that fact-checks its answers and retries failed model calls without repeating finished stages
 - Wrote [opinionated blog posts](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development) answering developers' most pressing questions about AI agents
 
 ## Saturdata
