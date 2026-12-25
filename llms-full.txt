@@ -1,6 +1,6 @@
 # Shifra Williams
 
-> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists their experience, work, and skills.
+> Shifra Williams is a Senior Developer Relations Engineer and Data Scientist. This site lists their experience, work, and skills.
 
 Source: https://ho1yshif.github.io/
 
@@ -76,7 +76,7 @@ Delivered a hands-on workshop building an agentic code reviewer three ways: a na
 
 Links: [website](https://render.com/tutorials/deploy-ai-agents-on-render)
 
-#### Lua Learning
+#### Lua learning
 
 Curriculum designer, Torpedo Software, 9M+ visits
 
@@ -182,7 +182,7 @@ A Render product video about how to take an app from code to production.
 
 Links: [youtube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
 
-#### Transforming Data with Intelligence (TDWI)
+#### Transforming Data with Intelligence
 
 Speaker, 1105 Media
 
@@ -228,7 +228,7 @@ Links: [blog](https://render.com/blog/what-does-production-mean-in-the-era-of-ag
 
 ## Experience
 
-### Developer Relations Engineer, Render
+### Senior Developer Relations Engineer, Render
 
 Dec 2025 – Present
 
@@ -247,7 +247,7 @@ Jan 2025 – Present
 
 Jan 2023 – Present
 
-- Design curriculum and write lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and 150K+ monthly active users
+- Design curriculum and write lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and a peak of 150K monthly active users (MAU)
 
 ### Content Creator, LinkedIn
 
@@ -328,7 +328,7 @@ Jun 2021 – Aug 2021
 
 ## About
 
-Shifra is a Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people.
+Shifra is a Senior Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people.
 
 At Render, they build AI agent demos, contribute to open-source projects, and turn developers' questions into guides and videos.
 
@@ -343,8 +343,9 @@ Their favorite place to be is between the technical experts who know the answers
 - AI engineering: AI agents, voice agents, RAG, MCP, agent skills, durable workflows, LLM observability, Pydantic AI, LiveKit
 - Software engineering: Python, JavaScript, Java, Lua, FastAPI, open-source software, AWS, GCP, CI/CD
 - Data: SQL, R, data pipelines, machine learning, statistics, A/B testing, time series, Snowflake, BigQuery, Redshift, Databricks, dbt, Tableau, Looker, Sigma
-- Product: Developer experience, agent experience, product management, product launches, user research
-- Developer relations: Technical writing, public speaking, live demos, hackathons, developer events, partnerships, community building, social media, answer engine optimization (AEO)
+- Product: Developer experience, agent experience, UI/UX design, product management, user research
+- Developer relations: Technical writing, public speaking, live demos, hackathons, developer events, partnerships, community building
+- Marketing: Go-to-market strategy, product launches, content marketing, video ads, social media, answer engine optimization (AEO), marketing attribution, audience segmentation
 - Education: Curriculum design, workshops, documentation, video tutorials, podcasting
 
 ## FAQs

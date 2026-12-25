@@ -36,7 +36,7 @@ test("loads every content file with no errors", async () => {
       content.faqs,
       content.acknowledgements,
     ].map((list) => list.length),
-    [28, 13, 4, 6, 6, 5],
+    [28, 13, 4, 7, 6, 5],
   );
 });
 
