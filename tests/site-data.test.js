@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { loadSite, buildIndex, buildFull } = require("../scripts/generate-llms.js");
-const { getFeatured } = require("../data.js");
+const { getFeatured, LINK_LABELS } = require("../data.js");
 
 const root = path.join(__dirname, "..");
 const site = loadSite(root);
@@ -103,4 +103,8 @@ test("the text files put Work before Experience and say their", () => {
 test("each Spotify link goes to Spotify", () => {
   const links = site.db.work.flatMap((w) => w.links).filter((l) => l.type === "spotify");
   for (const l of links) assert.match(l.url, /^https:\/\/open\.spotify\.com\//);
+});
+
+test("every work link type has a label", () => {
+  for (const { type } of site.db.work.flatMap((w) => w.links)) assert.ok(LINK_LABELS[type], type);
 });
