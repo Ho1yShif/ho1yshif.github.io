@@ -50,8 +50,12 @@ function navigateToHash(hash, behavior = 'smooth') {
         renderWorkTable(OLD_SECTION_FILTERS[sectionId]);
         sectionId = 'work';
     }
-    const section = document.getElementById(sectionId);
-    if (!section) return;
+    if (!document.getElementById(sectionId)) return;
+    goToSection(sectionId, behavior);
+}
+
+// Scroll to a section, then update the sidebar, the tab bar, and the URL hash.
+function goToSection(sectionId, behavior = 'smooth') {
     scrollToSection(sectionId, behavior);
     setActiveSidebarItem(sectionId);
     setActiveTab(sectionId);
@@ -75,11 +79,7 @@ function initializeSidebar() {
     sidebarLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            const sectionId = this.getAttribute('data-section');
-            scrollToSection(sectionId);
-            setActiveSidebarItem(sectionId);
-            setActiveTab(sectionId);
-            setHash(sectionId);
+            goToSection(this.getAttribute('data-section'));
 
             // Close sidebar on mobile
             if (window.innerWidth < 1024) {
@@ -118,11 +118,7 @@ function initializeIDETabs() {
     tabs.forEach(tab => {
         tab.addEventListener('click', function(e) {
             e.preventDefault();
-            const sectionId = this.getAttribute('data-section');
-            scrollToSection(sectionId);
-            setActiveTab(sectionId);
-            setActiveSidebarItem(sectionId);
-            setHash(sectionId);
+            goToSection(this.getAttribute('data-section'));
         });
     });
 }
@@ -355,10 +351,7 @@ function initializeKeyboardNavigation() {
             const sectionId = sectionMap[e.key];
             if (sectionId) {
                 e.preventDefault();
-                scrollToSection(sectionId);
-                setActiveSidebarItem(sectionId);
-                setActiveTab(sectionId);
-                setHash(sectionId);
+                goToSection(sectionId);
             }
         }
 
@@ -504,11 +497,14 @@ const _ICONS = {
 };
 
 function renderLinks(links) {
-    return links.map(link => `
-        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${LINK_TOOLTIPS[link.type] || link.type}" aria-label="${LINK_TOOLTIPS[link.type] || link.type}">
+    return links.map(link => {
+        const label = LINK_TOOLTIPS[link.type] || link.type;
+        return `
+        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${label}" aria-label="${label}">
             ${_ICONS[link.type] || ''}
         </a>
-    `).join('');
+    `;
+    }).join('');
 }
 
 // Load the about text. Each line is a paragraph.
@@ -560,7 +556,6 @@ function metricValue(item) {
     return number ? Number(number) * (unit === 'M' ? 1e6 : 1e3) : 0;
 }
 
-const WORK_SKILLS = ['build', 'teach', 'speak', 'write'];
 const WORK_PREVIEW_ROWS = 8;
 
 function initializeWorkTable() {

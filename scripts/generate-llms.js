@@ -11,7 +11,7 @@ const siteUrl = "https://ho1yshif.github.io";
 const dataSource = fs.readFileSync(path.join(root, "data.js"), "utf8");
 const data = vm.runInNewContext(
   `${dataSource}
-  ({ ExperiencesData, PortfolioData, SkillsData, AcknowledgementsData, METRICS_UPDATED });`
+  ({ ExperiencesData, PortfolioData, SkillsData, WORK_SKILLS, METRICS_UPDATED });`
 );
 const about = fs.readFileSync(path.join(root, "content", "about.txt"), "utf8").trim();
 
@@ -83,7 +83,7 @@ function buildFull() {
   }
 
   out.push("## Work", "", `Counts are as of ${data.METRICS_UPDATED}.`, "");
-  for (const skill of ["build", "teach", "speak", "write"]) {
+  for (const skill of data.WORK_SKILLS) {
     out.push(`### ${skill[0].toUpperCase()}${skill.slice(1)}`, "");
     for (const item of data.PortfolioData.filter((p) => p.skill === skill)) {
       out.push(`#### ${item.title}`, "");

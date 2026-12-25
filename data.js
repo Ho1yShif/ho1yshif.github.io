@@ -143,7 +143,10 @@ const LINK_TOOLTIPS = {
   roblox: "roblox",
 };
 
-// Work entries for work.sql. The skill is build, teach, speak, or write.
+// Skill values for the work entries, in display order
+const WORK_SKILLS = ["build", "teach", "speak", "write"];
+
+// Work entries for work.sql. The skill is one of WORK_SKILLS.
 // A featured entry also needs an image and a summary. Its card opens the first link.
 const PortfolioData = [
   // ── Build ─────────────────────────────────────────────────────────────────
