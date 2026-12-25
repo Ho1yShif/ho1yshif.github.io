@@ -43,10 +43,11 @@ The questions on the first screen are in `src/hero-questions.js`. Each SQL query
 
 ```bash
 npm run llms
+npm run lint
 npm test
 ```
 
-`npm run llms` checks the content files and stops with a message if a title, role, or date is wrong. It then writes `llms.txt` and `llms-full.txt`, the text versions of the site for AI tools. Commit both files.
+`npm run llms` checks the content files and stops with a message if a title, role, or date is wrong. It then writes `llms.txt` and `llms-full.txt`, the text versions of the site for AI tools. Commit both files. `npm run lint` checks the code and the format, and `npm run format` corrects the format. GitHub runs the lint and the tests on each pull request.
 
 ### Add a work entry
 
