@@ -1,13 +1,13 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const {
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
   parseExperience,
   parseWorkCategories,
   checkCategories,
   parseInline,
   slugify,
-  barPosition,
-} = require("../content-parser.js");
+} from "../src/parse-content.js";
+import { barPosition } from "../src/timeline.js";
 
 const RENDER = `## Render
 

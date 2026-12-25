@@ -1,10 +1,10 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const fs = require("fs");
-const path = require("path");
-const { PortfolioData } = require("../data.js");
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { PortfolioData } from "../src/data.js";
 
-const root = path.join(__dirname, "..");
+const root = path.join(import.meta.dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
 test("Work comes before Experience, and llms.txt is the last link", () => {

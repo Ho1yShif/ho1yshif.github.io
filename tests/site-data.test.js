@@ -1,11 +1,11 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const fs = require("fs");
-const path = require("path");
-const { loadSite, buildIndex, buildFull } = require("../scripts/generate-llms.js");
-const { getFeatured, LINK_LABELS } = require("../data.js");
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { loadSite, buildIndex, buildFull } from "../scripts/generate-llms.js";
+import { getFeatured, LINK_LABELS } from "../src/work-data.js";
 
-const root = path.join(__dirname, "..");
+const root = path.join(import.meta.dirname, "..");
 const site = loadSite(root);
 const answer = (id) => site.data.Questions.find((q) => q.id === id).answer(site.db);
 

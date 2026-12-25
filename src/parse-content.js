@@ -1,0 +1,171 @@
+// Reads content/experience.md and content/work-categories.md.
+// The page and scripts/generate-llms.js both use this file.
+
+const MONTHS = [
+  "january", "february", "march", "april", "may", "june",
+  "july", "august", "september", "october", "november", "december",
+];
+
+export function slugify(text) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+// Return the lines that are not empty, with their line numbers in the file.
+// HTML comments are removed, but their line breaks stay so the numbers are correct.
+function readLines(text) {
+  return text
+    .replace(/\r\n?/g, "\n")
+    .replace(/<!--[\s\S]*?-->/g, (comment) => comment.replace(/[^\n]/g, ""))
+    .split("\n")
+    .map((line, index) => ({ text: line.trim(), number: index + 1 }))
+    .filter((line) => line.text);
+}
+
+// Months can be short or full names. "Dec 2025" becomes { year: 2025, month: 12 }. Return null if it is not a date.
+function parseMonth(text) {
+  const match = /^([a-z]+)\.? (\d{4})$/i.exec(text);
+  if (!match) return null;
+  const name = match[1].toLowerCase();
+  const month = name.length < 3 ? 0 : MONTHS.findIndex((full) => full.startsWith(name)) + 1;
+  return month ? { year: Number(match[2]), month } : null;
+}
+
+// Read "Mar 2025 to Dec 2025". A dash can replace "to", and "Present" can replace "now".
+// The end is null for a current role. The dates text always has a dash.
+function parseDates(text) {
+  const parts = text.split(/\s+(?:to|-|–)\s+/i);
+  if (parts.length !== 2) return { error: `cannot read the dates "${text}"` };
+  const from = parseMonth(parts[0]);
+  const isCurrent = /^(now|present)$/i.test(parts[1]);
+  const to = isCurrent ? null : parseMonth(parts[1]);
+  if (!from || (!to && !isCurrent)) return { error: `cannot read the dates "${text}"` };
+  if (to && to.year * 12 + to.month < from.year * 12 + from.month) {
+    return { error: `the role ends before it starts: "${text}"` };
+  }
+  return { from, to, dates: `${parts[0]} – ${isCurrent ? "Present" : parts[1]}` };
+}
+
+export function parseExperience(text) {
+  const errors = [];
+  const blocks = [];
+  let block = null;
+
+  for (const line of readLines(text)) {
+    const heading = /^##\s+(.+)$/.exec(line.text);
+    if (heading) {
+      block = {
+        valid: true,
+        hasDates: false,
+        role: {
+          id: "",
+          line: line.number,
+          organization: heading[1],
+          role: "",
+          from: null,
+          to: null,
+          dates: "",
+          link: null,
+          results: [],
+        },
+      };
+      blocks.push(block);
+      continue;
+    }
+
+    const report = (message) => {
+      errors.push(`experience.md line ${line.number}: ${message}`);
+      if (block) block.valid = false;
+    };
+    if (!block) {
+      report(`this line comes before the first role: "${line.text}"`);
+      continue;
+    }
+
+    const result = /^[-*]\s+(.+)$/.exec(line.text);
+    const field = /^(Role|Dates|Link):\s*(.+)$/i.exec(line.text);
+    if (result) {
+      block.role.results.push(result[1]);
+    } else if (!field) {
+      report(`cannot read "${line.text}"`);
+    } else if (/^role$/i.test(field[1])) {
+      block.role.role = field[2];
+    } else if (/^link$/i.test(field[1])) {
+      if (/^https?:\/\//.test(field[2])) block.role.link = field[2];
+      else report(`the link must start with https://: "${field[2]}"`);
+    } else {
+      block.hasDates = true;
+      const dates = parseDates(field[2]);
+      if (dates.error) report(dates.error);
+      else Object.assign(block.role, dates);
+    }
+  }
+
+  const roles = [];
+  const usedIds = new Map();
+  for (const { role, valid, hasDates } of blocks) {
+    const missing = [!role.role && "Role", !hasDates && "Dates"].filter(Boolean);
+    for (const name of missing) {
+      errors.push(`experience.md line ${role.line}: ${role.organization} has no "${name}:" line`);
+    }
+    if (!valid || missing.length) continue;
+    const slug = slugify(role.organization);
+    const count = (usedIds.get(slug) || 0) + 1;
+    usedIds.set(slug, count);
+    role.id = count === 1 ? slug : `${slug}-${count}`;
+    roles.push(role);
+  }
+  return { roles, errors };
+}
+
+export function parseWorkCategories(text) {
+  const errors = [];
+  const categories = [];
+  for (const line of readLines(text)) {
+    const heading = /^##\s+(.+)$/.exec(line.text);
+    const item = /^[-*]\s+(.+)$/.exec(line.text);
+    const category = categories.at(-1);
+    if (heading) {
+      categories.push({ id: slugify(heading[1]), name: heading[1], titles: [] });
+    } else if (item && category) {
+      category.titles.push(item[1]);
+    } else {
+      errors.push(`work-categories.md line ${line.number}: cannot read "${line.text}"`);
+    }
+  }
+  return { categories, errors };
+}
+
+// Compare the category file with the work list.
+export function checkCategories(categories, work) {
+  const errors = [];
+  const listed = categories.flatMap((category) => category.titles);
+  const titles = new Set(work.map((item) => item.title));
+  for (const title of new Set(listed)) {
+    if (!titles.has(title)) errors.push(`work-categories.md: "${title}" is not a title in data.js`);
+    if (listed.filter((other) => other === title).length > 1) {
+      errors.push(`work-categories.md: "${title}" is listed more than once`);
+    }
+  }
+  for (const title of titles) {
+    if (!listed.includes(title)) errors.push(`work-categories.md: "${title}" has no category`);
+  }
+  return errors;
+}
+
+// Split "See [this](address)" into text parts and link parts.
+export function parseInline(text) {
+  const parts = [];
+  let end = 0;
+  for (const match of text.matchAll(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g)) {
+    if (match.index > end) parts.push({ text: text.slice(end, match.index) });
+    parts.push({ text: match[1], url: match[2] });
+    end = match.index + match[0].length;
+  }
+  if (end < text.length) parts.push({ text: text.slice(end) });
+  return parts;
+}

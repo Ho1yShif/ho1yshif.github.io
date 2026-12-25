@@ -22,11 +22,11 @@ The site opens at `http://localhost:3000` and reloads when you save a file.
 | Roles, dates, and results | `content/experience.md` |
 | The category of a work entry, and the filter buttons | `content/work-categories.md` |
 | The About paragraphs | `content/about.txt` |
-| Work entries, first-screen questions, skills, FAQs, and acknowledgements | `data.js` |
+| Work entries, first-screen questions, skills, FAQs, and acknowledgements | `src/data.js` |
 
 The two Markdown files in `content/` have instructions at the top. Save the file and reload the page to see a change.
 
-When you update a view or visit count, also update `METRICS_UPDATED` in `data.js`.
+When you update a view or visit count, also update `METRICS_UPDATED` in `src/data.js`.
 
 ### Check the content before you push
 
@@ -39,7 +39,7 @@ npm test
 
 ### Add a work entry
 
-1. Add the entry to `PortfolioData` in `data.js` with a new `id`. The `id` is part of the link to the entry, such as `#work/trender`.
+1. Add the entry to `PortfolioData` in `src/data.js` with a new `id`. The `id` is part of the link to the entry, such as `#work/trender`.
 2. Add its title under a heading in `content/work-categories.md`.
 3. If it has an image, export two WebP files to `assets/images/work/`: `<name>-480.webp`, and `<name>-<width>.webp` at up to 960px wide.
 
@@ -51,8 +51,8 @@ To show an entry as a card above the table, give it a `summary` and a `featured`
 | --- | --- |
 | `index.html` | Page structure and metadata |
 | `styles.css` | Dark theme, with colors as variables at the top |
-| `script.js` | Questions, filters, rows that open, and links inside the page |
-| `content-parser.js` | Reads the content files for the page and for `npm run llms` |
+| `src/main.js` | Questions, filters, rows that open, and links inside the page |
+| `src/parse-content.js` | Reads the content files for the page and for `npm run llms` |
 | `scripts/generate-llms.js` | Writes the text files |
 | `tests/` | Tests for the parser, the data, and `index.html` |
 
