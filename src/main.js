@@ -1,16 +1,9 @@
-// Renders the page from data.js and the files in content/.
-import { parseExperience, parseWorkCategories, parseInline } from "./parse-content.js";
+// Renders the page from the files in content/.
+import { heroQuestions } from "./hero-questions.js";
+import { loadContent } from "./load-content.js";
+import { parseInline } from "./parse-content.js";
 import { barPosition } from "./timeline.js";
-import { LINK_LABELS, addSkills, getFeatured } from "./work-data.js";
-import {
-  AcknowledgementsData,
-  CareerData,
-  FaqData,
-  PortfolioData,
-  Questions,
-  SkillsData,
-  SubjectsTaughtData,
-} from "./data.js";
+import { LINK_LABELS, getFeatured } from "./work-data.js";
 
 const ROWS_BEFORE_SHOW_ALL = 8;
 
@@ -301,16 +294,16 @@ function renderExperience(jobs) {
 }
 
 // ===== About, FAQs, acknowledgements =====
-function renderAbout(text) {
-  const paragraphs = (text || "").split("\n").filter((line) => line.trim());
+function renderAbout(about, skills) {
+  const paragraphs = about.split("\n").filter((line) => line.trim());
   byId("about-text").replaceChildren(...paragraphs.map((line) => el("p", {}, line.trim())));
   byId("skills").replaceChildren(
-    ...SkillsData.map(({ category, tags }) => el("div", {}, el("dt", {}, category), el("dd", {}, tags.join(", "))))
+    ...skills.map(({ category, tags }) => el("div", {}, el("dt", {}, category), el("dd", {}, tags.join(", "))))
   );
 }
 
-function renderFaqs() {
-  const rows = FaqData.map((faq) => {
+function renderFaqs(faqs) {
+  const rows = faqs.map((faq) => {
     const code = el("code");
     if (faq.sql) renderSql(code, faq.sql);
     return createRow(`faqs/${faq.id}`, el("span", { className: "faq-question" }, faq.question), [
@@ -323,11 +316,11 @@ function renderFaqs() {
   byId("faq-rows").replaceChildren(...rows);
 }
 
-function renderAcknowledgements() {
+function renderAcknowledgements(acknowledgements) {
   renderSql(byId("acknowledgements-sql"), "select name from acknowledgements");
-  byId("acknowledgements-count").textContent = countResults(AcknowledgementsData.length);
+  byId("acknowledgements-count").textContent = countResults(acknowledgements.length);
   byId("acknowledgements-names").replaceChildren(
-    ...AcknowledgementsData.map(({ name, url }) => el("li", {}, createLink({ text: name, url })))
+    ...acknowledgements.map(({ name, url }) => el("li", {}, createLink({ text: name, url })))
   );
 }
 
@@ -354,9 +347,9 @@ function createResultLink(link) {
   return link.url ? createLink(link) : link.text;
 }
 
-function renderQuestions(db) {
+function renderQuestions(content) {
   // An answer is empty when its content file did not load. Do not show its question.
-  const questions = Questions.map((question) => ({ ...question, results: question.answer(db) })).filter(
+  const questions = heroQuestions.map((question) => ({ ...question, results: question.answer(content) })).filter(
     (question) => question.results.length
   );
   const output = byId("output");
@@ -495,21 +488,27 @@ function initializeLinks() {
 }
 
 // ===== Start =====
-async function start() {
-  const [experienceText, categoryText, aboutText] = await Promise.all(
-    ["experience.md", "work-categories.md", "about.txt"].map((name) => window.contentFiles[name])
-  );
-  const { roles, errors: roleErrors } = parseExperience(experienceText || "");
-  const { categories, errors: categoryErrors } = parseWorkCategories(categoryText || "");
-  for (const message of [...roleErrors, ...categoryErrors]) console.warn(message);
 
-  const work = addSkills(PortfolioData, categories);
-  renderQuestions({ experience: roles, work, career: CareerData, subjectsTaught: SubjectsTaughtData });
-  renderWork(work, categories);
-  renderExperience(roles);
-  renderAbout(aboutText);
-  renderFaqs();
-  renderAcknowledgements();
+// "no-cache" shows an edited file after a normal reload.
+async function fetchText(name) {
+  try {
+    const response = await fetch(`content/${name}`, { cache: "no-cache" });
+    return response.ok ? await response.text() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function start() {
+  const content = await loadContent(fetchText);
+  for (const message of content.errors) console.warn(message);
+
+  renderQuestions(content);
+  renderWork(content.work, content.categories);
+  renderExperience(content.experience);
+  renderAbout(content.about, content.skills);
+  renderFaqs(content.faqs);
+  renderAcknowledgements(content.acknowledgements);
   byId("copyright-year").textContent = new Date().getFullYear();
   initializeLinks();
 }

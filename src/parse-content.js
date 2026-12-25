@@ -146,7 +146,7 @@ export function checkCategories(categories, work) {
   const listed = categories.flatMap((category) => category.titles);
   const titles = new Set(work.map((item) => item.title));
   for (const title of new Set(listed)) {
-    if (!titles.has(title)) errors.push(`work-categories.md: "${title}" is not a title in data.js`);
+    if (!titles.has(title)) errors.push(`work-categories.md: "${title}" is not a title in work.json`);
     if (listed.filter((other) => other === title).length > 1) {
       errors.push(`work-categories.md: "${title}" is listed more than once`);
     }

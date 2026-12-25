@@ -1,0 +1,84 @@
+[
+  {
+    "category": "AI engineering",
+    "tags": [
+      "AI agents",
+      "voice agents",
+      "RAG",
+      "MCP",
+      "agent skills",
+      "durable workflows",
+      "LLM observability",
+      "Pydantic AI",
+      "LiveKit"
+    ]
+  },
+  {
+    "category": "Software engineering",
+    "tags": [
+      "Python",
+      "JavaScript",
+      "Java",
+      "Lua",
+      "FastAPI",
+      "open-source software",
+      "AWS",
+      "GCP",
+      "CI/CD"
+    ]
+  },
+  {
+    "category": "Data",
+    "tags": [
+      "SQL",
+      "R",
+      "data pipelines",
+      "machine learning",
+      "statistics",
+      "A/B testing",
+      "time series",
+      "Snowflake",
+      "BigQuery",
+      "Redshift",
+      "Databricks",
+      "dbt",
+      "Tableau",
+      "Looker",
+      "Sigma"
+    ]
+  },
+  {
+    "category": "Product",
+    "tags": [
+      "Developer experience",
+      "agent experience",
+      "product management",
+      "product launches",
+      "user research"
+    ]
+  },
+  {
+    "category": "Developer relations",
+    "tags": [
+      "Technical writing",
+      "public speaking",
+      "live demos",
+      "hackathons",
+      "developer events",
+      "partnerships",
+      "community building",
+      "social media",
+      "answer engine optimization (AEO)"
+    ]
+  },
+  {
+    "category": "Education",
+    "tags": [
+      "Curriculum design",
+      "workshops",
+      "documentation",
+      "video tutorials",
+      "podcasting"
+    ]
+  }
+]

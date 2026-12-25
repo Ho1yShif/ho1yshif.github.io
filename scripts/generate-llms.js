@@ -1,10 +1,10 @@
-// Generate llms.txt and llms-full.txt from src/data.js and the files in content/.
+// Generate llms.txt and llms-full.txt from the files in content/.
 // Run with: npm run llms
 import fs from "node:fs";
 import path from "node:path";
-import * as parser from "../src/parse-content.js";
-import { addSkills } from "../src/work-data.js";
-import * as data from "../src/data.js";
+import { loadContent } from "../src/load-content.js";
+
+const root = path.join(import.meta.dirname, "..");
 
 const siteUrl = "https://ho1yshif.github.io";
 
@@ -27,27 +27,8 @@ const contactLinks = [
   ["Email", "mailto:shifraisaacs@gmail.com"],
 ];
 
-// Read all content. The errors list has a message for each problem in the content files.
-export function loadSite(root) {
-  const read = (name) => fs.readFileSync(path.join(root, "content", name), "utf8");
-  const { roles, errors: roleErrors } = parser.parseExperience(read("experience.md"));
-  const { categories, errors: categoryErrors } = parser.parseWorkCategories(read("work-categories.md"));
-  return {
-    data,
-    categories,
-    about: read("about.txt").trim(),
-    db: {
-      experience: roles,
-      work: addSkills(data.PortfolioData, categories),
-      career: data.CareerData,
-      subjectsTaught: data.SubjectsTaughtData,
-    },
-    errors: [
-      ...roleErrors,
-      ...categoryErrors,
-      ...parser.checkCategories(categories, data.PortfolioData),
-    ],
-  };
+export function readContentFile(name) {
+  return fs.readFileSync(path.join(root, "content", name), "utf8");
 }
 
 function linkList(links) {
@@ -79,13 +60,13 @@ export function buildIndex() {
   ].join("\n");
 }
 
-export function buildFull({ data, categories, about, db }) {
+export function buildFull({ work, metricsUpdated, categories, experience, about, skills, faqs }) {
   const out = ["# Shifra Williams", "", `> ${summary}`, "", `Source: ${siteUrl}/`, ""];
 
-  out.push("## Work", "", `Counts are as of ${data.METRICS_UPDATED}.`, "");
+  out.push("## Work", "", `Counts are as of ${metricsUpdated}.`, "");
   for (const category of categories) {
     out.push(`### ${category.name}`, "");
-    for (const item of db.work.filter((entry) => entry.skill === category.id)) {
+    for (const item of work.filter((entry) => entry.skill === category.id)) {
       out.push(`#### ${item.title}`, "");
       out.push([item.role, item.organization, item.metric].filter(Boolean).join(", "), "");
       out.push(item.description, "");
@@ -94,7 +75,7 @@ export function buildFull({ data, categories, about, db }) {
   }
 
   out.push("## Experience", "");
-  for (const job of db.experience) {
+  for (const job of experience) {
     out.push(`### ${job.role}, ${job.organization}`, "", job.dates, "");
     if (job.results.length) out.push(...job.results.map((result) => `- ${result}`), "");
   }
@@ -102,10 +83,10 @@ export function buildFull({ data, categories, about, db }) {
   out.push("## About", "", about, "");
 
   out.push("## Skills", "");
-  out.push(...data.SkillsData.map((group) => `- ${group.category}: ${group.tags.join(", ")}`), "");
+  out.push(...skills.map((group) => `- ${group.category}: ${group.tags.join(", ")}`), "");
 
   out.push("## FAQs", "");
-  for (const faq of data.FaqData) {
+  for (const faq of faqs) {
     out.push(`### ${faq.question}`, "", faq.answer, "");
     if (faq.links) out.push(`Links: ${faq.links.map((link) => `[${link.text}](${link.url})`).join(", ")}`, "");
   }
@@ -116,16 +97,15 @@ export function buildFull({ data, categories, about, db }) {
   return out.join("\n");
 }
 
-function main() {
-  const root = path.join(import.meta.dirname, "..");
-  const site = loadSite(root);
-  if (site.errors.length) {
-    console.error(`Fix these problems, then run "npm run llms" again:\n- ${site.errors.join("\n- ")}`);
+async function main() {
+  const content = await loadContent(readContentFile);
+  if (content.errors.length) {
+    console.error(`Fix these problems, then run "npm run llms" again:\n- ${content.errors.join("\n- ")}`);
     process.exit(1);
   }
   fs.writeFileSync(path.join(root, "llms.txt"), buildIndex());
-  fs.writeFileSync(path.join(root, "llms-full.txt"), buildFull(site));
+  fs.writeFileSync(path.join(root, "llms-full.txt"), buildFull(content));
   console.log("Wrote llms.txt and llms-full.txt");
 }
 
-if (process.argv[1] && import.meta.filename === fs.realpathSync(process.argv[1])) main();
+if (process.argv[1] && import.meta.filename === fs.realpathSync(process.argv[1])) await main();
