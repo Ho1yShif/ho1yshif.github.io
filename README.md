@@ -1,76 +1,63 @@
-# Shifra Williams' Portfolio Website
+# Shifra Williams' portfolio website
 
-Welcome to Shifra Williams' portfolio website — styled as a database IDE (think DBeaver/pgAdmin/VS Code) to match the data engineering aesthetic.
+This is the source of [ho1yshif.github.io](https://ho1yshif.github.io/), a one-page portfolio. Visitors pick a question, watch it become SQL, and see the answer.
 
-## Quickstart
+The site is static HTML, CSS, and JavaScript. It has no build step.
 
-To run this website locally:
+## Run the site locally
 
-1. **Clone the repository and navigate to the project folder**
-   ```bash
-   git clone https://github.com/Ho1yShif/ho1yshif.github.io.git
-   cd ho1yshif.github.io
-   ```
+```bash
+git clone https://github.com/Ho1yShif/ho1yshif.github.io.git
+cd ho1yshif.github.io
+npm install
+npm run dev
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+The site opens at `http://localhost:3000` and reloads when you save a file.
 
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+## Edit the content
 
-The website will automatically open in your browser at `http://localhost:3000` with hot reload enabled.
+| To change this | Edit this file |
+| --- | --- |
+| Roles, dates, and results | `content/experience.md` |
+| The category of a work entry, and the filter buttons | `content/work-categories.md` |
+| The About paragraphs | `content/about.txt` |
+| Work entries, first-screen questions, skills, FAQs, and acknowledgements | `data.js` |
 
-## llms.txt
+The two Markdown files in `content/` have instructions at the top. Save the file and reload the page to see a change.
 
-The site serves `llms.txt` and `llms-full.txt` for AI tools. A script builds both files from `data.js` and `content/about.txt`. After you change either source, run this command and commit the output:
+When you update a view or visit count, also update `METRICS_UPDATED` in `data.js`.
+
+### Check the content before you push
 
 ```bash
 npm run llms
+npm test
 ```
 
-## Design
+`npm run llms` checks the content files and stops with a message if a title, role, or date is wrong. It then writes `llms.txt` and `llms-full.txt`, the text versions of the site for AI tools. Commit both files.
 
-The site uses a **database IDE aesthetic** — sections are SQL "files", navigation is a database explorer tree, and the color scheme is a dark OKLCH palette with cyan accents and syntax-highlighted elements.
+### Add a work entry
 
-- **Sidebar** — database explorer tree with `.sql` file names for each section
-- **Tab bar** — open tabs per section, active tab follows scroll
-- **Status bar** — shows `shifra_db · Connected · Live` at the bottom
-- **Hero** — SQL query block with syntax highlighting and blinking cursor
-- **Dark IDE palette** — OKLCH color variables throughout; no light/dark toggle
+1. Add the entry to `PortfolioData` in `data.js` with a new `id`. The `id` is part of the link to the entry, such as `#work/trender`.
+2. Add its title under a heading in `content/work-categories.md`.
+3. If it has an image, export two WebP files to `assets/images/work/`: `<name>-480.webp`, and `<name>-<width>.webp` at up to 960px wide.
 
-## Features
+To show an entry as a card above the table, give it a `summary` and a `featured` number. The number sets the position of the card.
 
-### Design & UX
-- Database IDE aesthetic inspired by DBeaver/pgAdmin/VS Code
-- Dark OKLCH palette with cyan primary (`oklch(0.7 0.15 160)`) and syntax-colored accents
-- Sidebar explorer with collapsible tree items, active state tracking
-- Tab bar with `.sql` filenames that syncs with scroll position
-- SQL query block in hero with blinking cursor animation
-- Smooth scroll within the IDE content pane (no page scroll)
-- Status bar footer with connection info
+## Files
 
-### Responsive & Accessible
-- Sidebar collapses to hamburger overlay on mobile (< 1024px)
-- Semantic HTML with ARIA attributes
-- Keyboard navigation (Alt+1–5 for section jumps, Escape to close sidebar)
-- JetBrains Mono used throughout for monospace elements
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page structure and metadata |
+| `styles.css` | Dark theme, with colors as variables at the top |
+| `script.js` | Questions, filters, rows that open, and links inside the page |
+| `content-parser.js` | Reads the content files for the page and for `npm run llms` |
+| `scripts/generate-llms.js` | Writes the text files |
+| `tests/` | Tests for the parser, the data, and `index.html` |
 
-## Stack
-
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript
-- **Styling**: Modern CSS with OKLCH Custom Properties, Grid, Flexbox
-- **Fonts**: Inter (body), JetBrains Mono (UI/code elements)
-- **Icons**: Inline SVG
-- **Animations**: CSS keyframes (cursor blink, fade-in), Intersection Observer API
+The fonts are [Figtree](https://github.com/erikdkennedy/figtree) and [IBM Plex Mono](https://github.com/IBM/plex). Their licenses are in `assets/fonts/`.
 
 ## License
 
-MIT License — feel free to use and modify for your own portfolio.
-
----
-
-Built with ❤️ for the data science community
+MIT License. You can use and change this site for your own portfolio.

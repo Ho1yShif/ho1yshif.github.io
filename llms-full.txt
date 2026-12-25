@@ -1,124 +1,8 @@
 # Shifra Williams
 
-> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists her experience, work, and skills.
+> Shifra Williams is a Developer Relations Engineer and Data Scientist. This site lists their experience, work, and skills.
 
 Source: https://ho1yshif.github.io/
-
-## About
-
-Shifra is a Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people. Her career spans data science, technical writing, and community building, all driven by a passion for the “aha!” moments that turn confusion into confidence.
-
-At Render, Shifra works at the intersection of tech, education, and connection. They’re most energized by bringing technical experts together with early-career learners and building educational experiences that stick. Across platforms, their work has reached more than 135K learners and supported projects serving millions of users.
-
-## Experience
-
-### Developer Relations Engineer, Render
-
-Dec 2025 to Present
-
-- Spearheaded Render's first-ever AI conference, the AI Coding Summit, alongside sponsors like Google DeepMind and Cloudflare
-
-### Founder, Saturdata
-
-Jan 2025 to Present
-
-- Write, plan, record, market, and manage [Saturdata](https://saturdata.github.io/), the data community podcast.
-
-### Educational Curriculum Designer, Torpedo Software LLC
-
-Jan 2023 to Present
-
-- Designing curriculum and writing lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and 150K+ monthly active users
-
-### Content Creator, LinkedIn
-
-Jun 2022 to Present
-
-- Build a community of 13K+ followers, generating thousands of impressions per post, including a [viral post](https://www.linkedin.com/posts/shifra-isaacs_today-an-interviewer-finally-asked-the-question-activity-6995474652022067200-e1Et) that garnered 500K+ impressions
-- Share data insights and offer perspectives on recruiting and the tech industry to spark meaningful conversations
-- Use humor to demystify complex data and engineering topics, making them accessible and relatable to a broader audience
-- Craft content that informs, entertains, and offers a unique perspective on the intersection of technology and daily life
-
-### Founding Developer Relations Advocate, Ascend.io
-
-Mar 2025 to Dec 2025
-
-- Wrote 100+ docs to launch a new documentation site, improving product readiness and onboarding
-- Automated release notes pipeline with Python, AI, and GitHub Actions, reducing manual work by 90%
-- Led GTM strategy with data evangelists and creators to drive launch awareness and team engagement
-
-### Data Analyst & Technical Support Engineer, Sigma Computing
-
-May 2024 to Mar 2025
-
-- Developed Snowflake SQL dashboard to identify improvement areas in customer satisfaction (CSAT)
-- Led CSAT analysis to improve satisfaction scores while accommodating a 50% rise in chat volume
-- Built data application to streamline billing updates across RevOps, Finance, and Sales organizations
-- Wrote external documentation for embedding applications using TypeScript, APIs, and authentication
-- Analyzed impact of CSAT on retention metrics to evaluate Support's role in shaping customer strategy
-- Collaborated cross-functionally with engineering and customer success to investigate the relationship between CSAT and retention metrics, driving actionable insights to improve customer retention
-- Forecasted the impact of in-house AI tools on chat coverage to inform support workflow decisions
-- Built a data application to replace PTO scheduling in ADP, streamlining workflows and enhancing data visibility
-- Ensured 96% CSAT and <1 minute response time while consulting on data models and infrastructure
-
-### Data Programming Team Lead, Podium Education
-
-May 2023 to Aug 2023
-
-- Facilitated classroom instruction to college students, teaching introductory SQL, Tableau, and Python for practical data science
-- Graded weekly coding assignments and final projects for a diverse cohort of 60+ students, demonstrating strong organizational skills
-- Provided personalized one-on-one guidance during office hours to address individual learning needs
-
-### Data Scientist, Annalect
-
-Jan 2023 to May 2024
-
-- Achieved $750K savings by developing methodology to diagnose and QA discrepancies in CPM pricing
-- Facilitated million-dollar marketing pitches through efficient data ETL, securing high-value contracts
-- Leveraged logistic regression machine learning modeling to build custom Nissan marketing audiences
-- Automated first-party Nissan sales data load using Python, achieving a 92% reduction in lead time
-- Owned and leveraging B2B data with 250M rows in Redshift, delivering targeted marketing audiences
-- Led Confluence documentation of new processes and maintenance of existing datasets and scripts
-- Desiged Tableau dashboards to track MoM Nissan model market demographics and uncover insights
-- Managed client expectations, translating business needs into data solutions that drive team decisions
-
-### Technical Script Writer, Crash Course
-
-Nov 2022 to Nov 2023
-
-- Authored 9 episodes of the [Crash Course: Code and Programming for Beginners](https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=29) series, amassing 180K+ views and 10K+ hours of watch time on YouTube
-
-### Technical Writer & Product Manager, DataLemur
-
-Aug 2022 to Jan 2023
-
-- Supported author Nick Singh's data science platform and achieved 100K+ users within 10 months
-- Documented, tested, and improved 200+ SQL and mathematics problems, solutions, and hints
-- Instituted metadata tagging system and SQL style conventions to standardize the platform
-
-### AI & Data Science Summer Analyst, JPMorgan Chase & Co.
-
-Jun 2022 to Aug 2022
-
-- Leveraged XGBoost algorithm in Python to improve wallet estimation regression model by 94.1%
-- Won 2022 Housing Affordability Challenge among 140 interns by implementing PCA and projecting HPI
-- Conducted literature review to research machine learning methods and strategies for wallet estimation
-
-### Growth Data Analyst Intern, Prose
-
-Jan 2022 to May 2022
-
-- Built last-click attribution model in BigQuery to track $40M annual marketing spend across channels
-- Automated Looker dashboard based on attribution model to report WoW and MoM channel metrics
-- Tested gift products to determine their impact on customer churn and drive stakeholder decisions
-
-### Data Technology Analyst Intern, Cross River Bank
-
-Jun 2021 to Aug 2021
-
-- Created Capacity Planning Model to streamline project costing for the entire IT department
-- Developed multinomial logistic regression model for loan classification in Python
-- Presented accomplishments throughout summer internship to CEO and C-Level managers
 
 ## Work
 
@@ -132,7 +16,7 @@ Developer, Render
 
 Wrapped for LinkedIn transforms your LinkedIn activity into an engaging, visual story inspired by Spotify Wrapped. Discover your most impactful posts, understand who's engaging with your content, and check out your year in review.
 
-Links: [website](https://wrappedforlinkedin.onrender.com/), [github](https://github.com/render-examples/wrapped-for-linkedin), [publication](https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review)
+Links: [website](https://wrappedforlinkedin.onrender.com/), [github](https://github.com/render-examples/wrapped-for-linkedin), [blog](https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review)
 
 #### Trender
 
@@ -146,11 +30,11 @@ Links: [website](https://trender.onrender.com/), [github](https://github.com/ren
 
 Technical writer and product manager, DataLemur
 
-SQL & data analytics interview practice and preparation platform for the data community.
+SQL & data analytics interview practice and preparation platform for the data community. Like Leetcode for data.
 
 Links: [website](https://datalemur.com)
 
-#### Classification of Fall Out Boy Eras
+#### Classification of Fall Out Boy eras
 
 Researcher, Rutgers University
 
@@ -158,29 +42,29 @@ Academic research project applying machine learning techniques to classify diffe
 
 Links: [github](https://github.com/Ho1yShif/FOB_LR_public), [publication](https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232)
 
-#### New Jersey Flood Prediction
+#### New Jersey flood prediction
 
-Developer
+Developer, Rutgers University
 
 Predictive model for flood risk assessment in New Jersey using historical weather data and geographic information systems.
 
 Links: [github](https://github.com/Ho1yShif/cgi_flood_prediction_mitigation)
 
+#### Ask Render anything
+
+Developer, Render
+
+A Q&A assistant for the Render docs, built with Pydantic AI agents, Logfire, and Render Workflows. Each answer goes through a seven-stage pipeline that checks its claims, accuracy, and quality, and the app shows what each stage cost.
+
+Links: [website](https://pydantic-agents-workflows-frontend.onrender.com/), [github](https://github.com/render-examples/pydantic-agents-workflows)
+
 ### Teach
 
-#### Lua Learning
+#### Code and programming for beginners
 
-Curriculum designer, Torpedo Software, 9M+ visits
+Technical script writer, Crash Course Study Hall, 180K+ views
 
-Interactive educational game teaching Lua programming concepts, reaching 9M+ visits and helping developers learn programming fundamentals.
-
-Links: [roblox](https://www.roblox.com/games/1334669864/Lua-Learning)
-
-#### Crash Course: Code and Programming for Beginners
-
-Technical script writer, Study Hall, 180K+ views
-
-A 9-episode series that teaches Java and object-oriented programming to beginners.
+An educational series that teaches Java and object-oriented programming to beginners.
 
 Links: [youtube](https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN)
 
@@ -192,39 +76,47 @@ Delivered a hands-on workshop building an agentic code reviewer three ways: a na
 
 Links: [website](https://render.com/tutorials/deploy-ai-agents-on-render)
 
+#### Chaining class constructors is like Lego
+
+Technical script writer, Study Hall
+
+An episode of Crash Course: Code and programming for beginners. It teaches how to chain Java class constructors.
+
+Links: [youtube](https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=28&t=13s)
+
+#### Lua Learning
+
+Curriculum designer, Torpedo Software, 9M+ visits
+
+Interactive educational game teaching Lua programming concepts, reaching 9M+ visits and helping developers learn programming fundamentals.
+
+Links: [roblox](https://www.roblox.com/games/1334669864/Lua-Learning)
+
 #### AI Coding Summit
 
 Workshop speaker, GitNation
 
 Led a hands-on workshop deploying a real-time voice agent to the cloud using LiveKit and Render, covering architecture, environment configuration, debugging, and scaling.
 
-#### Mastering Science Communication
+#### Mastering science communication
 
 Science communicator, Midwest Big Data Hub
 
 Shared insider tips and strategies for effective science communication, focusing on translating complex technical concepts for diverse audiences.
 
-#### Computer Science Career Pathways
+#### Computer science career pathways
 
 Panelist, Carlmont High School
 
 Participated in career panel for AP Computer Science students alongside Meta engineers, sharing insights on industry pathways, daily responsibilities in tech roles, and practical advice for transitioning from academics to professional software development.
 
-#### CS Education & AP Exam Success
+#### CS education & AP exam success
 
 Educational advisor, BayCSC
 
 Delivered comprehensive workshop on computer science education pathways and AP exam preparation strategies, providing Bay Area students with practical study techniques, career guidance, and industry insights to maximize academic and professional success.
 
 ### Speak
-
-#### Why Render is the fastest path to production
-
-Render, 10M+ views
-
-A Render product video about how to take an app from code to production.
-
-Links: [youtube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
 
 #### TechLeadConf
 
@@ -248,7 +140,55 @@ Host, Render
 
 Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.
 
-Links: [website](https://luma.com/8rw9j9t5)
+Links: [youtube](https://www.youtube.com/watch?v=1dZmv6q_ZqI&list=PLGtxBdM7nRLU), [invite](https://luma.com/8rw9j9t5)
+
+#### Saturdata
+
+Co-host, Saturdata
+
+Co-hosted the community podcast humanizing the data world for the next generation.
+
+Links: [youtube](https://www.youtube.com/@SaturdataPod), [spotify](https://open.spotify.com/show/5QolhKm1jDZzVuHO0S9ZBo), [linkedin](https://www.linkedin.com/company/saturdata/), [website](https://saturdata.github.io/)
+
+#### Data science for finance professionals
+
+Podcast guest, FP&A Today
+
+Explored how data science transforms financial analysis and strategic decision-making, highlighting practical applications and the critical role of data-driven insights in modern corporate finance.
+
+Links: [youtube](https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1), [spotify](https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9)
+
+#### How to pivot to a career in tech
+
+Podcast guest, Ready Set Do
+
+Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.
+
+Links: [youtube](https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3), [website](https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te)
+
+#### How does this make my developer's day better?
+
+Interviewee, HackerNoon
+
+Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.
+
+Links: [blog](https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams)
+
+#### From day one to a team of five
+
+Interviewee, GitNation
+
+Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.
+
+Links: [blog](https://gitnation.org/blog/render/)
+
+#### Why Render is the fastest path to production
+
+Render, 11M+ views
+
+A Render product video about how to take an app from code to production.
+
+Links: [youtube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
 
 #### Transforming Data with Intelligence (TDWI)
 
@@ -268,46 +208,6 @@ Featured speaker, Sigma Computing
 
 Delivered keynote on data leadership and women in tech, resulting in all data leader prospects moving forward in the marketing funnel.
 
-#### Saturdata
-
-Co-host, Saturdata
-
-Co-hosted the community podcast humanizing the data world for the next generation.
-
-Links: [youtube](https://www.youtube.com/@SaturdataPod), [spotify](https://open.spotify.com/show/5QolhKm1jDZzVuHO0S9ZBo), [linkedin](https://www.linkedin.com/company/saturdata/), [website](https://saturdata.github.io/)
-
-#### Data Science for Finance Professionals
-
-Podcast guest, FP&A Today
-
-Explored how data science transforms financial analysis and strategic decision-making, highlighting practical applications and the critical role of data-driven insights in modern corporate finance.
-
-Links: [youtube](https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1), [spotify](https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9)
-
-#### How to Pivot to a Career in Tech
-
-Podcast guest, Ready Set Do
-
-Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.
-
-Links: [youtube](https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3), [spotify](https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te)
-
-#### How does this make my developer's day better?
-
-Interviewee, HackerNoon
-
-Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.
-
-Links: [website](https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams)
-
-#### From Day One to a Team of Five
-
-Interviewee, GitNation
-
-Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.
-
-Links: [website](https://gitnation.org/blog/render/)
-
 ### Write
 
 #### Building production AI agents: a data pipeline approach
@@ -316,7 +216,7 @@ Author, Render blog
 
 How treating AI agents as data pipelines improves reliability, error recovery, and observability in production, with Pydantic AI and Render Workflows. Published Dec 14, 2026.
 
-Links: [website](https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach)
+Links: [blog](https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach)
 
 #### How to turn your LinkedIn analytics into a year in review
 
@@ -324,28 +224,164 @@ Author, Render blog
 
 How to create a LinkedIn year in review with Wrapped for LinkedIn, from impressions and new followers to top posts and badges. Published Dec 10, 2026.
 
-Links: [website](https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review)
+Links: [blog](https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review)
 
 #### What does "production" mean in the era of agentic development?
 
 Author, Render blog
 
-What production means in the era of agents, with a self-check to try before the next deploy. Published Nov 17, 2026.
+What production means in the era of agents, based on questions from developers. Includes a self-check to try before the next deploy. Published Nov 17, 2026.
 
-Links: [website](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development)
+Links: [blog](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development)
+
+## Experience
+
+### Developer Relations Engineer, Render
+
+Dec 2025 – Present
+
+- Created a 20-second video ad with [11M+ views on YouTube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
+- Contributed one-click Render deploys to three open-source AI projects with 130K+ combined GitHub stars: [nanobot](https://github.com/HKUDS/nanobot/pull/4937), [GitNexus](https://github.com/abhigyanpatwari/GitNexus/pull/2804), and [GPT Researcher](https://github.com/assafelovic/gpt-researcher/pull/2184)
+- Launched the [Render Workflows integration for Pydantic AI](https://pydantic.dev/docs/ai/harness/render-workflows/) in collaboration with Pydantic by building [Ask Render Anything](https://pydantic-agents-workflows-frontend.onrender.com/), an example app that fact-checks its answers and retries failed model calls without repeating finished stages
+- Wrote [opinionated blog posts](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development) answering developers' most pressing questions about AI agents
+
+### Founder, Saturdata
+
+Jan 2025 – Present
+
+- Write, plan, record, market, and manage [Saturdata](https://saturdata.github.io/), the data community podcast
+
+### Educational Curriculum Designer, Torpedo Software
+
+Jan 2023 – Present
+
+- Design curriculum and write lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and 150K+ monthly active users
+
+### Content Creator, LinkedIn
+
+Jun 2022 – Present
+
+- Built a community of 20K+ followers
+- Wrote a [viral post](https://www.linkedin.com/posts/shifra-isaacs_today-an-interviewer-finally-asked-the-question-activity-6995474652022067200-e1Et) with 500K+ impressions
+
+### Founding Developer Relations Advocate, Ascend.io
+
+Mar 2025 – Dec 2025
+
+- Wrote 100+ docs to launch a new documentation site, improving product readiness and onboarding
+- Automated release notes with Python, AI, and GitHub Actions, reducing manual work by 90%
+- Led go-to-market strategy with data evangelists and creators to drive launch awareness
+
+### Data Analyst & Technical Support Engineer, Sigma Computing
+
+May 2024 – Mar 2025
+
+- Kept customer satisfaction (CSAT) at 96% with response times under one minute
+- Led CSAT analysis to improve scores during a 50% rise in chat volume
+- Built a billing application for the RevOps, Finance, and Sales teams
+
+### Data Programming Team Lead, Podium Education
+
+May 2023 – Aug 2023
+
+- Taught college students introductory SQL, Tableau, and Python for practical data science
+- Graded weekly coding assignments and final projects for 60+ students
+- Gave one-on-one guidance during office hours
+
+### Data Scientist, Annalect
+
+Jan 2023 – May 2024
+
+- Saved $750K by developing a method to find and check errors in ad pricing
+- Automated Nissan sales data loads with Python, making them 92% faster
+- Built marketing audiences from 250M rows of B2B data in Redshift
+
+### Technical Script Writer, Crash Course
+
+Nov 2022 – Nov 2023
+
+- Wrote 9 episodes of [Crash Course: Code and programming for beginners](https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN), with 180K+ views and 10K+ hours of watch time on YouTube
+
+### Technical Writer & Product Manager, DataLemur
+
+Aug 2022 – Jan 2023
+
+- Supported [DataLemur](https://datalemur.com), author Nick Singh's data science platform, as it reached 100K+ users within 10 months
+- Documented, tested, and improved 200+ SQL and mathematics problems, solutions, and hints
+- Created a metadata tagging system and SQL style conventions to standardize the platform
+
+### AI & Data Science Summer Analyst, JPMorgan Chase & Co.
+
+Jun 2022 – Aug 2022
+
+- Used XGBoost in Python to improve a wallet estimation regression model by 94.1%
+- Won the 2022 Housing Affordability Challenge among 140 interns by using PCA and projecting the house price index
+- Reviewed literature on machine learning methods and strategies for wallet estimation
+
+### Growth Data Analyst Intern, Prose
+
+Jan 2022 – May 2022
+
+- Built a last-click attribution model in BigQuery to track $40M in annual marketing spend across channels
+- Automated a Looker dashboard with weekly and monthly channel metrics from the attribution model
+- Tested gift products to measure their effect on customer churn
+
+### Data Technology Analyst Intern, Cross River Bank
+
+Jun 2021 – Aug 2021
+
+- Created a capacity planning model to simplify project costing for the entire IT department
+- Developed a multinomial logistic regression model for loan classification in Python
+- Presented results to the CEO and C-level managers
+
+## About
+
+Shifra is a Developer Relations Engineer and Data Scientist who makes complex technical concepts click for real people.
+
+At Render, they build AI agent demos, contribute to open-source projects, and turn developers' questions into guides and videos.
+
+Teaching runs through all of their work. They've written episodes of Crash Course, designed lessons for a Roblox game with 9M+ visits, and taught college students SQL and Python.
+
+Before developer relations, they worked in data science and analytics, and helped improve DataLemur as a technical writer and product manager.
+
+Their favorite place to be is between the technical experts who know the answers and the early-career developers still figuring out what to ask. Shifra gets them talking, and keeps translating until it clicks.
 
 ## Skills
 
-- Domains: Data science, Data analytics, Data engineering, Developer relations, Product management, Technical writing
-- Programming: Python, AI, Machine Learning, ETL/ELT, OOP, Linux terminal, JavaScript, R, Java, Lua
-- Data platforms: Snowflake, Redshift, Databricks, BigQuery, dbt
-- Business intelligence: Excel, Looker, Tableau, Sigma, A/B testing
-- Cloud: GCP, AWS, Azure, Git, GitHub, GitHub Actions, CI/CD, DevOps, DataOps
-- Product: Product management, UI/UX design, Figma, Roadmapping, User research
-- Developer relations: Marketing, Social media, Community building, Public speaking, Demos
-- Mathematics: Statistics, A/B Testing, Linear algebra, Time series
-- Documentation: Linear, Jira, Confluence, Docusaurus, Mintlify
-- Interests: Cooking & baking, Travel, Reading, Music, Podcasting, Voice acting, Audio engineering
+- AI engineering: AI agents, voice agents, RAG, MCP, agent skills, durable workflows, LLM observability, Pydantic AI, LiveKit
+- Software engineering: Python, JavaScript, Java, Lua, FastAPI, open-source software, AWS, GCP, CI/CD
+- Data: SQL, R, data pipelines, machine learning, statistics, A/B testing, time series, Snowflake, BigQuery, Redshift, Databricks, dbt, Tableau, Looker, Sigma
+- Product: Developer experience, agent experience, product management, product launches, user research
+- Developer relations: Technical writing, public speaking, live demos, hackathons, developer events, partnerships, community building, social media, answer engine optimization (AEO)
+- Education: Curriculum design, workshops, documentation, video tutorials, podcasting
+
+## FAQs
+
+### What drives you?
+
+Creating "aha!" moments, those lightbulb flashes when a concept finally clicks and unlocks someone's next step. I also love building bridges: between tools and users, between technical experts and early-career learners, and between pockets of community that grow stronger together.
+
+### Where are you based?
+
+SF Bay Area.
+
+### What's your favorite matcha?
+
+[Daigyo Shizuku](https://us.theroasterspack.com/collections/matcha/products/daigyo-shizuku) is my favorite so far.
+
+### Who's your favorite musician?
+
+Hayley Williams.
+
+### Did you really use machine learning on Fall Out Boy?
+
+Yes. I trained a model to classify their songs into two different eras, and Rutgers actually published the paper. I also wrote stochastic gradient descent from scratch.
+
+Links: [Paper](https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232), [Code](https://github.com/Ho1yShif/FOB_LR_public)
+
+### What do you do for fun?
+
+I read, write, sing, cook, bake, and travel.
 
 ## Contact
 
