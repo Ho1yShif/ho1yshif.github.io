@@ -2,6 +2,7 @@
 const LINK_LABELS = {
   blog: "Blog",
   github: "GitHub",
+  invite: "Invite",
   linkedin: "LinkedIn",
   publication: "Paper",
   roblox: "Roblox",
