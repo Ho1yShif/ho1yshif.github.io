@@ -1,6 +1,6 @@
 // Link type: the text of the link in an open work entry
 const LINK_LABELS = {
-  blog: "blog",
+  blog: "Blog",
   github: "GitHub",
   linkedin: "LinkedIn",
   publication: "Paper",
@@ -270,24 +270,6 @@ const PortfolioData = [
     ],
   },
   {
-    id: "class-constructors",
-    title: "Chaining class constructors is like Lego",
-    role: "Technical script writer",
-    organization: "Study Hall",
-    featured: 2,
-    summary:
-      "Wrote a Crash Course episode that shows beginners how one Java constructor can call another.",
-    description:
-      "An episode of Crash Course: Code and programming for beginners. It teaches how to chain Java class constructors.",
-    image: { name: "class-constructors", width: 960, height: 540 },
-    links: [
-      {
-        type: "youtube",
-        url: "https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=28&t=13s",
-      },
-    ],
-  },
-  {
     id: "lua-learning",
     title: "Lua Learning",
     role: "Curriculum designer",
@@ -295,7 +277,7 @@ const PortfolioData = [
     metric: "9M+ visits",
     featured: 3,
     summary:
-      "Design the curriculum and write lessons for an award-winning Roblox game that teaches Lua. It has 9M+ visits.",
+      "Design the curriculum and write lessons for an award-winning educational Roblox game that has 9M+ visits.",
     description:
       "Interactive educational game teaching Lua programming concepts, reaching 9M+ visits and helping developers learn programming fundamentals.",
     image: { name: "lua-learning", width: 768, height: 432 },
@@ -313,7 +295,7 @@ const PortfolioData = [
     metric: "11M+ views",
     featured: 1,
     summary:
-      "Created a 20-second ad for Render that reached 11M+ views on YouTube.",
+      "Created a 20-second product overview ad for Render that reached 11M+ views on YouTube.",
     description:
       "A Render product video about how to take an app from code to production.",
     image: { name: "render-video", width: 960, height: 540 },
@@ -343,7 +325,7 @@ const PortfolioData = [
     organization: "Render",
     featured: 4,
     summary:
-      "Built an AI assistant that answers questions from the Render docs, then checks each answer for accuracy and quality.",
+      "Shipped an AI assistant that answers questions from the Render docs, then checks each answer for accuracy and quality. Built with Render, Pydantic AI, and Logfire.",
     description:
       "A Q&A assistant for the Render docs, built with Pydantic AI agents, Logfire, and Render Workflows. Each answer goes through a seven-stage pipeline that checks its claims, accuracy, and quality, and the app shows what each stage cost.",
     image: { name: "ask-render", width: 960, height: 504 },
