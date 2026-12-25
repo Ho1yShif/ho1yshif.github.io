@@ -61,6 +61,23 @@
     <link rel="apple-touch-icon" href="favicons/apple-touch-icon.png" />
     <link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Request every module at the same time. A test compares this list with src/. -->
+    <link rel="modulepreload" href="src/main.js" />
+    <link rel="modulepreload" href="src/dom.js" />
+    <link rel="modulepreload" href="src/hero-questions.js" />
+    <link rel="modulepreload" href="src/load-content.js" />
+    <link rel="modulepreload" href="src/navigation.js" />
+    <link rel="modulepreload" href="src/parse-content.js" />
+    <link rel="modulepreload" href="src/rows.js" />
+    <link rel="modulepreload" href="src/sql.js" />
+    <link rel="modulepreload" href="src/timeline.js" />
+    <link rel="modulepreload" href="src/work-data.js" />
+    <link rel="modulepreload" href="src/sections/about.js" />
+    <link rel="modulepreload" href="src/sections/acknowledgements.js" />
+    <link rel="modulepreload" href="src/sections/experience.js" />
+    <link rel="modulepreload" href="src/sections/faqs.js" />
+    <link rel="modulepreload" href="src/sections/questions.js" />
+    <link rel="modulepreload" href="src/sections/work.js" />
     <script type="module" src="src/main.js"></script>
   </head>
   <body>

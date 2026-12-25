@@ -20,7 +20,7 @@ const sections = [
   { id: "faqs", title: "FAQs", text: "Short answers to common questions" },
 ];
 
-const contactLinks = [
+export const contactLinks = [
   ["LinkedIn", "https://www.linkedin.com/in/shifra-williams/"],
   ["GitHub", "https://github.com/Ho1yShif/"],
   ["GitHub Sponsors", "https://github.com/sponsors/Ho1yShif"],
@@ -31,8 +31,11 @@ export function readContentFile(name) {
   return fs.readFileSync(path.join(root, "content", name), "utf8");
 }
 
-function linkList(links) {
-  return links.map((link) => `[${link.type}](${link.url})`).join(", ");
+const contactLines = contactLinks.map(([name, url]) => `- [${name}](${url})`);
+
+// A work link has a type, and an FAQ link has text.
+function formatLinks(links) {
+  return `Links: ${links.map(({ text, type, url }) => `[${text ?? type}](${url})`).join(", ")}`;
 }
 
 export function buildIndex() {
@@ -51,7 +54,7 @@ export function buildIndex() {
     "",
     "## Contact",
     "",
-    ...contactLinks.map(([name, url]) => `- [${name}](${url})`),
+    ...contactLines,
     "",
     "## Optional",
     "",
@@ -70,7 +73,7 @@ export function buildFull({ work, metricsUpdated, categories, experience, about,
       out.push(`#### ${item.title}`, "");
       out.push([item.role, item.organization, item.metric].filter(Boolean).join(", "), "");
       out.push(item.description, "");
-      if (item.links.length) out.push(`Links: ${linkList(item.links)}`, "");
+      if (item.links.length) out.push(formatLinks(item.links), "");
     }
   }
 
@@ -88,11 +91,11 @@ export function buildFull({ work, metricsUpdated, categories, experience, about,
   out.push("## FAQs", "");
   for (const faq of faqs) {
     out.push(`### ${faq.question}`, "", faq.answer, "");
-    if (faq.links) out.push(`Links: ${faq.links.map((link) => `[${link.text}](${link.url})`).join(", ")}`, "");
+    if (faq.links) out.push(formatLinks(faq.links), "");
   }
 
   out.push("## Contact", "");
-  out.push(...contactLinks.map(([name, url]) => `- [${name}](${url})`), "");
+  out.push(...contactLines, "");
 
   return out.join("\n");
 }
