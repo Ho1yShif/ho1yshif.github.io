@@ -7,15 +7,12 @@ Run "npm run llms" before you push. It checks this file and updates the text fil
 - Change a result: edit its "- " line. Links use [text](address).
 - Add, remove, or reorder results: add, delete, or move "- " lines.
 - Add a role: copy a block and change it. "Role" and "Dates" are required.
-  "Link" and "Related" are optional.
+  "Link" is optional.
 - Reorder roles: move the whole block. The first role is open when the page loads.
 - End a role: change "now" to a month and year, such as "Dec 2026".
+  The page shows "to" as a dash and "now" as "Present".
 - Hide a role: put the block inside an HTML comment, like this one.
   It is still visible in the public repo.
-- Add related work: add a "Related:" line with a title from the Work section.
-
-The FAQ answer to "What are you doing now?" is in data.js. Edit it by hand
-when a current role changes.
 -->
 
 ## Render
@@ -23,26 +20,17 @@ when a current role changes.
 Role: Developer Relations Engineer
 Dates: Dec 2025 to now
 Link: https://render.com
-Related: Wrapped for LinkedIn
-Related: Trender
-Related: Localhost
-Related: AI Coding Summit
-Related: TechLeadConf
-Related: PyAI London @ AI Engineer Europe
-Related: PR.ide
 
 - Created a 20-second video ad with [11M+ views on YouTube](https://www.youtube.com/watch?v=vK4IiavkvnQ)
-- Spearheaded Render's first virtual AI conference, the AI Coding Summit, with sponsors including Google DeepMind and Cloudflare
-- Added one-click Render deploys to three open-source AI projects with 130K+ combined GitHub stars: [nanobot](https://github.com/HKUDS/nanobot/pull/4937), [GitNexus](https://github.com/abhigyanpatwari/GitNexus/pull/2804), and [GPT Researcher](https://github.com/assafelovic/gpt-researcher/pull/2184)
+- Contributed one-click Render deploys to three open-source AI projects with 130K+ combined GitHub stars: [nanobot](https://github.com/HKUDS/nanobot/pull/4937), [GitNexus](https://github.com/abhigyanpatwari/GitNexus/pull/2804), and [GPT Researcher](https://github.com/assafelovic/gpt-researcher/pull/2184)
 - Built and launched [Wrapped for LinkedIn](https://wrappedforlinkedin.onrender.com/) within two weeks of joining
-- Published a guide to [what "production" means for AI agents](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development), based on developer questions
+- Wrote [opinionated blog posts](https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development) answering developers' most pressing questions about AI agents
 
 ## Saturdata
 
 Role: Founder
 Dates: Jan 2025 to now
 Link: https://saturdata.github.io/
-Related: Saturdata
 
 - Write, plan, record, market, and manage [Saturdata](https://saturdata.github.io/), the data community podcast
 
@@ -51,7 +39,6 @@ Related: Saturdata
 Role: Educational Curriculum Designer
 Dates: Jan 2023 to now
 Link: https://www.roblox.com/games/1334669864/Lua-Learning
-Related: Lua Learning
 
 - Design curriculum and write lessons for [Lua Learning](https://www.roblox.com/games/1334669864/Lua-Learning), an award-winning Roblox game with 9M+ visits and 150K+ monthly active users
 
@@ -77,7 +64,6 @@ Dates: Mar 2025 to Dec 2025
 
 Role: Data Analyst & Technical Support Engineer
 Dates: May 2024 to Mar 2025
-Related: Women in Data Boston
 
 - Kept customer satisfaction (CSAT) at 96% with response times under one minute
 - Led CSAT analysis to improve scores during a 50% rise in chat volume
@@ -105,7 +91,6 @@ Dates: Jan 2023 to May 2024
 
 Role: Technical Script Writer
 Dates: Nov 2022 to Nov 2023
-Related: Crash Course: Code and programming for beginners
 
 - Wrote 9 episodes of [Crash Course: Code and programming for beginners](https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN), with 180K+ views and 10K+ hours of watch time on YouTube
 
@@ -114,9 +99,8 @@ Related: Crash Course: Code and programming for beginners
 Role: Technical Writer & Product Manager
 Dates: Aug 2022 to Jan 2023
 Link: https://datalemur.com
-Related: DataLemur
 
-- Supported author Nick Singh's data science platform as it reached 100K+ users within 10 months
+- Supported [DataLemur](https://datalemur.com), author Nick Singh's data science platform, as it reached 100K+ users within 10 months
 - Documented, tested, and improved 200+ SQL and mathematics problems, solutions, and hints
 - Created a metadata tagging system and SQL style conventions to standardize the platform
 

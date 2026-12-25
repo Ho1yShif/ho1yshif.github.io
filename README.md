@@ -19,15 +19,14 @@ The site opens at `http://localhost:3000` and reloads when you save a file.
 
 | To change this | Edit this file |
 | --- | --- |
-| Roles, dates, results, and related work | `content/experience.md` |
+| Roles, dates, and results | `content/experience.md` |
 | The category of a work entry, and the filter buttons | `content/work-categories.md` |
 | The About paragraphs | `content/about.txt` |
 | Work entries, first-screen questions, skills, FAQs, and acknowledgements | `data.js` |
-| The three numbers on the first screen | `index.html`, and the matching `metric` in `data.js` |
 
 The two Markdown files in `content/` have instructions at the top. Save the file and reload the page to see a change.
 
-When you update a view or visit count, also update `METRICS_UPDATED` in `data.js`. When a current role changes, edit the FAQ answer to "What are you doing now?" by hand.
+When you update a view or visit count, also update `METRICS_UPDATED` in `data.js`.
 
 ### Check the content before you push
 
@@ -43,6 +42,8 @@ npm test
 1. Add the entry to `PortfolioData` in `data.js` with a new `id`. The `id` is part of the link to the entry, such as `#work/trender`.
 2. Add its title under a heading in `content/work-categories.md`.
 3. If it has an image, export two WebP files to `assets/images/work/`: `<name>-480.webp`, and `<name>-<width>.webp` at up to 960px wide.
+
+To show an entry as a card above the table, give it a `summary` and a `featured` number. The number sets the position of the card.
 
 ## Files
 

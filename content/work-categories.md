@@ -7,6 +7,7 @@ Each title must match its title in data.js. Run "npm run llms" before you push t
 ## Build
 
 - Wrapped for LinkedIn
+- Ask Render anything
 - Trender
 - DataLemur
 - Classification of Fall Out Boy eras
@@ -14,8 +15,9 @@ Each title must match its title in data.js. Run "npm run llms" before you push t
 
 ## Teach
 
+- Chaining class constructors is like Lego
 - Lua Learning
-- Crash Course: Code and programming for beginners
+- Code and programming for beginners
 - Localhost
 - AI Coding Summit
 - Mastering science communication

@@ -22,14 +22,12 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-// A link inside the page can have a filter for the work table.
-function createLink({ text, url, filter }, className = "") {
-  const link = el("a", { href: url, className }, text);
+function createLink({ text, url }) {
+  const link = el("a", { href: url }, text);
   if (/^https?:/.test(url)) {
     link.target = "_blank";
     link.rel = "noopener";
   }
-  if (filter) link.dataset.filter = filter;
   return link;
 }
 
@@ -194,11 +192,8 @@ function createWorkRow(item) {
 }
 
 function renderWork(items, categories) {
-  const featured = categories
-    .map((category) => items.find((item) => item.featured && item.skill === category.id))
-    .filter(Boolean);
   byId("featured").replaceChildren(
-    ...(featured.length ? featured : items.filter((item) => item.featured)).map((item) =>
+    ...getFeatured(items).map((item) =>
       el(
         "article",
         { className: "card" },
@@ -237,7 +232,7 @@ function renderWork(items, categories) {
 }
 
 // ===== Experience =====
-function createJobRow(job, work, firstYear, today) {
+function createJobRow(job, firstYear, today) {
   const { left, width } = barPosition(job, firstYear, today);
   const bar = el("span", { className: job.to ? "bar" : "bar is-current" });
   bar.style.left = `min(${left}%, 100% - 8px)`;
@@ -258,20 +253,13 @@ function createJobRow(job, work, firstYear, today) {
     el("span", { className: "track", "aria-hidden": "true" }, bar)
   );
 
-  const related = job.related
-    .map((title) => work.find((item) => item.title === title))
-    .filter(Boolean)
-    .map((item) => createLink({ text: item.title, url: `#work/${item.id}` }));
-
   return createRow(`experience/${job.id}`, label, [
     job.results.length > 0 &&
       el("ul", { className: "results-list" }, job.results.map((result) => el("li", {}, renderInline(result)))),
-    related.length > 0 &&
-      el("div", { className: "link-list" }, el("span", { className: "link-list-label" }, "Related work:"), related),
   ]);
 }
 
-function renderExperience(jobs, work) {
+function renderExperience(jobs) {
   const container = byId("experience-rows");
   if (!jobs.length) {
     container.replaceChildren(
@@ -293,7 +281,7 @@ function renderExperience(jobs, work) {
   const yearWidth = barPosition({ from: { year: firstYear + 1, month: 1 }, to: null }, firstYear, today).left;
   container.style.setProperty("--year-width", `${yearWidth}%`);
 
-  const rows = jobs.map((job) => createJobRow(job, work, firstYear, today));
+  const rows = jobs.map((job) => createJobRow(job, firstYear, today));
   setRowOpen(rows[0], true);
   container.replaceChildren(
     el("div", { className: "axis", "aria-hidden": "true" }, el("div", { className: "axis-years" }, years)),
@@ -339,15 +327,14 @@ const PAUSE_MS = 100;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function renderAnswer(container, { results, next }) {
+function renderAnswer(container, { results }) {
   container.replaceChildren(
     el("p", { className: "result-count" }, countResults(results.length)),
     el(
       "ul",
       { className: "results" },
       results.map(({ text, link }) => el("li", {}, text, text && link && ", ", link && createResultLink(link)))
-    ),
-    createLink(next, "next")
+    )
   );
 }
 
@@ -426,8 +413,8 @@ function renderQuestions(db) {
   renderSql(code, questions[0].sql);
   renderAnswer(answer, questions[0]);
 
-  // Make the output as tall as the longest answer, so a new answer does not move the page.
-  function setOutputHeight() {
+  // Measure the longest answer. Wide screens reserve its height in styles.css.
+  function measureLongestAnswer() {
     const copy = output.cloneNode(true);
     copy.removeAttribute("id");
     copy.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${output.offsetWidth}px`;
@@ -438,7 +425,7 @@ function renderQuestions(db) {
       return copy.getBoundingClientRect().height;
     });
     copy.remove();
-    output.style.minHeight = `${Math.ceil(Math.max(...heights))}px`;
+    output.style.setProperty("--longest-answer", `${Math.ceil(Math.max(...heights))}px`);
   }
 
   // Mobile browsers also resize when the address bar hides, so compare the width.
@@ -446,18 +433,19 @@ function renderQuestions(db) {
   new ResizeObserver(() => {
     if (output.offsetWidth === lastWidth) return;
     lastWidth = output.offsetWidth;
-    setOutputHeight();
+    measureLongestAnswer();
   }).observe(output);
-  setOutputHeight();
-  document.fonts.ready.then(setOutputHeight);
+  measureLongestAnswer();
+  document.fonts.ready.then(measureLongestAnswer);
 }
 
 // ===== Links inside the page =====
 
 // Open the content for an address such as "#work/trender" or "#writing".
 // Return false when the browser can handle the address without help.
-function openAddress(hash, { filter, behavior } = {}) {
+function openAddress(hash, { behavior } = {}) {
   let id = hash.slice(1);
+  let filter;
   if (Object.hasOwn(OLD_SECTION_FILTERS, id)) {
     filter = OLD_SECTION_FILTERS[id];
     id = "work";
@@ -483,7 +471,7 @@ function initializeLinks() {
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (!openAddress(link.hash, { filter: link.dataset.filter })) return;
+    if (!openAddress(link.hash)) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
   });
@@ -507,10 +495,11 @@ async function start() {
   const work = addSkills(PortfolioData, categories);
   renderQuestions({ experience: roles, work, career: CareerData, subjectsTaught: SubjectsTaughtData });
   renderWork(work, categories);
-  renderExperience(roles, work);
+  renderExperience(roles);
   renderAbout(aboutText);
   renderFaqs();
   renderAcknowledgements();
+  byId("copyright-year").textContent = new Date().getFullYear();
   initializeLinks();
 }
 

@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { loadSite, buildIndex, buildFull } = require("../scripts/generate-llms.js");
+const { getFeatured } = require("../data.js");
 
 const root = path.join(__dirname, "..");
 const site = loadSite(root);
@@ -10,27 +11,48 @@ const answer = (id) => site.data.Questions.find((q) => q.id === id).answer(site.
 
 test("the content files have no errors", () => assert.deepEqual(site.errors, []));
 
-test("there are 27 work entries with unique ids and 13 roles", () => {
-  assert.equal(site.db.work.length, 27);
-  assert.equal(new Set(site.db.work.map((w) => w.id)).size, 27);
+test("there are 29 work entries with unique ids and 13 roles", () => {
+  assert.equal(site.db.work.length, 29);
+  assert.equal(new Set(site.db.work.map((w) => w.id)).size, 29);
   assert.equal(site.db.experience.length, 13);
 });
 
 test("each filter has the expected number of entries", () => {
   assert.deepEqual(
     site.categories.map((c) => [c.name, site.db.work.filter((w) => w.skill === c.id).length]),
-    [["Build", 5], ["Teach", 7], ["Speak", 12], ["Write", 3]]
+    [["Build", 6], ["Teach", 8], ["Speak", 12], ["Write", 3]]
   );
 });
 
-test("there is one featured entry for each skill, with an image and a summary", () => {
-  const featured = site.db.work.filter((w) => w.featured);
-  assert.deepEqual(featured.map((w) => w.skill).sort(), ["build", "speak", "teach", "write"]);
+test("the featured cards are in the chosen order, with an image and a summary", () => {
+  const featured = getFeatured(site.db.work);
+  assert.deepEqual(featured.map((w) => w.id), ["render-video", "class-constructors", "lua-learning", "ask-render"]);
   for (const w of featured) assert.ok(w.image && w.summary && w.links.length, w.title);
+});
+
+test("the first question is about accomplishments", () => {
+  assert.equal(site.data.Questions[0].id, "accomplishments");
+});
+
+test("every FAQ has a query, and no FAQ repeats a first-screen question", () => {
+  const questions = site.data.Questions.map((q) => q.question);
+  for (const faq of site.data.FaqData) {
+    assert.ok(faq.sql, faq.question);
+    assert.ok(!questions.includes(faq.question), faq.question);
+  }
+});
+
+test("content files have no HTML codes, which the page would show as text", () => {
+  for (const job of site.db.experience) for (const result of job.results) assert.doesNotMatch(result, /&#?\w+;/);
 });
 
 test("the table starts with Crash Course and TechLeadConf", () => {
   assert.deepEqual(site.db.work.slice(0, 2).map((w) => w.id), ["crash-course", "techleadconf"]);
+});
+
+test("work entries without links are at the end of the table", () => {
+  const hasLinks = site.db.work.map((w) => w.links.length > 0);
+  assert.ok(!hasLinks.slice(hasLinks.indexOf(false)).includes(true));
 });
 
 test("every work entry has an organization", () => {
@@ -67,12 +89,12 @@ test("changing a category changes the speaking answer", () => {
 });
 
 test("the generated files match the sources", () => {
-  assert.equal(fs.readFileSync(path.join(root, "llms.txt"), "utf8"), buildIndex(site));
+  assert.equal(fs.readFileSync(path.join(root, "llms.txt"), "utf8"), buildIndex());
   assert.equal(fs.readFileSync(path.join(root, "llms-full.txt"), "utf8"), buildFull(site));
 });
 
 test("the text files put Work before Experience and say their", () => {
-  for (const text of [buildIndex(site), buildFull(site)]) {
+  for (const text of [buildIndex(), buildFull(site)]) {
     assert.match(text, /lists their experience/);
     assert.ok(text.search(/^(## |- \[)Work/m) < text.search(/^(## |- \[)Experience/m));
   }

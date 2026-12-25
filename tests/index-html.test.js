@@ -7,17 +7,14 @@ const { PortfolioData } = require("../data.js");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
-test("the first screen shows the metric of each linked work entry", () => {
-  for (const id of ["render-video", "lua-learning", "crash-course"]) {
-    const value = PortfolioData.find((item) => item.id === id).metric.split(" ")[0];
-    const link = html.match(new RegExp(`<a href="#work/${id}">([\\s\\S]*?)</a>`));
-    assert.ok(link && link[1].includes(value), `${id} must show ${value}`);
-  }
-});
-
 test("Work comes before Experience, and llms.txt is the last link", () => {
   assert.ok(html.indexOf('<section id="work"') < html.indexOf('<section id="experience"'));
   assert.equal([...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].at(-1)[1], "llms.txt");
+});
+
+test("the pronouns come after the name, and the first screen has no numbers", () => {
+  assert.match(html, /<h1>Shifra Williams<\/h1>\s*<p class="pronouns">she\/they<\/p>/);
+  assert.doesNotMatch(html, /class="proof"/);
 });
 
 test("the structured data has the current role", () => {

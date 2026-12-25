@@ -4,7 +4,6 @@ const {
   parseExperience,
   parseWorkCategories,
   checkCategories,
-  checkRelated,
   parseInline,
   slugify,
   barPosition,
@@ -15,8 +14,6 @@ const RENDER = `## Render
 Role: Developer Relations Engineer
 Dates: Dec 2025 to now
 Link: https://render.com
-Related: Trender
-Related: Localhost
 
 - Made an ad with [11M+ views](https://example.com/a)
 - Built an app
@@ -40,12 +37,19 @@ test("reads every field of a role", () => {
       role: "Developer Relations Engineer",
       from: { year: 2025, month: 12 },
       to: null,
-      dates: "Dec 2025 to now",
+      dates: "Dec 2025 – Present",
       link: "https://render.com",
-      related: ["Trender", "Localhost"],
       results: ["Made an ad with [11M+ views](https://example.com/a)", "Built an app"],
     },
   ]);
+});
+
+test("shows dates with a dash, whichever way the file writes them", () => {
+  const dates = (text) => parseExperience(PROSE.replace("Jan 2022 to May 2022", text)).roles[0].dates;
+  for (const text of ["Jan 2022 to May 2022", "Jan 2022 – May 2022", "Jan 2022 - May 2022"]) {
+    assert.equal(dates(text), "Jan 2022 – May 2022");
+  }
+  for (const text of ["Jan 2022 to now", "Jan 2022 – Present"]) assert.equal(dates(text), "Jan 2022 – Present");
 });
 
 test("keeps the roles in file order", () => {
@@ -107,13 +111,6 @@ test("reports missing, misspelled, and repeated titles", () => {
   assert.match(errors.join("\n"), /"Too"/);
   assert.match(errors.join("\n"), /"Two"/);
   assert.match(errors.join("\n"), /"One".*(twice|more than once)/);
-});
-
-test("reports a related title that is not in the work list", () => {
-  const { roles } = parseExperience(RENDER);
-  const errors = checkRelated(roles, [{ title: "Trender" }]);
-  assert.equal(errors.length, 1);
-  assert.match(errors[0], /Render.*"Localhost"/);
 });
 
 test("splits inline links from text", () => {

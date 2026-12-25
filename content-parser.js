@@ -38,18 +38,19 @@
     return month ? { year: Number(match[2]), month } : null;
   }
 
-  // "Dec 2025 to now" becomes { from, to }. The end is null for a current role.
+  // Read "Mar 2025 to Dec 2025". A dash can replace "to", and "Present" can replace "now".
+  // The end is null for a current role. The dates text always has a dash.
   function parseDates(text) {
-    const parts = text.split(/\s+to\s+/i);
+    const parts = text.split(/\s+(?:to|-|–)\s+/i);
     if (parts.length !== 2) return { error: `cannot read the dates "${text}"` };
     const from = parseMonth(parts[0]);
-    const isCurrent = parts[1].toLowerCase() === "now";
+    const isCurrent = /^(now|present)$/i.test(parts[1]);
     const to = isCurrent ? null : parseMonth(parts[1]);
     if (!from || (!to && !isCurrent)) return { error: `cannot read the dates "${text}"` };
     if (to && to.year * 12 + to.month < from.year * 12 + from.month) {
       return { error: `the role ends before it starts: "${text}"` };
     }
-    return { from, to };
+    return { from, to, dates: `${parts[0]} – ${isCurrent ? "Present" : parts[1]}` };
   }
 
   function parseExperience(text) {
@@ -72,7 +73,6 @@
             to: null,
             dates: "",
             link: null,
-            related: [],
             results: [],
           },
         };
@@ -90,7 +90,7 @@
       }
 
       const result = /^[-*]\s+(.+)$/.exec(line.text);
-      const field = /^(Role|Dates|Link|Related):\s*(.+)$/i.exec(line.text);
+      const field = /^(Role|Dates|Link):\s*(.+)$/i.exec(line.text);
       if (result) {
         block.role.results.push(result[1]);
       } else if (!field) {
@@ -100,13 +100,11 @@
       } else if (/^link$/i.test(field[1])) {
         if (/^https?:\/\//.test(field[2])) block.role.link = field[2];
         else report(`the link must start with https://: "${field[2]}"`);
-      } else if (/^related$/i.test(field[1])) {
-        block.role.related.push(field[2]);
       } else {
         block.hasDates = true;
         const dates = parseDates(field[2]);
         if (dates.error) report(dates.error);
-        else Object.assign(block.role, dates, { dates: field[2] });
+        else Object.assign(block.role, dates);
       }
     }
 
@@ -162,15 +160,6 @@
     return errors;
   }
 
-  function checkRelated(roles, work) {
-    const titles = new Set(work.map((item) => item.title));
-    return roles.flatMap((role) =>
-      role.related
-        .filter((title) => !titles.has(title))
-        .map((title) => `experience.md: ${role.organization} has related work "${title}", which is not a title in data.js`)
-    );
-  }
-
   // Add the category id to each work entry. An entry without a category has skill: null.
   function addSkills(work, categories) {
     return work.map((item) => {
@@ -209,7 +198,6 @@
     parseExperience,
     parseWorkCategories,
     checkCategories,
-    checkRelated,
     addSkills,
     barPosition,
     parseInline,

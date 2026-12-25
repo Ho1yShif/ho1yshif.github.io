@@ -42,6 +42,7 @@
         ],
         "knowsAbout": [
           "Developer relations",
+          "AI agents",
           "Data science",
           "Data analytics",
           "Technical writing",
@@ -85,7 +86,7 @@
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
-          <a href="https://docs.google.com/document/d/1KBnF9S5ot0XMx3fBoncZMl690q3BDPhMZGImKiMNIPQ/export?format=pdf">Résumé</a>
+          <a href="https://docs.google.com/document/d/1KBnF9S5ot0XMx3fBoncZMl690q3BDPhMZGImKiMNIPQ/export?format=pdf">Resume</a>
         </nav>
       </div>
     </header>
@@ -98,15 +99,15 @@
               <img
                 src="assets/images/profile-560.webp"
                 srcset="assets/images/profile-336.webp 336w, assets/images/profile-560.webp 560w"
-                sizes="(max-width: 50em) 168px, 240px"
+                sizes="(max-width: 50em) 120px, 240px"
                 width="560"
                 height="560"
                 alt="Shifra smiling, with curly brown hair, a green top, and a treble clef necklace"
                 fetchpriority="high"
               />
-              <span>she/they</span>
             </div>
             <h1>Shifra Williams</h1>
+            <p class="pronouns">she/they</p>
             <p class="mission">Turning complex tech into aha moments for developers</p>
             <div class="contact">
               <a class="button" href="mailto:shifraisaacs@gmail.com">Email me</a>
@@ -114,13 +115,6 @@
               <a href="https://github.com/Ho1yShif/" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
-
-          <!-- These numbers must match the metric values in data.js. "npm test" checks them. -->
-          <ul class="proof">
-            <li><a href="#work/render-video"><strong>11M+</strong> video views</a></li>
-            <li><a href="#work/lua-learning"><strong>9M+</strong> game visits</a></li>
-            <li><a href="#work/crash-course"><strong>180K+</strong> course views</a></li>
-          </ul>
 
           <div class="ask" role="group" aria-label="Questions about Shifra">
             <div class="questions" id="questions"></div>
@@ -154,6 +148,7 @@
       <section id="about" class="wrap section">
         <h2>About</h2>
         <div class="prose" id="about-text"></div>
+        <h2 class="skills-heading">Skills</h2>
         <dl class="skills" id="skills"></dl>
       </section>
 
@@ -171,15 +166,18 @@
         </section>
 
         <footer class="wrap site-footer">
-          <p class="invitation">Want a speaker, a workshop, or help explaining something hard?</p>
-          <a class="button" href="mailto:shifraisaacs@gmail.com">Email me</a>
+          <p class="invitation">Need to go from "wait,&nbsp;what?" to "aha!"? Let's talk.</p>
           <div class="footer-links">
+            <a href="mailto:shifraisaacs@gmail.com">Email</a>
             <a href="https://www.linkedin.com/in/shifra-williams/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="https://github.com/Ho1yShif/" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://docs.google.com/document/d/1KBnF9S5ot0XMx3fBoncZMl690q3BDPhMZGImKiMNIPQ/export?format=pdf">Résumé</a>
+            <a href="https://docs.google.com/document/d/1KBnF9S5ot0XMx3fBoncZMl690q3BDPhMZGImKiMNIPQ/export?format=pdf">Resume</a>
             <a href="https://github.com/sponsors/Ho1yShif" target="_blank" rel="noopener">Sponsor</a>
           </div>
-          <div class="footer-text-file"><a href="llms.txt">llms.txt</a></div>
+          <div class="footer-end">
+            <a href="llms.txt">llms.txt</a>
+            <p>© <span id="copyright-year">2026</span> Shifra Williams</p>
+          </div>
         </footer>
       </div>
     </main>

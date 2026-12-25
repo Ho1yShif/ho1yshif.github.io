@@ -1,31 +1,36 @@
 // Link type: the text of the link in an open work entry
 const LINK_LABELS = {
-  article: "Read the article",
-  github: "View the code on GitHub",
-  linkedin: "Follow on LinkedIn",
-  publication: "Read the paper",
-  roblox: "Play on Roblox",
-  spotify: "Listen on Spotify",
-  website: "Visit the website",
-  youtube: "Watch on YouTube",
+  blog: "blog",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  publication: "Paper",
+  roblox: "Roblox",
+  spotify: "Spotify",
+  website: "Website",
+  youtube: "YouTube",
 };
 
-// Work entries, in the order of the table. content/work-categories.md sets the category.
+// Work entries, in the order of the table. Put entries without links last.
+// content/work-categories.md sets the category.
 // The id is part of the link to the entry, so do not change it.
 // An image has two files in assets/images/work: <name>-480.webp and <name>-<width>.webp.
-// A featured entry also needs an image and a summary. Its card opens the first link.
+// The featured number is the position of the card above the table. A featured entry also
+// needs an image and a summary. Its card opens the first link.
 const PortfolioData = [
   {
     id: "crash-course",
-    title: "Crash Course: Code and programming for beginners",
+    title: "Code and programming for beginners",
     role: "Technical script writer",
-    organization: "Study Hall",
+    organization: "Crash Course Study Hall",
     metric: "180K+ views",
     description:
-      "A 9-episode series that teaches Java and object-oriented programming to beginners.",
+      "An educational series that teaches Java and object-oriented programming to beginners.",
     image: { name: "crash-course", width: 960, height: 540 },
     links: [
-      { type: "youtube", url: "https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN" },
+      {
+        type: "youtube",
+        url: "https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN",
+      },
     ],
   },
   {
@@ -37,7 +42,30 @@ const PortfolioData = [
       "Gave a talk showing engineering leaders how to build for developer experience in a world where developers are both people and AI agents, rethinking tooling, platform decisions, and feedback loops so they serve human and agentic developers alike. Included a live demo of a RAG pipeline built with Pydantic AI, traced end to end in Logfire, and deployed on Render.",
     image: { name: "techleadconf", width: 960, height: 540 },
     links: [
-      { type: "youtube", url: "https://www.youtube.com/watch?v=IKOWgr3KXk8&t=12s" },
+      {
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=IKOWgr3KXk8&t=12s",
+      },
+    ],
+  },
+  {
+    id: "wrapped",
+    title: "Wrapped for LinkedIn",
+    role: "Developer",
+    organization: "Render",
+    description:
+      "Wrapped for LinkedIn transforms your LinkedIn activity into an engaging, visual story inspired by Spotify Wrapped. Discover your most impactful posts, understand who's engaging with your content, and check out your year in review.",
+    image: { name: "wrapped", width: 960, height: 504 },
+    links: [
+      { type: "website", url: "https://wrappedforlinkedin.onrender.com/" },
+      {
+        type: "github",
+        url: "https://github.com/render-examples/wrapped-for-linkedin",
+      },
+      {
+        type: "blog",
+        url: "https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review",
+      },
     ],
   },
   {
@@ -59,11 +87,9 @@ const PortfolioData = [
     role: "Technical writer and product manager",
     organization: "DataLemur",
     description:
-      "SQL & data analytics interview practice and preparation platform for the data community.",
+      "SQL & data analytics interview practice and preparation platform for the data community. Like Leetcode for data.",
     image: { name: "datalemur", width: 960, height: 619 },
-    links: [
-      { type: "website", url: "https://datalemur.com" },
-    ],
+    links: [{ type: "website", url: "https://datalemur.com" }],
   },
   {
     id: "fall-out-boy",
@@ -75,7 +101,10 @@ const PortfolioData = [
     image: { name: "fall-out-boy", width: 650, height: 430 },
     links: [
       { type: "github", url: "https://github.com/Ho1yShif/FOB_LR_public" },
-      { type: "publication", url: "https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232" },
+      {
+        type: "publication",
+        url: "https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232",
+      },
     ],
   },
   {
@@ -87,7 +116,10 @@ const PortfolioData = [
       "Predictive model for flood risk assessment in New Jersey using historical weather data and geographic information systems.",
     image: { name: "flood-prediction", width: 960, height: 540 },
     links: [
-      { type: "github", url: "https://github.com/Ho1yShif/cgi_flood_prediction_mitigation" },
+      {
+        type: "github",
+        url: "https://github.com/Ho1yShif/cgi_flood_prediction_mitigation",
+      },
     ],
   },
   {
@@ -98,7 +130,232 @@ const PortfolioData = [
     description:
       "Delivered a hands-on workshop building an agentic code reviewer three ways: a naive in-process agent, queue-based background agents, and Render Workflows. The progression showed how the built-in durability, automatic retries, and parallel fan-out in Workflows replace the fragile coordination code teams would otherwise own.",
     links: [
-      { type: "website", url: "https://render.com/tutorials/deploy-ai-agents-on-render" },
+      {
+        type: "website",
+        url: "https://render.com/tutorials/deploy-ai-agents-on-render",
+      },
+    ],
+  },
+  {
+    id: "pyai-london",
+    title: "PyAI London @ AI Engineer Europe",
+    role: "Speaker",
+    organization: "Pydantic AI",
+    description:
+      "Spoke at the PyAI London event at the AI Engineer Europe conference, sharing how to build reliable, production-grade observable AI agents and the Render infrastructure that make agentic systems durable at scale.",
+    links: [
+      {
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=KaQNo3BSfZM&t=369s",
+      },
+    ],
+  },
+  {
+    id: "pride",
+    title: "PR.ide",
+    role: "Host",
+    organization: "Render",
+    description:
+      "Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.",
+    links: [
+      {
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=1dZmv6q_ZqI&list=PLGtxBdM7nRLU",
+      },
+      { type: "invite", url: "https://luma.com/8rw9j9t5" },
+    ],
+  },
+  {
+    id: "saturdata",
+    title: "Saturdata",
+    role: "Co-host",
+    organization: "Saturdata",
+    description:
+      "Co-hosted the community podcast humanizing the data world for the next generation.",
+    links: [
+      { type: "youtube", url: "https://www.youtube.com/@SaturdataPod" },
+      {
+        type: "spotify",
+        url: "https://open.spotify.com/show/5QolhKm1jDZzVuHO0S9ZBo",
+      },
+      { type: "linkedin", url: "https://www.linkedin.com/company/saturdata/" },
+      { type: "website", url: "https://saturdata.github.io/" },
+    ],
+  },
+  {
+    id: "finance-podcast",
+    title: "Data science for finance professionals",
+    role: "Podcast guest",
+    organization: "FP&A Today",
+    description:
+      "Explored how data science transforms financial analysis and strategic decision-making, highlighting practical applications and the critical role of data-driven insights in modern corporate finance.",
+    links: [
+      {
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1",
+      },
+      {
+        type: "spotify",
+        url: "https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9",
+      },
+    ],
+  },
+  {
+    id: "career-pivot",
+    title: "How to pivot to a career in tech",
+    role: "Podcast guest",
+    organization: "Ready Set Do",
+    description:
+      "Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.",
+    links: [
+      {
+        type: "youtube",
+        url: "https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3",
+      },
+      {
+        type: "website",
+        url: "https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te",
+      },
+    ],
+  },
+  {
+    id: "hackernoon",
+    title: "How does this make my developer's day better?",
+    role: "Interviewee",
+    organization: "HackerNoon",
+    description:
+      "Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.",
+    links: [
+      {
+        type: "blog",
+        url: "https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams",
+      },
+    ],
+  },
+  {
+    id: "gitnation-interview",
+    title: "From day one to a team of five",
+    role: "Interviewee",
+    organization: "GitNation",
+    description:
+      "Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.",
+    links: [{ type: "blog", url: "https://gitnation.org/blog/render/" }],
+  },
+  {
+    id: "production-agents",
+    title: "Building production AI agents: a data pipeline approach",
+    role: "Author",
+    organization: "Render blog",
+    description:
+      "How treating AI agents as data pipelines improves reliability, error recovery, and observability in production, with Pydantic AI and Render Workflows. Published Dec 14, 2026.",
+    links: [
+      {
+        type: "blog",
+        url: "https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach",
+      },
+    ],
+  },
+  {
+    id: "linkedin-analytics",
+    title: "How to turn your LinkedIn analytics into a year in review",
+    role: "Author",
+    organization: "Render blog",
+    description:
+      "How to create a LinkedIn year in review with Wrapped for LinkedIn, from impressions and new followers to top posts and badges. Published Dec 10, 2026.",
+    links: [
+      {
+        type: "blog",
+        url: "https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review",
+      },
+    ],
+  },
+  {
+    id: "class-constructors",
+    title: "Chaining class constructors is like Lego",
+    role: "Technical script writer",
+    organization: "Study Hall",
+    featured: 2,
+    summary:
+      "Wrote a Crash Course episode that shows beginners how one Java constructor can call another.",
+    description:
+      "An episode of Crash Course: Code and programming for beginners. It teaches how to chain Java class constructors.",
+    image: { name: "class-constructors", width: 960, height: 540 },
+    links: [
+      {
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=yBFu9HxiD88&list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN&index=28&t=13s",
+      },
+    ],
+  },
+  {
+    id: "lua-learning",
+    title: "Lua Learning",
+    role: "Curriculum designer",
+    organization: "Torpedo Software",
+    metric: "9M+ visits",
+    featured: 3,
+    summary:
+      "Design the curriculum and write lessons for an award-winning Roblox game that teaches Lua. It has 9M+ visits.",
+    description:
+      "Interactive educational game teaching Lua programming concepts, reaching 9M+ visits and helping developers learn programming fundamentals.",
+    image: { name: "lua-learning", width: 768, height: 432 },
+    links: [
+      {
+        type: "roblox",
+        url: "https://www.roblox.com/games/1334669864/Lua-Learning",
+      },
+    ],
+  },
+  {
+    id: "render-video",
+    title: "Why Render is the fastest path to production",
+    organization: "Render",
+    metric: "11M+ views",
+    featured: 1,
+    summary:
+      "Created a 20-second ad for Render that reached 11M+ views on YouTube.",
+    description:
+      "A Render product video about how to take an app from code to production.",
+    image: { name: "render-video", width: 960, height: 540 },
+    links: [
+      { type: "youtube", url: "https://www.youtube.com/watch?v=vK4IiavkvnQ" },
+    ],
+  },
+  {
+    id: "production-meaning",
+    title: 'What does "production" mean in the era of agentic development?',
+    role: "Author",
+    organization: "Render blog",
+    description:
+      "What production means in the era of agents, based on questions from developers. Includes a self-check to try before the next deploy. Published Nov 17, 2026.",
+    image: { name: "production-meaning", width: 960, height: 640 },
+    links: [
+      {
+        type: "blog",
+        url: "https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development",
+      },
+    ],
+  },
+  {
+    id: "ask-render",
+    title: "Ask Render anything",
+    role: "Developer",
+    organization: "Render",
+    featured: 4,
+    summary:
+      "Built an AI assistant that answers questions from the Render docs, then checks each answer for accuracy and quality.",
+    description:
+      "A Q&A assistant for the Render docs, built with Pydantic AI agents, Logfire, and Render Workflows. Each answer goes through a seven-stage pipeline that checks its claims, accuracy, and quality, and the app shows what each stage cost.",
+    image: { name: "ask-render", width: 960, height: 504 },
+    links: [
+      {
+        type: "website",
+        url: "https://pydantic-agents-workflows-frontend.onrender.com/",
+      },
+      {
+        type: "github",
+        url: "https://github.com/render-examples/pydantic-agents-workflows",
+      },
     ],
   },
   {
@@ -138,29 +395,6 @@ const PortfolioData = [
     links: [],
   },
   {
-    id: "pyai-london",
-    title: "PyAI London @ AI Engineer Europe",
-    role: "Speaker",
-    organization: "Pydantic AI",
-    description:
-      "Spoke at the PyAI London event at the AI Engineer Europe conference, sharing how to build reliable, production-grade observable AI agents and the Render infrastructure that make agentic systems durable at scale.",
-    links: [
-      { type: "youtube", url: "https://www.youtube.com/watch?v=KaQNo3BSfZM&t=369s" },
-    ],
-  },
-  {
-    id: "pride",
-    title: "PR.ide",
-    role: "Host",
-    organization: "Render",
-    description:
-      "Opened PR.ide, a Render community event for LGBTQ+ builders during AI Engineer World's Fair week, sponsored by Mintlify.",
-    links: [
-      { type: "youtube", url: "https://www.youtube.com/watch?v=1dZmv6q_ZqI&list=PLGtxBdM7nRLU" },
-      { type: "website", url: "https://luma.com/8rw9j9t5" },
-    ],
-  },
-  {
     id: "tdwi",
     title: "Transforming Data with Intelligence (TDWI)",
     role: "Speaker",
@@ -187,157 +421,27 @@ const PortfolioData = [
       "Delivered keynote on data leadership and women in tech, resulting in all data leader prospects moving forward in the marketing funnel.",
     links: [],
   },
-  {
-    id: "saturdata",
-    title: "Saturdata",
-    role: "Co-host",
-    organization: "Saturdata",
-    description:
-      "Co-hosted the community podcast humanizing the data world for the next generation.",
-    links: [
-      { type: "youtube", url: "https://www.youtube.com/@SaturdataPod" },
-      { type: "spotify", url: "https://open.spotify.com/show/5QolhKm1jDZzVuHO0S9ZBo" },
-      { type: "linkedin", url: "https://www.linkedin.com/company/saturdata/" },
-      { type: "website", url: "https://saturdata.github.io/" },
-    ],
-  },
-  {
-    id: "finance-podcast",
-    title: "Data science for finance professionals",
-    role: "Podcast guest",
-    organization: "FP&A Today",
-    description:
-      "Explored how data science transforms financial analysis and strategic decision-making, highlighting practical applications and the critical role of data-driven insights in modern corporate finance.",
-    links: [
-      { type: "youtube", url: "https://www.youtube.com/watch?v=lWFpcwcSmQg&themeRefresh=1" },
-      { type: "spotify", url: "https://open.spotify.com/episode/0D3BaBiRxY4hAAGB1IITfQ?si=a6a09d5af2ea4da9" },
-    ],
-  },
-  {
-    id: "career-pivot",
-    title: "How to pivot to a career in tech",
-    role: "Podcast guest",
-    organization: "Ready Set Do",
-    description:
-      "Shared the journey from music to data and how to pivot to a career in tech in general, emphasizing the importance of practical applications and identifying the most impactful skills to learn.",
-    links: [
-      { type: "youtube", url: "https://youtu.be/JtF8b7k8nO8?si=Vhj1iO7c9itUbx_3" },
-      { type: "website", url: "https://readysetdo.xyz/episodes/how-to-pivot-to-a-career-in-te" },
-    ],
-  },
-  {
-    id: "hackernoon",
-    title: "How does this make my developer's day better?",
-    role: "Interviewee",
-    organization: "HackerNoon",
-    description:
-      "Talked about why I skipped AI-generated video, how to run demos at scale, and how to build trust with the 7M+ developers on Render.",
-    links: [
-      { type: "article", url: "https://hackernoon.com/how-does-this-make-my-developers-day-better-asks-render-founding-devrel-engineer-shifra-williams" },
-    ],
-  },
-  {
-    id: "gitnation-interview",
-    title: "From day one to a team of five",
-    role: "Interviewee",
-    organization: "GitNation",
-    description:
-      "Talked about educating developers, building for agents, and Render's first year sponsoring GitNation events.",
-    links: [
-      { type: "article", url: "https://gitnation.org/blog/render/" },
-    ],
-  },
-  {
-    id: "production-agents",
-    title: "Building production AI agents: a data pipeline approach",
-    role: "Author",
-    organization: "Render blog",
-    description:
-      "How treating AI agents as data pipelines improves reliability, error recovery, and observability in production, with Pydantic AI and Render Workflows. Published Dec 14, 2026.",
-    links: [
-      { type: "article", url: "https://render.com/blog/building-production-ai-agents-a-data-pipeline-approach" },
-    ],
-  },
-  {
-    id: "linkedin-analytics",
-    title: "How to turn your LinkedIn analytics into a year in review",
-    role: "Author",
-    organization: "Render blog",
-    description:
-      "How to create a LinkedIn year in review with Wrapped for LinkedIn, from impressions and new followers to top posts and badges. Published Dec 10, 2026.",
-    links: [
-      { type: "article", url: "https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review" },
-    ],
-  },
-  {
-    id: "wrapped",
-    title: "Wrapped for LinkedIn",
-    role: "Developer",
-    organization: "Render",
-    featured: true,
-    summary: "A live app that turns LinkedIn analytics into a shareable year in review, with public code.",
-    description:
-      "Wrapped for LinkedIn transforms your LinkedIn activity into an engaging, visual story inspired by Spotify Wrapped. Discover your most impactful posts, understand who's engaging with your content, and check out your year in review.",
-    image: { name: "wrapped", width: 960, height: 504 },
-    links: [
-      { type: "website", url: "https://wrappedforlinkedin.onrender.com/" },
-      { type: "github", url: "https://github.com/render-examples/wrapped-for-linkedin" },
-      { type: "article", url: "https://render.com/blog/how-to-turn-your-linkedin-analytics-into-a-year-in-review" },
-    ],
-  },
-  {
-    id: "lua-learning",
-    title: "Lua Learning",
-    role: "Curriculum designer",
-    organization: "Torpedo Software",
-    metric: "9M+ visits",
-    featured: true,
-    summary: "Curriculum and lessons for an award-winning Roblox game that teaches programming.",
-    description:
-      "Interactive educational game teaching Lua programming concepts, reaching 9M+ visits and helping developers learn programming fundamentals.",
-    image: { name: "lua-learning", width: 768, height: 432 },
-    links: [
-      { type: "roblox", url: "https://www.roblox.com/games/1334669864/Lua-Learning" },
-    ],
-  },
-  {
-    id: "render-video",
-    title: "Why Render is the fastest path to production",
-    organization: "Render",
-    metric: "11M+ views",
-    featured: true,
-    summary: "A Render product video about how to take an app from code to production.",
-    description:
-      "A Render product video about how to take an app from code to production.",
-    image: { name: "render-video", width: 960, height: 540 },
-    links: [
-      { type: "youtube", url: "https://www.youtube.com/watch?v=vK4IiavkvnQ" },
-    ],
-  },
-  {
-    id: "production-meaning",
-    title: "What does \"production\" mean in the era of agentic development?",
-    role: "Author",
-    organization: "Render blog",
-    featured: true,
-    summary: "What production means in the era of agents, with a self-check to try before your next deploy.",
-    description:
-      "What production means in the era of agents, based on questions from developers. Includes a self-check to try before the next deploy. Published Nov 17, 2026.",
-    image: { name: "production-meaning", width: 960, height: 504 },
-    links: [
-      { type: "article", url: "https://render.com/blog/what-does-production-mean-in-the-era-of-agentic-development" },
-    ],
-  },
 ];
+
+// Return the featured entries in the order of their cards.
+function getFeatured(work) {
+  return work
+    .filter((item) => item.featured)
+    .sort((a, b) => a.featured - b.featured);
+}
 
 // Date of the last manual update to the metric values
 const METRICS_UPDATED = "Dec 2026";
 
 // Accomplishments for the first screen. A higher pride value comes first.
 const CareerData = [
-  { highlight: "11M+ views on YouTube", url: "https://www.youtube.com/watch?v=vK4IiavkvnQ", pride: 3 },
   {
-    highlight: "5K+ programming students",
+    highlight: "11M+ views on YouTube",
+    url: "https://www.youtube.com/watch?v=vK4IiavkvnQ",
+    pride: 3,
+  },
+  {
+    highlight: "180K+ programming course views",
     url: "https://www.youtube.com/playlist?list=PLID58IQe16nFgbHGRCj5QEXKUpVIilpDN",
     pride: 2,
   },
@@ -357,8 +461,18 @@ const SubjectsTaughtData = [
 ];
 
 // Questions on the first screen. Each answer function must return what its SQL describes.
-// A result has text, a link, or both. The next link opens the matching section.
+// A result has text, a link, or both.
 const Questions = [
+  {
+    id: "accomplishments",
+    question: "What are you proudest of?",
+    sql: "select highlight\nfrom career\norder by pride desc\nlimit 3",
+    answer: ({ career }) =>
+      [...career]
+        .sort((a, b) => b.pride - a.pride)
+        .slice(0, 3)
+        .map((item) => ({ link: { text: item.highlight, url: item.url } })),
+  },
   {
     id: "now",
     question: "What are you doing now?",
@@ -366,113 +480,168 @@ const Questions = [
     answer: ({ experience }) =>
       experience
         .filter((job) => job.to === null)
-        .map((job) => ({ text: job.role, link: { text: job.organization, url: job.link } })),
-    next: { text: "See Experience", url: "#experience" },
-  },
-  {
-    id: "accomplishments",
-    question: "What are your greatest accomplishments?",
-    sql: "select highlight\nfrom career\norder by pride desc\nlimit 3",
-    answer: ({ career }) =>
-      [...career]
-        .sort((a, b) => b.pride - a.pride)
-        .slice(0, 3)
-        .map((item) => ({ link: { text: item.highlight, url: item.url } })),
-    next: { text: "See Work", url: "#work" },
+        .map((job) => ({
+          text: job.role,
+          link: { text: job.organization, url: job.link },
+        })),
   },
   {
     id: "taught",
     question: "What have you taught?",
     sql: "select subject\nfrom subjects_taught",
-    answer: ({ subjectsTaught }) => subjectsTaught.map((subject) => ({ text: subject })),
-    next: { text: "See teaching in Work", url: "#work", filter: "teach" },
+    answer: ({ subjectsTaught }) =>
+      subjectsTaught.map((subject) => ({ text: subject })),
   },
   {
     id: "speak",
     question: "Where can I watch you speak?",
-    sql: "select title\nfrom work\nwhere skill = 'speak'\nand youtube is not null",
+    sql: "select title\nfrom work\nwhere skill = 'speak'",
     answer: ({ work }) =>
       work
         .filter((item) => item.skill === "speak")
-        .map((item) => ({ title: item.title, youtube: item.links.find((link) => link.type === "youtube") }))
+        .map((item) => ({
+          title: item.title,
+          youtube: item.links.find((link) => link.type === "youtube"),
+        }))
         .filter((item) => item.youtube)
         .map((item) => ({ link: { text: item.title, url: item.youtube.url } })),
-    next: { text: "See speaking in Work", url: "#work", filter: "speak" },
   },
 ];
 
 // Skills, shown in About
 const SkillsData = [
   {
-    category: "Data",
+    category: "AI engineering",
     tags: [
-      "Python", "SQL", "R", "machine learning", "statistics", "A/B testing", "time series",
-      "Snowflake", "BigQuery", "Redshift", "Databricks", "dbt", "Tableau", "Looker", "Sigma",
+      "AI agents",
+      "voice agents",
+      "RAG",
+      "MCP",
+      "agent skills",
+      "durable workflows",
+      "LLM observability",
+      "Pydantic AI",
+      "LiveKit",
     ],
   },
   {
-    category: "Engineering",
-    tags: ["AI agents", "data pipelines", "JavaScript", "Java", "Lua", "AWS", "GCP", "Azure", "CI/CD"],
+    category: "Software engineering",
+    tags: [
+      "Python",
+      "JavaScript",
+      "Java",
+      "Lua",
+      "FastAPI",
+      "open-source software",
+      "AWS",
+      "GCP",
+      "CI/CD",
+    ],
+  },
+  {
+    category: "Data",
+    tags: [
+      "SQL",
+      "R",
+      "data pipelines",
+      "machine learning",
+      "statistics",
+      "A/B testing",
+      "time series",
+      "Snowflake",
+      "BigQuery",
+      "Redshift",
+      "Databricks",
+      "dbt",
+      "Tableau",
+      "Looker",
+      "Sigma",
+    ],
+  },
+  {
+    category: "Product",
+    tags: [
+      "Developer experience",
+      "agent experience",
+      "product management",
+      "product launches",
+      "user research",
+    ],
   },
   {
     category: "Developer relations",
-    tags: ["Public speaking", "demos", "community building", "social media", "product management", "user research"],
+    tags: [
+      "Technical writing",
+      "public speaking",
+      "live demos",
+      "hackathons",
+      "developer events",
+      "partnerships",
+      "community building",
+      "social media",
+      "answer engine optimization (AEO)",
+    ],
   },
   {
-    category: "Teaching and writing",
-    tags: ["Curriculum design", "workshops", "technical writing", "documentation", "podcasting"],
+    category: "Education",
+    tags: [
+      "Curriculum design",
+      "workshops",
+      "documentation",
+      "video tutorials",
+      "podcasting",
+    ],
   },
 ];
 
 // FAQs. The first one is open when the page loads. An answer can contain [text](address) links.
+// Do not repeat a question from the first screen.
 const FaqData = [
   {
     id: "drives",
     question: "What drives you?",
+    sql: "select moment from teaching where sound = 'aha!'",
     answer:
-      "Creating \"aha!\" moments, those lightbulb flashes when something finally clicks. I love building bridges: between tools and users, between technical experts and early-career learners, and between pockets of community that grow stronger together.",
+      'Creating "aha!" moments, those lightbulb flashes when a concept finally clicks and unlocks someone\'s next step. I also love building bridges: between tools and users, between technical experts and early-career learners, and between pockets of community that grow stronger together.',
   },
-  { id: "based", question: "Where are you based?", answer: "SF Bay Area." },
+  {
+    id: "based",
+    question: "Where are you based?",
+    sql: "select home from california where fog = 'dramatic' and sourdough is not null",
+    answer: "SF Bay Area.",
+  },
   {
     id: "matcha",
     question: "What's your favorite matcha?",
-    sql: "select name\nfrom matcha\norder by deliciousness desc\nlimit 1",
+    sql: "select name from matchas order by deliciousness desc limit 1",
     answer:
       "[Daigyo Shizuku](https://us.theroasterspack.com/collections/matcha/products/daigyo-shizuku) is my favorite so far.",
   },
-  { id: "musician", question: "Who's your favorite musician?", answer: "Hayley Williams." },
+  {
+    id: "musician",
+    question: "Who's your favorite musician?",
+    sql: "select name from musicians where band = 'Paramore' and hair = 'legendary'",
+    answer: "Hayley Williams.",
+  },
   {
     id: "fall-out-boy",
     question: "Did you really use machine learning on Fall Out Boy?",
-    answer: "Yes. I trained it to classify their eras, and Rutgers published the paper.",
+    sql: "select era from fall_out_boy where eyeliner = 'heavy' order by song_title_length desc",
+    answer:
+      "Yes. I trained a model to classify their songs into two different eras, and Rutgers actually published the paper. I also wrote stochastic gradient descent from scratch.",
     links: [
-      { text: "Paper", url: "https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232" },
+      {
+        text: "Paper",
+        url: "https://arestyrurj.libraries.rutgers.edu/index.php/arestyrurj/article/view/232",
+      },
       { text: "Code", url: "https://github.com/Ho1yShif/FOB_LR_public" },
     ],
   },
   {
     id: "fun",
     question: "What do you do for fun?",
-    answer: "I play piano, cook, bake, and do voice acting.",
-  },
-  {
-    id: "taught",
-    question: "What have you taught?",
-    answer: "Software engineering, data science, data analytics, writing, and mathematics.",
-    links: [{ text: "See Work", url: "#work", filter: "teach" }],
-  },
-  {
-    id: "now",
-    question: "What are you doing now?",
-    answer:
-      "I'm a Developer Relations Engineer at Render and the founder of Saturdata. I also design curriculum for Torpedo Software and create content on LinkedIn.",
-    links: [{ text: "See Experience", url: "#experience" }],
-  },
-  {
-    id: "speak",
-    question: "Where can I watch you speak?",
-    answer: "On YouTube, in talks, podcast interviews, and my own podcast, Saturdata.",
-    links: [{ text: "Watch them in Work", url: "#work", filter: "speak" }],
+    sql: "select hobby from weekends where laptop = 'closed'",
+    answer: "I read, write, sing, cook, bake, and travel.",
   },
 ];
 
@@ -496,6 +665,7 @@ if (typeof module !== "undefined") {
   module.exports = {
     LINK_LABELS,
     PortfolioData,
+    getFeatured,
     METRICS_UPDATED,
     CareerData,
     SubjectsTaughtData,

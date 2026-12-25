@@ -45,7 +45,6 @@ function loadSite(root) {
       ...roleErrors,
       ...categoryErrors,
       ...parser.checkCategories(categories, data.PortfolioData),
-      ...parser.checkRelated(roles, data.PortfolioData),
     ],
   };
 }
@@ -97,7 +96,6 @@ function buildFull({ data, categories, about, db }) {
   for (const job of db.experience) {
     out.push(`### ${job.role}, ${job.organization}`, "", job.dates, "");
     if (job.results.length) out.push(...job.results.map((result) => `- ${result}`), "");
-    if (job.related.length) out.push(`Related work: ${job.related.join(", ")}`, "");
   }
 
   out.push("## About", "", about, "");
@@ -108,8 +106,7 @@ function buildFull({ data, categories, about, db }) {
   out.push("## FAQs", "");
   for (const faq of data.FaqData) {
     out.push(`### ${faq.question}`, "", faq.answer, "");
-    const links = (faq.links || []).filter((link) => !link.url.startsWith("#"));
-    if (links.length) out.push(`Links: ${links.map((link) => `[${link.text}](${link.url})`).join(", ")}`, "");
+    if (faq.links) out.push(`Links: ${faq.links.map((link) => `[${link.text}](${link.url})`).join(", ")}`, "");
   }
 
   out.push("## Contact", "");
@@ -125,7 +122,7 @@ function main() {
     console.error(`Fix these problems, then run "npm run llms" again:\n- ${site.errors.join("\n- ")}`);
     process.exit(1);
   }
-  fs.writeFileSync(path.join(root, "llms.txt"), buildIndex(site));
+  fs.writeFileSync(path.join(root, "llms.txt"), buildIndex());
   fs.writeFileSync(path.join(root, "llms-full.txt"), buildFull(site));
   console.log("Wrote llms.txt and llms-full.txt");
 }
