@@ -1,9 +1,10 @@
-// Generate llms.txt and llms-full.txt from data.js and the files in content/.
+// Generate llms.txt and llms-full.txt from src/data.js and the files in content/.
 // Run with: npm run llms
-const fs = require("fs");
-const path = require("path");
-const parser = require("../content-parser.js");
-const data = require("../data.js");
+import fs from "node:fs";
+import path from "node:path";
+import * as parser from "../src/parse-content.js";
+import { addSkills } from "../src/work-data.js";
+import * as data from "../src/data.js";
 
 const siteUrl = "https://ho1yshif.github.io";
 
@@ -27,7 +28,7 @@ const contactLinks = [
 ];
 
 // Read all content. The errors list has a message for each problem in the content files.
-function loadSite(root) {
+export function loadSite(root) {
   const read = (name) => fs.readFileSync(path.join(root, "content", name), "utf8");
   const { roles, errors: roleErrors } = parser.parseExperience(read("experience.md"));
   const { categories, errors: categoryErrors } = parser.parseWorkCategories(read("work-categories.md"));
@@ -37,7 +38,7 @@ function loadSite(root) {
     about: read("about.txt").trim(),
     db: {
       experience: roles,
-      work: parser.addSkills(data.PortfolioData, categories),
+      work: addSkills(data.PortfolioData, categories),
       career: data.CareerData,
       subjectsTaught: data.SubjectsTaughtData,
     },
@@ -53,7 +54,7 @@ function linkList(links) {
   return links.map((link) => `[${link.type}](${link.url})`).join(", ");
 }
 
-function buildIndex() {
+export function buildIndex() {
   return [
     "# Shifra Williams",
     "",
@@ -78,7 +79,7 @@ function buildIndex() {
   ].join("\n");
 }
 
-function buildFull({ data, categories, about, db }) {
+export function buildFull({ data, categories, about, db }) {
   const out = ["# Shifra Williams", "", `> ${summary}`, "", `Source: ${siteUrl}/`, ""];
 
   out.push("## Work", "", `Counts are as of ${data.METRICS_UPDATED}.`, "");
@@ -116,7 +117,7 @@ function buildFull({ data, categories, about, db }) {
 }
 
 function main() {
-  const root = path.join(__dirname, "..");
+  const root = path.join(import.meta.dirname, "..");
   const site = loadSite(root);
   if (site.errors.length) {
     console.error(`Fix these problems, then run "npm run llms" again:\n- ${site.errors.join("\n- ")}`);
@@ -127,6 +128,4 @@ function main() {
   console.log("Wrote llms.txt and llms-full.txt");
 }
 
-if (require.main === module) main();
-
-module.exports = { loadSite, buildIndex, buildFull };
+if (process.argv[1] && import.meta.filename === fs.realpathSync(process.argv[1])) main();

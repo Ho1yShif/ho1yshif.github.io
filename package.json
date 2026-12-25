@@ -2,6 +2,7 @@
   "name": "ho1yshif.github.io",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Shifra Williams' portfolio website - A modern, responsive portfolio showcasing skills, projects, and expertise in data science and technology.",
   "scripts": {
     "dev": "browser-sync start --server --port 3000 --files index.html styles.css \"*.js\" \"src/**\" \"content/**\"",

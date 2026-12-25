@@ -1,23 +1,10 @@
-// Link type: the text of the link in an open work entry
-const LINK_LABELS = {
-  blog: "Blog",
-  github: "GitHub",
-  invite: "Invite",
-  linkedin: "LinkedIn",
-  publication: "Paper",
-  roblox: "Roblox",
-  spotify: "Spotify",
-  website: "Website",
-  youtube: "YouTube",
-};
-
 // Work entries, in the order of the table. Put entries without links last.
 // content/work-categories.md sets the category.
 // The id is part of the link to the entry, so do not change it.
 // An image has two files in assets/images/work: <name>-480.webp and <name>-<width>.webp.
 // The featured number is the position of the card above the table. A featured entry also
 // needs an image and a summary. Its card opens the first link.
-const PortfolioData = [
+export const PortfolioData = [
   {
     id: "crash-course",
     title: "Code and programming for beginners",
@@ -406,18 +393,11 @@ const PortfolioData = [
   },
 ];
 
-// Return the featured entries in the order of their cards.
-function getFeatured(work) {
-  return work
-    .filter((item) => item.featured)
-    .sort((a, b) => a.featured - b.featured);
-}
-
 // Date of the last manual update to the metric values
-const METRICS_UPDATED = "Dec 2026";
+export const METRICS_UPDATED = "Dec 2026";
 
 // Accomplishments for the first screen. A higher pride value comes first.
-const CareerData = [
+export const CareerData = [
   {
     highlight: "11M+ views on YouTube",
     url: "https://www.youtube.com/watch?v=vK4IiavkvnQ",
@@ -435,7 +415,7 @@ const CareerData = [
   },
 ];
 
-const SubjectsTaughtData = [
+export const SubjectsTaughtData = [
   "Software engineering",
   "Data science",
   "Data analytics",
@@ -445,7 +425,7 @@ const SubjectsTaughtData = [
 
 // Questions on the first screen. Each answer function must return what its SQL describes.
 // A result has text, a link, or both.
-const Questions = [
+export const Questions = [
   {
     id: "accomplishments",
     question: "What are you proudest of?",
@@ -492,7 +472,7 @@ const Questions = [
 ];
 
 // Skills, shown in About
-const SkillsData = [
+export const SkillsData = [
   {
     category: "AI engineering",
     tags: [
@@ -579,7 +559,7 @@ const SkillsData = [
 
 // FAQs. The first one is open when the page loads. An answer can contain [text](address) links.
 // Do not repeat a question from the first screen.
-const FaqData = [
+export const FaqData = [
   {
     id: "drives",
     question: "What drives you?",
@@ -629,7 +609,7 @@ const FaqData = [
 ];
 
 // Acknowledgements Data
-const AcknowledgementsData = [
+export const AcknowledgementsData = [
   {
     name: "Rachel Cappell",
     url: "https://www.linkedin.com/in/rachel-cappell-cpa-a154474/",
@@ -642,19 +622,3 @@ const AcknowledgementsData = [
   },
   { name: "Brian Risk", url: "https://www.linkedin.com/in/brianrisk/" },
 ];
-
-// The browser uses the names above. The scripts and tests use this export.
-if (typeof module !== "undefined") {
-  module.exports = {
-    LINK_LABELS,
-    PortfolioData,
-    getFeatured,
-    METRICS_UPDATED,
-    CareerData,
-    SubjectsTaughtData,
-    Questions,
-    SkillsData,
-    FaqData,
-    AcknowledgementsData,
-  };
-}

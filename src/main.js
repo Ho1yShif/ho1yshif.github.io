@@ -1,5 +1,16 @@
 // Renders the page from data.js and the files in content/.
-const { parseExperience, parseWorkCategories, addSkills, parseInline, barPosition } = ContentParser;
+import { parseExperience, parseWorkCategories, parseInline } from "./parse-content.js";
+import { barPosition } from "./timeline.js";
+import { LINK_LABELS, addSkills, getFeatured } from "./work-data.js";
+import {
+  AcknowledgementsData,
+  CareerData,
+  FaqData,
+  PortfolioData,
+  Questions,
+  SkillsData,
+  SubjectsTaughtData,
+} from "./data.js";
 
 const ROWS_BEFORE_SHOW_ALL = 8;
 
