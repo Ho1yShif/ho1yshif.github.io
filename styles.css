@@ -1551,11 +1551,6 @@ a {
     margin-bottom: 0.4rem;
 }
 
-.work-role {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
-
 .work-card-summary {
     font-size: 0.875rem;
     color: var(--text-secondary);
@@ -1634,7 +1629,7 @@ a {
 
 .work-row summary {
     display: grid;
-    grid-template-columns: 1rem 1.4fr 1fr;
+    grid-template-columns: 1rem 1fr;
     gap: 0.75rem;
     align-items: baseline;
     padding: 0.6rem 0.5rem 0.6rem 1.25rem;
@@ -1708,13 +1703,7 @@ a {
     }
 
     .work-row summary {
-        grid-template-columns: 1rem 1fr;
-        row-gap: 0.15rem;
         padding: 0.75rem 1rem;
-    }
-
-    .work-row summary .work-role {
-        grid-column: 2;
     }
 
     .work-row-description {

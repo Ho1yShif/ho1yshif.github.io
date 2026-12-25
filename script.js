@@ -560,10 +560,6 @@ function metricValue(item) {
     return number ? Number(number) * (unit === 'M' ? 1e6 : 1e3) : 0;
 }
 
-function workRole(item) {
-    return [item.role, item.organization].filter(Boolean).join(', ');
-}
-
 const WORK_SKILLS = ['build', 'teach', 'speak', 'write'];
 const WORK_PREVIEW_ROWS = 8;
 
@@ -588,7 +584,6 @@ function initializeWorkTable() {
         document.querySelectorAll('#work-table-body summary')[WORK_PREVIEW_ROWS].focus({ preventScroll: true });
     });
 
-    document.getElementById('work-updated').textContent = `counts as of ${METRICS_UPDATED}`;
     renderWorkTable('all');
 }
 
@@ -606,7 +601,7 @@ function renderWorkTable(filter, expanded = false) {
         ? ` <span class="sql-keyword">LIMIT</span> ${rows.length}`
         : '';
     document.getElementById('work-query').innerHTML =
-        `<span class="sql-keyword">SELECT</span> title, role, links <span class="sql-keyword">FROM</span> work${where}${limit};`;
+        `<span class="sql-keyword">SELECT</span> title, links <span class="sql-keyword">FROM</span> work${where}${limit};`;
 
     document.querySelectorAll('.work-filter').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
@@ -619,7 +614,6 @@ function renderWorkTable(filter, expanded = false) {
             <details>
                 <summary>
                     <span class="work-row-title">${item.title}</span>
-                    <span class="work-role">${workRole(item)}</span>
                 </summary>
                 <p class="work-row-description">${item.description}</p>
             </details>
