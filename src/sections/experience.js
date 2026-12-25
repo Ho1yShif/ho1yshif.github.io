@@ -16,16 +16,20 @@ function createJobRow(job, firstYear, today) {
       {},
       el("span", { className: "job-organization" }, job.organization),
       " ",
-      el("span", { className: "job-role" }, job.role)
+      el("span", { className: "job-role" }, job.role),
     ),
     " ",
     el("span", { className: "job-dates" }, job.dates),
-    el("span", { className: "track", "aria-hidden": "true" }, bar)
+    el("span", { className: "track", "aria-hidden": "true" }, bar),
   );
 
   return createRow(`experience/${job.id}`, label, [
     job.results.length > 0 &&
-      el("ul", { className: "results-list" }, job.results.map((result) => el("li", {}, renderInline(result)))),
+      el(
+        "ul",
+        { className: "results-list" },
+        job.results.map((result) => el("li", {}, renderInline(result))),
+      ),
   ]);
 }
 
@@ -33,7 +37,13 @@ export function renderExperience(jobs) {
   const container = byId("experience-rows");
   if (!jobs.length) {
     container.replaceChildren(
-      el("p", {}, renderInline("See my work history on [LinkedIn](https://www.linkedin.com/in/shifra-williams/)."))
+      el(
+        "p",
+        {},
+        renderInline(
+          "See my work history on [LinkedIn](https://www.linkedin.com/in/shifra-williams/).",
+        ),
+      ),
     );
     return;
   }
@@ -48,13 +58,21 @@ export function renderExperience(jobs) {
     // A year that started recently has no space for its label.
     if (left < 94) years.push(label);
   }
-  const yearWidth = barPosition({ from: { year: firstYear + 1, month: 1 }, to: null }, firstYear, today).left;
+  const yearWidth = barPosition(
+    { from: { year: firstYear + 1, month: 1 }, to: null },
+    firstYear,
+    today,
+  ).left;
   container.style.setProperty("--year-width", `${yearWidth}%`);
 
   const rows = jobs.map((job) => createJobRow(job, firstYear, today));
   setRowOpen(rows[0], true);
   container.replaceChildren(
-    el("div", { className: "axis", "aria-hidden": "true" }, el("div", { className: "axis-years" }, years)),
-    ...rows
+    el(
+      "div",
+      { className: "axis", "aria-hidden": "true" },
+      el("div", { className: "axis-years" }, years),
+    ),
+    ...rows,
   );
 }

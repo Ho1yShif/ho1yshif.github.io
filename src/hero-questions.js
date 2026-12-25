@@ -27,8 +27,7 @@ export const heroQuestions = [
     id: "taught",
     question: "What have you taught?",
     sql: "select subject\nfrom subjects_taught",
-    answer: ({ subjectsTaught }) =>
-      subjectsTaught.map((subject) => ({ text: subject })),
+    answer: ({ subjectsTaught }) => subjectsTaught.map((subject) => ({ text: subject })),
   },
   {
     id: "speak",

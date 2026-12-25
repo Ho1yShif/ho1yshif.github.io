@@ -45,22 +45,30 @@ test("reads every field of a role", () => {
 });
 
 test("shows dates with a dash, whichever way the file writes them", () => {
-  const dates = (text) => parseExperience(PROSE.replace("Jan 2022 to May 2022", text)).roles[0].dates;
+  const dates = (text) =>
+    parseExperience(PROSE.replace("Jan 2022 to May 2022", text)).roles[0].dates;
   for (const text of ["Jan 2022 to May 2022", "Jan 2022 – May 2022", "Jan 2022 - May 2022"]) {
     assert.equal(dates(text), "Jan 2022 – May 2022");
   }
-  for (const text of ["Jan 2022 to now", "Jan 2022 – Present"]) assert.equal(dates(text), "Jan 2022 – Present");
+  for (const text of ["Jan 2022 to now", "Jan 2022 – Present"])
+    assert.equal(dates(text), "Jan 2022 – Present");
 });
 
 test("keeps the roles in file order", () => {
   const { roles } = parseExperience(`${PROSE}\n${RENDER}`);
-  assert.deepEqual(roles.map((r) => r.id), ["prose", "render"]);
+  assert.deepEqual(
+    roles.map((r) => r.id),
+    ["prose", "render"],
+  );
   assert.deepEqual(roles[0].to, { year: 2022, month: 5 });
 });
 
 test("ignores a role inside an HTML comment and keeps line numbers", () => {
   const { roles } = parseExperience(`<!--\n${PROSE}-->\n${RENDER}`);
-  assert.deepEqual(roles.map((r) => r.id), ["render"]);
+  assert.deepEqual(
+    roles.map((r) => r.id),
+    ["render"],
+  );
   assert.equal(roles[0].line, 9);
 });
 
@@ -72,7 +80,10 @@ test("reads files with Windows line endings", () => {
 
 test("gives two roles at one organization different ids", () => {
   const { roles } = parseExperience(`${PROSE}\n${PROSE}`);
-  assert.deepEqual(roles.map((r) => r.id), ["prose", "prose-2"]);
+  assert.deepEqual(
+    roles.map((r) => r.id),
+    ["prose", "prose-2"],
+  );
 });
 
 for (const [name, from, to, message] of [
@@ -84,14 +95,19 @@ for (const [name, from, to, message] of [
 ]) {
   test(`reports ${name}, skips the role, and keeps the others`, () => {
     const { roles, errors } = parseExperience(`${PROSE.replace(from, to)}\n${RENDER}`);
-    assert.deepEqual(roles.map((r) => r.id), ["render"]);
+    assert.deepEqual(
+      roles.map((r) => r.id),
+      ["render"],
+    );
     assert.equal(errors.length, 1);
     assert.match(errors[0], message);
   });
 }
 
 test("reads work categories in file order", () => {
-  const { categories, errors } = parseWorkCategories("## Build\n\n- Trender\n- A: b\n\n## Write\n\n- C\n");
+  const { categories, errors } = parseWorkCategories(
+    "## Build\n\n- Trender\n- A: b\n\n## Write\n\n- C\n",
+  );
   assert.deepEqual(errors, []);
   assert.deepEqual(categories, [
     { id: "build", name: "Build", titles: ["Trender", "A: b"] },
@@ -139,7 +155,11 @@ test("ends the bar of a current role at today", () => {
 });
 
 test("keeps a role that starts in the future inside the chart", () => {
-  const { left, width } = barPosition({ from: { year: 2030, month: 1 }, to: null }, 2021, new Date(2022, 5, 15));
+  const { left, width } = barPosition(
+    { from: { year: 2030, month: 1 }, to: null },
+    2021,
+    new Date(2022, 5, 15),
+  );
   assert.deepEqual([left, width], [100, 0]);
 });
 
@@ -159,5 +179,8 @@ test("reports a link that is not a full web address", () => {
 });
 
 test("keeps parentheses inside a link address", () => {
-  assert.deepEqual(parseInline("[a](https://x.org/b_(c)) d"), [{ text: "a", url: "https://x.org/b_(c)" }, { text: " d" }]);
+  assert.deepEqual(parseInline("[a](https://x.org/b_(c)) d"), [
+    { text: "a", url: "https://x.org/b_(c)" },
+    { text: " d" },
+  ]);
 });

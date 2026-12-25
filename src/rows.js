@@ -4,7 +4,11 @@ import { el } from "./dom.js";
 // Create a row. Its id is also its link, such as "work/trender".
 export function createRow(id, label, content) {
   const panelId = `${id}/content`;
-  const button = el("button", { type: "button", className: "row-button", "aria-controls": panelId }, label);
+  const button = el(
+    "button",
+    { type: "button", className: "row-button", "aria-controls": panelId },
+    label,
+  );
   const row = el(
     "div",
     { className: "row", id },
@@ -12,8 +16,8 @@ export function createRow(id, label, content) {
     el(
       "div",
       { className: "row-panel", id: panelId },
-      el("div", { className: "row-clip" }, el("div", { className: "row-content" }, content))
-    )
+      el("div", { className: "row-clip" }, el("div", { className: "row-content" }, content)),
+    ),
   );
   setRowOpen(row, false);
   button.addEventListener("click", () => {

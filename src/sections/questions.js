@@ -14,8 +14,10 @@ function renderAnswer(container, { results }) {
     el(
       "ul",
       { className: "results" },
-      results.map(({ text, link }) => el("li", {}, text, text && link && ", ", link && createResultLink(link)))
-    )
+      results.map(({ text, link }) =>
+        el("li", {}, text, text && link && ", ", link && createResultLink(link)),
+      ),
+    ),
   );
 }
 
@@ -44,7 +46,9 @@ export function renderQuestions(content) {
     renderSql(code, sql);
     const letters = [];
     for (const span of code.children) {
-      const parts = [...span.textContent].map((letter) => el("span", { className: "untyped" }, letter));
+      const parts = [...span.textContent].map((letter) =>
+        el("span", { className: "untyped" }, letter),
+      );
       span.replaceChildren(...parts);
       letters.push(...parts);
     }
@@ -53,7 +57,10 @@ export function renderQuestions(content) {
     while (shown < letters.length) {
       const now = await new Promise(requestAnimationFrame);
       if (!isCurrent()) return;
-      const target = Math.min(letters.length, Math.ceil(((now - start) / TYPING_MS) * letters.length));
+      const target = Math.min(
+        letters.length,
+        Math.ceil(((now - start) / TYPING_MS) * letters.length),
+      );
       for (; shown < target; shown += 1) letters[shown].className = "";
     }
   }
@@ -88,7 +95,7 @@ export function renderQuestions(content) {
   createToggleButtons(
     buttons,
     questions.map(({ id, question }) => ({ id, label: question })),
-    (id) => ask(questions.find((question) => question.id === id))
+    (id) => ask(questions.find((question) => question.id === id)),
   );
   setPressed(buttons, questions[0].id);
   renderSql(code, questions[0].sql);

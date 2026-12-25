@@ -49,12 +49,7 @@
   },
   {
     "category": "Product",
-    "tags": [
-      "Developer experience",
-      "agent experience",
-      "product management",
-      "user research"
-    ]
+    "tags": ["Developer experience", "agent experience", "product management", "user research"]
   },
   {
     "category": "Developer relations",
@@ -83,12 +78,6 @@
   },
   {
     "category": "Education",
-    "tags": [
-      "Curriculum design",
-      "workshops",
-      "documentation",
-      "video tutorials",
-      "podcasting"
-    ]
+    "tags": ["Curriculum design", "workshops", "documentation", "video tutorials", "podcasting"]
   }
 ]

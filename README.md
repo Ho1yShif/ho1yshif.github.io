@@ -17,16 +17,16 @@ The site opens at `http://localhost:3000` and reloads when you save a file.
 
 ## Edit the content
 
-| To change this | Edit this file in `content/` |
-| --- | --- |
-| Roles, dates, and results | `experience.md` |
-| The category of a work entry, and the filter buttons | `work-categories.md` |
-| Work entries and featured cards | `work.json` |
-| Accomplishments and subjects taught, for the first screen | `career.json` |
-| The About paragraphs | `about.txt` |
-| Skills | `skills.json` |
-| FAQs | `faqs.json` |
-| Acknowledgements | `acknowledgements.json` |
+| To change this                                            | Edit this file in `content/` |
+| --------------------------------------------------------- | ---------------------------- |
+| Roles, dates, and results                                 | `experience.md`              |
+| The category of a work entry, and the filter buttons      | `work-categories.md`         |
+| Work entries and featured cards                           | `work.json`                  |
+| Accomplishments and subjects taught, for the first screen | `career.json`                |
+| The About paragraphs                                      | `about.txt`                  |
+| Skills                                                    | `skills.json`                |
+| FAQs                                                      | `faqs.json`                  |
+| Acknowledgements                                          | `acknowledgements.json`      |
 
 The two Markdown files have instructions at the top. Save a file and reload the page to see a change.
 
@@ -59,17 +59,17 @@ To show an entry as a card above the table, give it an image, a `summary`, and a
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Page structure and metadata |
-| `styles.css` | Dark theme, with colors as variables at the top |
-| `content/` | The text and data of the page |
-| `src/main.js` | Loads the content and renders each section |
-| `src/load-content.js`, `src/parse-content.js` | Read and check the content, for the page and for `npm run llms` |
-| `src/sections/` | One file for each section of the page |
-| `src/navigation.js` | Links inside the page |
-| `scripts/generate-llms.js` | Writes the text files |
-| `tests/` | Tests for the content, the parsers, the text files, and `index.html` |
+| File                                          | Purpose                                                              |
+| --------------------------------------------- | -------------------------------------------------------------------- |
+| `index.html`                                  | Page structure and metadata                                          |
+| `styles.css`                                  | Dark theme, with colors as variables at the top                      |
+| `content/`                                    | The text and data of the page                                        |
+| `src/main.js`                                 | Loads the content and renders each section                           |
+| `src/load-content.js`, `src/parse-content.js` | Read and check the content, for the page and for `npm run llms`      |
+| `src/sections/`                               | One file for each section of the page                                |
+| `src/navigation.js`                           | Links inside the page                                                |
+| `scripts/generate-llms.js`                    | Writes the text files                                                |
+| `tests/`                                      | Tests for the content, the parsers, the text files, and `index.html` |
 
 When you add a file to `src/`, also add a `modulepreload` tag for it in `index.html`.
 
