@@ -343,8 +343,9 @@ Their favorite place to be is between the technical experts who know the answers
 - AI engineering: AI agents, voice agents, RAG, MCP, agent skills, durable workflows, LLM observability, Pydantic AI, LiveKit
 - Software engineering: Python, JavaScript, Java, Lua, FastAPI, open-source software, AWS, GCP, CI/CD
 - Data: SQL, R, data pipelines, machine learning, statistics, A/B testing, time series, Snowflake, BigQuery, Redshift, Databricks, dbt, Tableau, Looker, Sigma
-- Product: Developer experience, agent experience, product management, product launches, user research
-- Developer relations: Technical writing, public speaking, live demos, hackathons, developer events, partnerships, community building, social media, answer engine optimization (AEO)
+- Product: Developer experience, agent experience, product management, user research
+- Developer relations: Technical writing, public speaking, live demos, hackathons, developer events, partnerships, community building
+- Marketing: Go-to-market strategy, product launches, content marketing, video ads, social media, answer engine optimization (AEO), marketing attribution, audience segmentation
 - Education: Curriculum design, workshops, documentation, video tutorials, podcasting
 
 ## FAQs

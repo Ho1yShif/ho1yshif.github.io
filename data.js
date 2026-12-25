@@ -546,7 +546,6 @@ const SkillsData = [
       "Developer experience",
       "agent experience",
       "product management",
-      "product launches",
       "user research",
     ],
   },
@@ -560,8 +559,19 @@ const SkillsData = [
       "developer events",
       "partnerships",
       "community building",
+    ],
+  },
+  {
+    category: "Marketing",
+    tags: [
+      "Go-to-market strategy",
+      "product launches",
+      "content marketing",
+      "video ads",
       "social media",
       "answer engine optimization (AEO)",
+      "marketing attribution",
+      "audience segmentation",
     ],
   },
   {
